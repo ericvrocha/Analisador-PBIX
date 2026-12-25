@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://ericvrocha.github.io; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Analisador de PBIX</title>
+<title>Analisador de PBIX</title><link rel="icon" href="https://ericvrocha.github.io/portfolio/favicon.svg" type="image/svg+xml"><script>(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('pbix-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <style>
 :root{--bg:#f6f6f3;--cd:#fff;--tx:#1d1d1b;--mu:#6c6c66;--bd:#e3e3dc;--y:#f2c811;--c:#d64545;--w:#d98a00;--i:#3b7dd8;--ok:#2e9d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--cd:#1e1e1c;--tx:#efefea;--mu:#9a9a92;--bd:#32322e}}
@@ -52,9 +52,9 @@ details.lf{border:1px solid var(--bd);background:var(--cd);border-radius:10px;ma
 .lf .lb{padding:0 12px 12px;font-size:14px}.lf pre{white-space:pre-wrap;overflow:auto;margin:4px 0;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:12.5px}.lf h4{font-size:11px;text-transform:uppercase;color:var(--mu);margin:10px 0 2px;letter-spacing:.05em}
 .fnb{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:1px 9px;font:inherit;font-size:12px;cursor:pointer;margin:2px 3px 0 0}.fnb:hover{border-color:var(--y)}
 @media print{#nav,#drop,#fi{display:none!important}body{padding-left:0!important}#md,#cp,#pr,#lib,#libh,#libb{display:none!important}}
-</style>
-</head><body><nav id="nav" aria-label="Navegação"><div class="nt"><span>PBIX</span> Analyzer</div><button type="button" id="n0">Enviar arquivo</button><button type="button" id="n3">Ver exemplo</button><div id="navd"></div><div class="ng">Documentação</div><button type="button" id="n2">Biblioteca de funções DAX</button><button type="button" id="n4">Receitas DAX e M</button><button type="button" id="n5">Regras e histórico</button></nav><main>
-<h1><span>PBIX</span> Analyzer</h1>
+:root{--bg:#f4f6f8;--cd:#fff;--tx:#141c26;--mu:#54657a;--bd:rgba(20,35,55,.16);--y:#e8bd2a}:root[data-theme="dark"]{--bg:#10151d;--cd:#171f2a;--tx:#eceff3;--mu:#9aa7b8;--bd:rgba(190,205,225,.14)}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--cd:#171f2a;--tx:#eceff3;--mu:#9aa7b8;--bd:rgba(190,205,225,.14)}}.card,#drop{border-radius:10px}h1 span{border-radius:6px}.byline{color:var(--mu);margin:0 0 14px;font-size:14px}.byline a{color:var(--tx);font-weight:600}.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;color:var(--tx);text-decoration:none}.bars-logo{display:inline-flex;align-items:flex-end;gap:2px}.bars-logo i{display:block;width:4px;background:var(--y);border-radius:1px}.bars-logo i:nth-child(1){height:8px}.bars-logo i:nth-child(2){height:13px}.bars-logo i:nth-child(3){height:18px}.nt a{color:var(--mu);font-size:13px}#n3{background:var(--y);color:#111;font-weight:700;border-radius:999px;text-align:center}#n1{border:1px solid var(--bd);border-radius:999px;text-align:center}#themeBtn{border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--tx);padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}footer.byline{margin-top:34px;border-top:1px solid var(--bd);padding-top:16px}@media(max-width:899px){#nav{display:flex;overflow-x:auto;white-space:nowrap;align-items:center;gap:6px;scrollbar-width:none}#nav::-webkit-scrollbar{display:none}#nav button{width:auto;flex:none}#navd{display:contents}.ng{display:none}.nt{display:flex;align-items:center;gap:10px;flex:none}} </style>
+</head><body><nav id="nav" aria-label="Navegação"><div class="nt"><a class="brand" href="https://ericvrocha.github.io/portfolio/"><span class="bars-logo" aria-hidden="true"><i></i><i></i><i></i></span>Eric Rocha</a> <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a> <button id="themeBtn" type="button" style="width:auto" aria-label="Alternar tema claro/escuro">Tema</button></div><button type="button" id="n0">Enviar arquivo</button><button type="button" id="n3">Ver exemplo</button><div id="navd"></div><div class="ng">Documentação</div><button type="button" id="n2">Biblioteca de funções DAX</button><button type="button" id="n4">Receitas DAX e M</button><button type="button" id="n5">Regras e histórico</button></nav><main>
+<h1>Analisador de <span>PBIX</span></h1><p class="byline">por Eric Rocha · <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> · <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a></p>
 <p class="sub">Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
 <div id="drop"><b>Arraste o .pbix aqui ou clique para escolher</b><small>Relatório, Power Query, desempenho, acessibilidade e governança</small></div>
 <input id="fi" type="file" accept=".pbix,.pbit,.zip" hidden>
@@ -62,7 +62,7 @@ details.lf{border:1px solid var(--bd);background:var(--cd);border-radius:10px;ma
 <section id="rec"><h2 id="rech">Receitas de DAX e Power Query</h2><div id="recb"></div></section><section id="cfg"><h2 id="cfgh">Regras e histórico</h2><div id="cfgb"></div></section>
 <section id="dax"><h2 id="libh">Biblioteca de funções DAX</h2><div id="libb"></div></section>
 <p class="note">Limitação: o modelo de dados (DataModel: DAX, relacionamentos, tipos) é comprimido em formato proprietário e não pode ser lido no navegador. A análise cobre o layout do relatório, as consultas do Power Query e a estrutura do arquivo. Para analisar o modelo, use o Best Practice Analyzer do Tabular Editor.</p>
-</main>
+<footer class="byline">Analisador de PBIX, por Eric Rocha · <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> · <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a></footer></main>
 <script>
 'use strict';
 /* ---------- utilitários de segurança ---------- */
@@ -599,5 +599,5 @@ function catBtns(){$('#lcats').innerHTML=['',...DLC].map(c=>`<button type='butto
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fn]');if(!b)return;
   const f=DL.find(x=>x.n===b.dataset.fn);if(!f)return;LC='';$('#lq').value='';catBtns();libList();
   const d=document.getElementById('fn-'+fnKey(f));if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}});
-renderLib([]);
+renderLib([]);(function(){var b=document.getElementById('themeBtn');if(!b)return;function cur(){return document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}b.textContent=cur()==='dark'?'Tema claro':'Tema escuro';b.onclick=function(){var t=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('pbix-theme',t)}catch(e){}b.textContent=t==='dark'?'Tema claro':'Tema escuro'};})();
 </script></body></html>
