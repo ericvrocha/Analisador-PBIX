@@ -1,0 +1,302 @@
+{
+ "A1_layout_com_problemas.pbix": {
+  "score": 54,
+  "label": "Regular",
+  "verdict": "Sugestão: Corrigir antes de publicar (há achado crítico ou a nota é baixa)",
+  "f": [
+   {
+    "cat": "Design do relatório",
+    "sev": "w",
+    "t": "Página \"Página 1\": 1 par(es) de visuais sobrepostos",
+    "d": "Ex.: lineChart: Calendário.Mês × lineChart: Calendário.Mês. Como corrigir: selecione os dois, Formato > Alinhar > Distribuir; use Exibir > Painel de seleção para conferir a ordem. Aparecem em vermelho na ilustração."
+   },
+   {
+    "cat": "Design do relatório",
+    "sev": "w",
+    "t": "Página \"Página 1\": visuais fora da área da tela",
+    "d": "Ex.: lineChart: Calendário.Mês. Parte do visual fica cortada ou escondida. Arraste-os para dentro dos limites da página."
+   },
+   {
+    "cat": "Design do relatório",
+    "sev": "i",
+    "t": "Nenhum tema personalizado",
+    "d": "Use um tema JSON da sua marca para garantir cores, fontes e formatação consistentes em todos os visuais, em vez de formatar visual a visual."
+   },
+   {
+    "cat": "Design do relatório",
+    "sev": "i",
+    "t": "1 página(s) com nome padrão",
+    "d": "Nomes como \"Página 1\" não dizem nada ao usuário. Use nomes que descrevam a pergunta respondida pela página."
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "w",
+    "t": "Tabela com 10 colunas em \"Página 1\"",
+    "d": "Campos: Cliente.c0, Cliente.c1, Cliente.c2, Cliente.c3, Cliente.c4 e mais 5. Como corrigir: mantenha 5 a 7 colunas; leve o restante para uma página de detalhe (drillthrough) ou para a dica de ferramenta."
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "w",
+    "t": "Páginas com mais de 20 visuais",
+    "d": "Cada visual dispara ao menos uma consulta. Reduza, agrupe métricas em cartões de várias linhas ou mova detalhes para páginas de drillthrough. Páginas: Página 1 (25)."
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "w",
+    "t": "Excesso de segmentações de dados",
+    "d": "Mais de 6 segmentações por página geram muitas consultas e poluem o layout. Use o painel de filtros ou segmentações sincronizadas. Páginas: Página 1."
+   },
+   {
+    "cat": "Acessibilidade",
+    "sev": "w",
+    "t": "Quase nenhum visual tem texto alternativo",
+    "d": "Adicione texto alternativo aos visuais principais (Formatar > Geral > Texto alternativo) para leitores de tela, e garanta bom contraste e ordem de tabulação lógica."
+   },
+   {
+    "cat": "Governança",
+    "sev": "w",
+    "t": "Muitas agregações implícitas (6 contra 0 medidas)",
+    "d": "Arrastar colunas numéricas direto para o visual cria somas implícitas. Crie medidas explícitas no modelo, que são reutilizáveis, testáveis e documentáveis."
+   }
+  ]
+ },
+ "A2_powerquery_com_problemas.pbix": {
+  "score": 44,
+  "label": "Precisa de atenção",
+  "verdict": "Sugestão: Corrigir antes de publicar (há achado crítico ou a nota é baixa)",
+  "f": [
+   {
+    "cat": "Power Query",
+    "sev": "c",
+    "t": "Caminhos de arquivo fixos (locais ou de rede)",
+    "d": "O relatório quebra em outro computador ou no serviço. Troque por parâmetros, SharePoint/OneDrive ou gateway. Consultas: Query1."
+   },
+   {
+    "cat": "Power Query",
+    "sev": "c",
+    "t": "Possíveis credenciais escritas no código",
+    "d": "Segredos dentro do M ficam visíveis a quem abrir o arquivo. Use parâmetros protegidos e o gerenciamento de credenciais da fonte. Consultas: Query1."
+   },
+   {
+    "cat": "Power Query",
+    "sev": "w",
+    "t": "SQL montado por concatenação de texto",
+    "d": "Concatenar valores no SQL abre espaço para injeção de SQL e quebra o folding. Use Value.NativeQuery com parâmetros: fato_Vendas."
+   },
+   {
+    "cat": "Power Query",
+    "sev": "w",
+    "t": "Consultas com mais de 25 etapas",
+    "d": "Cadeias longas são lentas e difíceis de auditar. Consolide etapas e quebre em consultas de staging: Query1 (33)."
+   },
+   {
+    "cat": "Power Query",
+    "sev": "w",
+    "t": "Uso de Table.Buffer / List.Buffer",
+    "d": "O buffer carrega tudo em memória e quebra o query folding. Use só quando necessário: Query1."
+   },
+   {
+    "cat": "Power Query",
+    "sev": "w",
+    "t": "SELECT * em consulta nativa",
+    "d": "Traga só as colunas necessárias. Isso reduz tamanho do modelo e tempo de atualização: fato_Vendas."
+   },
+   {
+    "cat": "Power Query",
+    "sev": "i",
+    "t": "Datas fixas no código M",
+    "d": "Datas escritas no código deixam de acompanhar o tempo. Prefira parâmetros ou Date.From(DateTime.LocalNow()): fato_Vendas."
+   },
+   {
+    "cat": "Power Query",
+    "sev": "i",
+    "t": "Table.Sort no Power Query",
+    "d": "O modelo não preserva a ordem das linhas: ordene no visual e use Table.Sort só antes de remover duplicatas ou criar índice: Query1."
+   },
+   {
+    "cat": "Power Query",
+    "sev": "i",
+    "t": "Consultas SQL nativas",
+    "d": "SQL nativo desativa o query folding das etapas seguintes. Prefira views no banco e confira se o folding foi mantido: fato_Vendas."
+   },
+   {
+    "cat": "Power Query",
+    "sev": "i",
+    "t": "Consultas com nome genérico",
+    "d": "Dê nomes claros (dim_Cliente, fato_Vendas) para facilitar o entendimento do modelo: Query1."
+   }
+  ]
+ },
+ "A3_modelo_com_problemas.pbit": {
+  "score": 50,
+  "label": "Regular",
+  "verdict": "Sugestão: Corrigir antes de publicar (há achado crítico ou a nota é baixa)",
+  "f": [
+   {
+    "cat": "Design do relatório",
+    "sev": "w",
+    "t": "1 visual(is) com hierarquia automática de data",
+    "d": "A data/hora automática cria tabelas ocultas por coluna de data e aumenta o modelo. Crie uma tabela Calendário (marcada como tabela de datas) e desative a opção nas configurações do arquivo."
+   },
+   {
+    "cat": "Design do relatório",
+    "sev": "w",
+    "t": "Nenhuma tabela de datas marcada",
+    "d": "Crie uma tabela Calendário e marque-a como tabela de datas para a inteligência de tempo funcionar de forma confiável."
+   },
+   {
+    "cat": "Design do relatório",
+    "sev": "i",
+    "t": "1 tabela(s) sem relacionamento",
+    "d": "Tabelas isoladas só funcionam com medidas ou parâmetros; confirme se são intencionais: Metas."
+   },
+   {
+    "cat": "Design do relatório",
+    "sev": "i",
+    "t": "1 coluna(s) de identificador somáveis",
+    "d": "IDs numéricos com sumarização padrão viram soma sem sentido. Defina \"Não resumir\": Vendas[ID]."
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "w",
+    "t": "1 relacionamento(s) bidirecional(is)",
+    "d": "Filtro nos dois sentidos gera ambiguidade e lentidão. Prefira um sentido e use CROSSFILTER em medidas específicas: Vendas ↔ Cliente."
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "w",
+    "t": "1 relacionamento(s) muitos-para-muitos",
+    "d": "Prefira modelo estrela, com uma tabela de dimensão entre as duas: Vendas ↔ Segmento."
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "i",
+    "t": "4 coluna(s) não usadas em visuais, medidas ou relacionamentos",
+    "d": "Candidatas a remoção para reduzir o modelo (confira antes: podem alimentar filtros, ordenação, RLS ou outros relatórios): Vendas[Obs], Metas[Mês], Metas[Meta], Calendário[Ano]."
+   },
+   {
+    "cat": "Governança",
+    "sev": "w",
+    "t": "1 campo(s) com nome de dado pessoal nos visuais",
+    "d": "Campos como CPF, e-mail ou salário exigem atenção à LGPD (mascaramento, RLS, acesso restrito): Cliente.CPF."
+   },
+   {
+    "cat": "Governança",
+    "sev": "w",
+    "t": "Divisão com \"/\" em vez de DIVIDE",
+    "d": "O operador / gera erro ou infinito quando o denominador é zero; DIVIDE trata o caso. Medidas: Margem."
+   },
+   {
+    "cat": "Governança",
+    "sev": "i",
+    "t": "Medidas com IF aninhado",
+    "d": "Três ou mais IF costumam ficar mais claros com SWITCH(TRUE(); ...): Faixa."
+   },
+   {
+    "cat": "Governança",
+    "sev": "i",
+    "t": "1 medida(s) com expressão duplicada",
+    "d": "Reaproveite uma medida base: Total2 = Total."
+   },
+   {
+    "cat": "Governança",
+    "sev": "i",
+    "t": "5 medida(s) DAX sem descrição",
+    "d": "Descrições alimentam a documentação e a dica de ferramenta do campo. Preencha ao menos as medidas principais: Total, Total2, Custo, Margem, Faixa."
+   },
+   {
+    "cat": "Governança",
+    "sev": "i",
+    "t": "1 medida(s) sem uso neste arquivo",
+    "d": "Não aparecem em visuais nem em outras medidas. Podem servir a outros relatórios ou ao Analisar no Excel; caso contrário, remova: Total2."
+   }
+  ]
+ },
+ "A4_medidas_duplicadas.pbit": {
+  "score": 84,
+  "label": "Bom",
+  "verdict": "Sugestão: Publicar com ressalvas (revise os alertas de atenção antes)",
+  "f": [
+   {
+    "cat": "Design do relatório",
+    "sev": "w",
+    "t": "Nenhuma tabela de datas marcada",
+    "d": "Crie uma tabela Calendário e marque-a como tabela de datas para a inteligência de tempo funcionar de forma confiável."
+   },
+   {
+    "cat": "Governança",
+    "sev": "w",
+    "t": "1 nome(s) de medida duplicado(s)",
+    "d": "Medidas com o mesmo nome tornam as referências [Nome] ambíguas e podem esconder conflitos, por exemplo entre o modelo e o relatório: Vendas[Total] (modelo) e Vendas[Total] (relatório)."
+   },
+   {
+    "cat": "Governança",
+    "sev": "i",
+    "t": "1 medida(s) criada(s) no nível do relatório",
+    "d": "Medidas no relatório não são reaproveitadas por outros relatórios. Mova as de uso geral para o modelo semântico."
+   },
+   {
+    "cat": "Governança",
+    "sev": "i",
+    "t": "2 medida(s) com expressão duplicada",
+    "d": "Reaproveite uma medida base: Qtd = Linhas, Soma = Total."
+   }
+  ]
+ },
+ "C1_legitimo_mas_sinalizado.pbit": {
+  "score": 94,
+  "label": "Excelente",
+  "verdict": "Sugestão: Apto à revisão final (sem achados críticos ou de atenção)",
+  "f": [
+   {
+    "cat": "Design do relatório",
+    "sev": "i",
+    "t": "1 tabela(s) sem relacionamento",
+    "d": "Tabelas isoladas só funcionam com medidas ou parâmetros; confirme se são intencionais: Meta (parâmetro)."
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "i",
+    "t": "2 coluna(s) não usadas em visuais, medidas ou relacionamentos",
+    "d": "Candidatas a remoção para reduzir o modelo (confira antes: podem alimentar filtros, ordenação, RLS ou outros relatórios): Calendário[MêsNum], Meta (parâmetro)[Meta]."
+   },
+   {
+    "cat": "Power Query",
+    "sev": "i",
+    "t": "Datas fixas no código M",
+    "d": "Datas escritas no código deixam de acompanhar o tempo. Prefira parâmetros ou Date.From(DateTime.LocalNow()): Calendario."
+   }
+  ]
+ },
+ "C2_errado_mas_sem_alertas.pbit": {
+  "score": 100,
+  "label": "Excelente",
+  "verdict": "Sugestão: Apto à revisão final (sem achados críticos ou de atenção)",
+  "f": []
+ },
+ "L1_pbix_bem_construido.pbix": {
+  "score": 100,
+  "label": "Excelente",
+  "verdict": "Sugestão: Apto à revisão final (sem achados críticos ou de atenção)",
+  "f": []
+ },
+ "L2_modelo_bem_construido.pbit": {
+  "score": 100,
+  "label": "Excelente",
+  "verdict": "Sugestão: Apto à revisão final (sem achados críticos ou de atenção)",
+  "f": []
+ },
+ "L3_projeto_pbip_bem_construido.zip": {
+  "score": 98,
+  "label": "Excelente",
+  "verdict": "Sugestão: Apto à revisão final (sem achados críticos ou de atenção)",
+  "f": [
+   {
+    "cat": "Desempenho",
+    "sev": "i",
+    "t": "1 coluna(s) não usadas em visuais, medidas ou relacionamentos",
+    "d": "Candidatas a remoção para reduzir o modelo (confira antes: podem alimentar filtros, ordenação, RLS ou outros relatórios): Calendário[Mês]."
+   }
+  ]
+ }
+}

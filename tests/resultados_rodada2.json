@@ -1,0 +1,230 @@
+{
+ "A1_layout_com_problemas.pbix": {
+  "score": 54,
+  "label": "Regular",
+  "verdict": "Sugestão: Corrigir antes de publicar (há achado crítico ou a nota é baixa)",
+  "f": [
+   {
+    "cat": "Design do relatório",
+    "sev": "w",
+    "t": "Página \"Página 1\": 1 par(es) de visuais sobrepostos"
+   },
+   {
+    "cat": "Design do relatório",
+    "sev": "w",
+    "t": "Página \"Página 1\": visuais fora da área da tela"
+   },
+   {
+    "cat": "Design do relatório",
+    "sev": "i",
+    "t": "Nenhum tema personalizado"
+   },
+   {
+    "cat": "Design do relatório",
+    "sev": "i",
+    "t": "1 página(s) com nome padrão"
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "w",
+    "t": "Tabela com 10 colunas em \"Página 1\""
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "w",
+    "t": "Páginas com mais de 20 visuais"
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "w",
+    "t": "Excesso de segmentações de dados"
+   },
+   {
+    "cat": "Acessibilidade",
+    "sev": "w",
+    "t": "Quase nenhum visual tem texto alternativo"
+   },
+   {
+    "cat": "Governança",
+    "sev": "w",
+    "t": "Muitas agregações implícitas (6 contra 0 medidas)"
+   }
+  ]
+ },
+ "A2_powerquery_com_problemas.pbix": {
+  "score": 44,
+  "label": "Precisa de atenção",
+  "verdict": "Sugestão: Corrigir antes de publicar (há achado crítico ou a nota é baixa)",
+  "f": [
+   {
+    "cat": "Power Query",
+    "sev": "c",
+    "t": "Caminhos de arquivo fixos (locais ou de rede)"
+   },
+   {
+    "cat": "Power Query",
+    "sev": "c",
+    "t": "Possíveis credenciais escritas no código"
+   },
+   {
+    "cat": "Power Query",
+    "sev": "w",
+    "t": "SQL montado por concatenação de texto"
+   },
+   {
+    "cat": "Power Query",
+    "sev": "w",
+    "t": "Consultas com mais de 25 etapas"
+   },
+   {
+    "cat": "Power Query",
+    "sev": "w",
+    "t": "Uso de Table.Buffer / List.Buffer"
+   },
+   {
+    "cat": "Power Query",
+    "sev": "w",
+    "t": "SELECT * em consulta nativa"
+   },
+   {
+    "cat": "Power Query",
+    "sev": "i",
+    "t": "Datas fixas no código M"
+   },
+   {
+    "cat": "Power Query",
+    "sev": "i",
+    "t": "Table.Sort no Power Query"
+   },
+   {
+    "cat": "Power Query",
+    "sev": "i",
+    "t": "Consultas SQL nativas"
+   },
+   {
+    "cat": "Power Query",
+    "sev": "i",
+    "t": "Consultas com nome genérico"
+   }
+  ]
+ },
+ "A3_modelo_com_problemas.pbit": {
+  "score": 52,
+  "label": "Regular",
+  "verdict": "Sugestão: Corrigir antes de publicar (há achado crítico ou a nota é baixa)",
+  "f": [
+   {
+    "cat": "Design do relatório",
+    "sev": "w",
+    "t": "1 visual(is) com hierarquia automática de data"
+   },
+   {
+    "cat": "Design do relatório",
+    "sev": "w",
+    "t": "Nenhuma tabela de datas marcada"
+   },
+   {
+    "cat": "Design do relatório",
+    "sev": "i",
+    "t": "1 tabela(s) sem relacionamento"
+   },
+   {
+    "cat": "Design do relatório",
+    "sev": "i",
+    "t": "1 coluna(s) de identificador somáveis"
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "w",
+    "t": "1 relacionamento(s) bidirecional(is)"
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "w",
+    "t": "1 relacionamento(s) muitos-para-muitos"
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "i",
+    "t": "4 coluna(s) não usadas em visuais, medidas ou relacionamentos"
+   },
+   {
+    "cat": "Governança",
+    "sev": "w",
+    "t": "1 campo(s) com nome de dado pessoal nos visuais"
+   },
+   {
+    "cat": "Governança",
+    "sev": "w",
+    "t": "Divisão com \"/\" em vez de DIVIDE"
+   },
+   {
+    "cat": "Governança",
+    "sev": "i",
+    "t": "Medidas com IF aninhado"
+   },
+   {
+    "cat": "Governança",
+    "sev": "i",
+    "t": "5 medida(s) DAX sem descrição"
+   },
+   {
+    "cat": "Governança",
+    "sev": "i",
+    "t": "1 medida(s) sem uso neste arquivo"
+   }
+  ]
+ },
+ "C1_legitimo_mas_sinalizado.pbit": {
+  "score": 94,
+  "label": "Excelente",
+  "verdict": "Sugestão: Apto à revisão final (sem achados críticos ou de atenção)",
+  "f": [
+   {
+    "cat": "Design do relatório",
+    "sev": "i",
+    "t": "1 tabela(s) sem relacionamento"
+   },
+   {
+    "cat": "Desempenho",
+    "sev": "i",
+    "t": "2 coluna(s) não usadas em visuais, medidas ou relacionamentos"
+   },
+   {
+    "cat": "Power Query",
+    "sev": "i",
+    "t": "Datas fixas no código M"
+   }
+  ]
+ },
+ "C2_errado_mas_sem_alertas.pbit": {
+  "score": 100,
+  "label": "Excelente",
+  "verdict": "Sugestão: Apto à revisão final (sem achados críticos ou de atenção)",
+  "f": []
+ },
+ "L1_pbix_bem_construido.pbix": {
+  "score": 100,
+  "label": "Excelente",
+  "verdict": "Sugestão: Apto à revisão final (sem achados críticos ou de atenção)",
+  "f": []
+ },
+ "L2_modelo_bem_construido.pbit": {
+  "score": 100,
+  "label": "Excelente",
+  "verdict": "Sugestão: Apto à revisão final (sem achados críticos ou de atenção)",
+  "f": []
+ },
+ "L3_projeto_pbip_bem_construido.zip": {
+  "score": 98,
+  "label": "Excelente",
+  "verdict": "Sugestão: Apto à revisão final (sem achados críticos ou de atenção)",
+  "f": [
+   {
+    "cat": "Desempenho",
+    "sev": "i",
+    "t": "1 coluna(s) não usadas em visuais, medidas ou relacionamentos"
+   }
+  ]
+ }
+}
