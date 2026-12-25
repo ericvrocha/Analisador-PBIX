@@ -1,6 +1,6 @@
 # Analisador de PBIX
 
-**[▶ Testar agora](https://ericvrocha.github.io/Analisador-PBIX/)** — demonstração online, com exemplo de dados sintéticos. O arquivo analisado nunca sai do seu computador: todo o processamento acontece localmente, no navegador. Licença: [MIT](LICENSE).
+**[▶ Testar agora](https://ericvrocha.github.io/Analisador-PBIX/)** — demonstração online, com exemplo de dados sintéticos. O arquivo analisado nunca sai do seu computador: todo o processamento acontece localmente, no navegador. Licença: [MIT](LICENSE).  [![Testes](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml/badge.svg)](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml)  **Exemplo completo:** abra a [demonstração](https://ericvrocha.github.io/Analisador-PBIX/), clique em “Ver exemplo” (arquivo sintético gerado no navegador, sem dados reais) e veja a [saída em Markdown](exemplo/saida-do-exemplo.md). **Como a nota é calculada:** [regras e pesos da nota 0–100](docs/regras-da-nota.md).
 
 Ferramenta que analisa, no navegador e sem enviar o arquivo a nenhum serviço, relatórios do Power BI (`.pbix`, `.pbit` e projetos PBIP em `.zip`) e aponta problemas de layout, Power Query, modelo de dados, acessibilidade e governança. Produz uma nota de 0 a 100 e uma sugestão de decisão (corrigir antes de publicar, publicar com ressalvas ou apto à revisão final).
 
