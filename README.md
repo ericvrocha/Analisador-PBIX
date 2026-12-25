@@ -12,7 +12,6 @@ A nota e a sugestão são uma triagem de boas práticas. Elas não garantem que 
 - `tests/gerar_arquivos_de_teste.py`: gera os arquivos sintéticos de teste (defeitos plantados, bem construídos e casos-limite).
 - `tests/executar_testes.py`: envia cada arquivo de teste à ferramenta, em um navegador (Playwright/Chromium), e grava os achados.
 - `tests/resultados_rodada2.json` e `tests/resultados_rodada3.json`: resultados registrados nas rodadas de teste.
-- `prompts/prompts.md`: principais solicitações feitas ao assistente de IA.
 - `docs/`: documento do projeto aplicado.
 
 ## Como executar os testes
@@ -31,4 +30,15 @@ Todos os arquivos de teste são sintéticos, gerados por programa. Não há dado
 
 ## Uso de IA generativa
 
-O código, os testes e parte dos textos foram produzidos com apoio do Claude (Anthropic), em uso substancial, e revisados por mim. As principais solicitações estão em `prompts/prompts.md`.
+
+![Analisador de PBIX](docs/screenshot.png)
+
+## Novidades (25/12/2026)
+
+- Exportar análise em **HTML** e **PDF** (imprimir), além de JSON/CSV.
+- **Comparar duas versões**: selecione dois JSON exportados (antes/depois) e veja nota, achados novos e resolvidos.
+- **English**: abra com `?lang=en` (alternância PT/EN na navegação). [README in English](README.en.md)
+- Novas regras: RLS (papéis sem filtro / campos pessoais sem RLS), atualização incremental, cardinalidade (sem declaração, um-para-um, muitos-para-muitos) e medidas sem pasta de exibição.
+- `DataModel` comprimido de `.pbix` continua ilegível no navegador: a ferramenta avisa e indica `.pbit`/PBIP ou Tabular Editor/BPA.
+- **CLI** (Node ≥ 18, sem dependências): `node cli/analisador.mjs arquivo.pbit --json` ou `--md`.
+- Histórico: [CHANGELOG.md](CHANGELOG.md)
