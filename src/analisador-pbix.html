@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://ericvrocha.github.io; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Analisador de PBIX</title><link rel="icon" href="https://ericvrocha.github.io/portfolio/favicon.svg" type="image/svg+xml"><script>(function(){try{var t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('pbix-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<style>
+:root{--bg:#f6f6f3;--cd:#fff;--tx:#1d1d1b;--mu:#6c6c66;--bd:#e3e3dc;--y:#f2c811;--c:#d64545;--w:#d98a00;--i:#3b7dd8;--ok:#2e9d5b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--cd:#1e1e1c;--tx:#efefea;--mu:#9a9a92;--bd:#32322e}}
+:root[data-theme="dark"]{--bg:#141413;--cd:#1e1e1c;--tx:#efefea;--mu:#9a9a92;--bd:#32322e}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:26px;margin:0 0 4px}h1 span{background:var(--y);color:#111;padding:0 8px;border-radius:6px}
+.sub{color:var(--mu);margin:0 0 20px}
+#drop{border:2px dashed var(--bd);background:var(--cd);border-radius:14px;padding:34px 18px;text-align:center;cursor:pointer;transition:.15s}
+#drop.on,#drop:hover{border-color:var(--y)}
+#drop b{display:block;font-size:17px}#drop small{color:var(--mu)}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-top:16px}
+.top{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;--k:var(--ok);width:112px;height:112px;border-radius:50%;background:conic-gradient(var(--k) calc(var(--p)*1%),var(--bd) 0);display:grid;place-items:center;flex:none}
+.ring div{width:88px;height:88px;border-radius:50%;background:var(--cd);display:grid;place-items:center;font-size:30px;font-weight:700}
+.bars{flex:1;min-width:230px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:140px 1fr 34px;gap:8px;align-items:center;font-size:13px}
+.bar i{height:8px;border-radius:4px;background:var(--bd);overflow:hidden;display:block}.bar i u{display:block;height:100%;background:var(--y)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:16px}
+.stat{border:1px solid var(--bd);border-radius:10px;padding:10px}.stat b{font-size:20px;display:block}.stat span{color:var(--mu);font-size:12px}
+h2{font-size:17px;margin:26px 0 8px}
+.f{border:1px solid var(--bd);border-left:5px solid var(--i);background:var(--cd);border-radius:10px;padding:11px 14px;margin:8px 0}
+.f.c{border-left-color:var(--c)}.f.w{border-left-color:var(--w)}.f.i{border-left-color:var(--i)}
+.f b{display:block}.f p{margin:3px 0 0;color:var(--mu);font-size:14px}.f em{font-style:normal;color:var(--tx)}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.f.c .tag{color:var(--c)}.f.w .tag{color:var(--w)}.f.i .tag{color:var(--i)}
+.ok{color:var(--ok);font-size:14px;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{border:1px solid var(--bd);border-radius:20px;padding:2px 10px;font-size:13px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.wf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}@media(max-width:640px){.wf{grid-template-columns:1fr}}.wf svg{width:100%;height:auto;border:1px solid var(--bd);border-radius:8px;display:block}.wf h3{font-size:13px;margin:0 0 4px;color:var(--mu)}.lg{font-size:13px;color:var(--mu)}.todo{margin:10px 0 0;padding-left:20px;font-size:14px;color:var(--mu)}.todo li{margin:3px 0}.note{font-size:13px;color:var(--mu);margin-top:18px}
+
+#nav{position:fixed;left:0;top:0;bottom:0;width:220px;overflow:auto;padding:18px 12px;background:var(--cd);border-right:1px solid var(--bd);z-index:5;font-size:14px}
+#nav .nt{font-weight:700;margin:0 6px 12px}#nav .nt span{background:var(--y);color:#111;padding:0 6px;border-radius:5px}
+#nav .ng{color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.06em;margin:14px 6px 4px}
+#nav button{display:flex;width:100%;justify-content:space-between;gap:8px;padding:6px 8px;border:0;border-radius:8px;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+#nav button:hover{background:var(--bg)}#nav button.on{background:var(--y);color:#111;font-weight:600}
+#nav button i{font-style:normal;color:var(--mu);font-size:12px}#nav button.on i{color:#111}
+#out h2,#dax h2{scroll-margin-top:56px}
+@media(min-width:900px){body{padding-left:220px}}
+@media(max-width:899px){#nav{position:sticky;top:env(safe-area-inset-top,0px);width:auto;bottom:auto;display:flex;gap:4px;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--bd)}#nav .nt,#nav .ng{display:none}#nav button{width:auto;white-space:nowrap}}
+.lib-bar{display:flex;gap:8px;margin:10px 0}#lq{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);color:var(--tx);font:inherit}#lq:focus{outline:2px solid var(--y);outline-offset:1px}
+.lcat button{border:1px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:20px;padding:2px 10px;font:inherit;font-size:13px;cursor:pointer}.lcat button.on{background:var(--y);color:#111;border-color:var(--y);font-weight:600}
+details.lf{border:1px solid var(--bd);background:var(--cd);border-radius:10px;margin:6px 0}details.lf[open]{border-color:var(--y)}details.lf summary{cursor:pointer;padding:9px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lf summary b{font-family:ui-monospace,Consolas,monospace}.lf .lc{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.lf .lu{font-size:11px;background:var(--y);color:#111;border-radius:10px;padding:0 8px;font-weight:600}
+.lf .lb{padding:0 12px 12px;font-size:14px}.lf pre{white-space:pre-wrap;overflow:auto;margin:4px 0;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:12.5px}.lf h4{font-size:11px;text-transform:uppercase;color:var(--mu);margin:10px 0 2px;letter-spacing:.05em}
+.fnb{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:1px 9px;font:inherit;font-size:12px;cursor:pointer;margin:2px 3px 0 0}.fnb:hover{border-color:var(--y)}
+@media print{#nav,#drop,#fi{display:none!important}body{padding-left:0!important}#md,#cp,#pr,#lib,#libh,#libb{display:none!important}}
+:root{--bg:#f4f6f8;--cd:#fff;--tx:#141c26;--mu:#54657a;--bd:rgba(20,35,55,.16);--y:#e8bd2a}:root[data-theme="dark"]{--bg:#10151d;--cd:#171f2a;--tx:#eceff3;--mu:#9aa7b8;--bd:rgba(190,205,225,.14)}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--cd:#171f2a;--tx:#eceff3;--mu:#9aa7b8;--bd:rgba(190,205,225,.14)}}.card,#drop{border-radius:10px}h1 span{border-radius:6px}#nav .nt .bars-logo{background:transparent;padding:0}.byline{color:var(--mu);margin:0 0 14px;font-size:14px}.byline a{color:var(--tx);font-weight:600}.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;color:var(--tx);text-decoration:none}.bars-logo{display:inline-flex;align-items:flex-end;gap:2px}.bars-logo i{display:block;width:4px;background:var(--y);border-radius:1px}.bars-logo i:nth-child(1){height:8px}.bars-logo i:nth-child(2){height:13px}.bars-logo i:nth-child(3){height:18px}.nt a{color:var(--mu);font-size:13px}#n3{background:var(--y);color:#111;font-weight:700;border-radius:999px;text-align:center}#n1{border:1px solid var(--bd);border-radius:999px;text-align:center}#themeBtn{border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--tx);padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}footer.byline{margin-top:34px;border-top:1px solid var(--bd);padding-top:16px}@media(max-width:899px){#nav{display:flex;overflow-x:auto;white-space:nowrap;align-items:center;gap:6px;scrollbar-width:none}#nav::-webkit-scrollbar{display:none}#nav button{width:auto;flex:none}#navd{display:contents}.ng{display:none}.nt{display:flex;align-items:center;gap:10px;flex:none}} #nav .nt{display:flex!important;align-items:center;gap:10px;flex:none}#nav #n3{background:var(--y)!important;color:#111!important;font-weight:700;border-radius:999px}#nav #n1{border:1px solid var(--bd)!important;border-radius:999px}</style>
+</style></head><body><nav id="nav" aria-label="Navegação"><div class="nt"><a class="brand" href="https://ericvrocha.github.io/portfolio/"><span class="bars-logo" aria-hidden="true"><i></i><i></i><i></i></span>Eric Rocha</a> <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a> <button id="themeBtn" type="button" style="width:auto" aria-label="Alternar tema claro/escuro">Tema</button></div><button type="button" id="n0">Enviar arquivo</button><button type="button" id="n3">Ver exemplo</button><div id="navd"></div><div class="ng">Documentação</div><button type="button" id="n2">Biblioteca de funções DAX</button><button type="button" id="n4">Receitas DAX e M</button><button type="button" id="n5">Regras e histórico</button></nav><main>
+<h1>Analisador de <span>PBIX</span></h1><p class="byline">por Eric Rocha · <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> · <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a></p>
+<p class="sub">Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
+<div id="drop"><b>Arraste o .pbix aqui ou clique para escolher</b><small>Relatório, Power Query, desempenho, acessibilidade e governança</small></div>
+<input id="fi" type="file" accept=".pbix,.pbit,.zip" hidden>
+<div id="out"></div>
+<section id="rec"><h2 id="rech">Receitas de DAX e Power Query</h2><div id="recb"></div></section><section id="cfg"><h2 id="cfgh">Regras e histórico</h2><div id="cfgb"></div></section>
+<section id="dax"><h2 id="libh">Biblioteca de funções DAX</h2><div id="libb"></div></section>
+<p class="note">Limitação: o modelo de dados (DataModel: DAX, relacionamentos, tipos) é comprimido em formato proprietário e não pode ser lido no navegador. A análise cobre o layout do relatório, as consultas do Power Query e a estrutura do arquivo. Para analisar o modelo, use o Best Practice Analyzer do Tabular Editor.</p>
+<footer class="byline">Analisador de PBIX, por Eric Rocha · <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> · <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a> · <a href="https://github.com/ericvrocha/Analisador-PBIX/blob/main/docs/regras-da-nota.md">Regras da nota</a> · <a href="https://github.com/ericvrocha/Analisador-PBIX/blob/main/exemplo/saida-do-exemplo.md">Saída do exemplo</a></footer></main>
+<script>
+'use strict';
+/* ---------- utilitários de segurança ---------- */
+// Escapa texto para HTML (nós de texto e atributos entre aspas).
+const E=s=>String(s).replace(/[&<>"'`]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'}[c]));
+// Todo número vindo do arquivo passa por N(): só números finitos e limitados chegam ao HTML/SVG.
+const N=(x,d=0)=>{const n=typeof x==='number'?x:(typeof x==='string'&&x.trim()!==''?Number(x):NaN);return Number.isFinite(n)?Math.max(-1e6,Math.min(1e6,n)):d};
+const I=x=>Number.isFinite(x)?Math.max(0,Math.trunc(x)):0;                          // contagens e tamanhos (sem teto geométrico)
+const R=x=>Math.round(N(x)*10)/10;                                   // número seguro para atributos SVG
+const S=(x,max=200)=>(typeof x==='string'||typeof x==='number')?String(x).slice(0,max):''; // texto limitado
+const A=x=>Array.isArray(x)?x:[];
+const O=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+const dim=(x,d)=>{const n=N(x,d);return n>=1&&n<=20000?n:d};
+
+/* ---------- limites contra arquivos maliciosos (DoS) ---------- */
+const MB=1048576;
+const LIM={file:10*1024*MB,entries:20000,layout:100*MB,dm:200*MB,m:50*MB,visualJson:5*MB,budget:400*MB,
+  pages:500,vis:3000,ovVis:600,keep:200,svgVis:400,types:200,mEntries:200,queries:2000,findings:300,images:2000};
+class LimitError extends Error{constructor(k){super('limit:'+k);this.kind=k}}
+
+const $=s=>document.querySelector(s);
+const CATS=['Design do relatório','Desempenho','Power Query','Acessibilidade','Governança'];
+const DEC=new Set(['textbox','image','shape','basicShape','actionButton','group','pageNavigator','bookmarkNavigator']);
+const F=[],add=(c,s,t,d)=>{if(F.length<LIM.findings)F.push({c,s,t,d})};
+const pj=s=>{try{return O(typeof s==='string'?JSON.parse(s):s)}catch(e){return{}}};
+const fmt=n=>n>=1073741824?(n/1073741824).toFixed(1)+' GB':n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
+const td=u=>new TextDecoder('utf-8').decode(u);
+const msg=t=>{$('#out').innerHTML='<div class="card">'+E(t)+'</div>';$('#navd').textContent='';renderLib([])};
+let NIO=null,LASTSNAP=null;
+const CF={vis:20,sl:6,st:25,pc:12,pw:6,pi:2},CD={...CF},CL=[['vis','Máx. visuais por página'],['sl','Máx. segmentações por página'],['st','Máx. etapas por consulta M'],['pc','Peso: crítico'],['pw','Peso: atenção'],['pi','Peso: sugestão']];
+try{const o=O(JSON.parse(localStorage.getItem('pbixcfg')));for(const k of Object.keys(CD))if(k in o)CF[k]=Math.max(0,Math.min(1000,Math.round(N(o[k],CD[k]))))}catch(e){}
+const svc=()=>{try{localStorage.setItem('pbixcfg',JSON.stringify(CF))}catch(e){}};
+function buildCfg(){$('#cfgb').innerHTML=`<div class='lg'>Ajuste os limites e os pesos da nota. Ficam salvos neste navegador e valem a partir da próxima análise. O histórico de notas por arquivo (apenas nome e nota) também fica só aqui.</div><div class='card'>${CL.map(([k,t])=>`<label style='display:inline-block;margin:4px 12px 4px 0'>${E(t)} <input type='number' min='0' max='1000' data-k='${k}' value='${I(CF[k])}' style='width:70px'></label>`).join('')}<button type='button' id='cfgr' class='fnb'>Restaurar padrão</button></div>`;
+  $('#cfgb').oninput=e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||!(k in CD))return;CF[k]=Math.max(0,Math.min(1000,Math.round(N(e.target.value,CD[k]))));svc()};
+  $('#cfgr').onclick=()=>{Object.assign(CF,CD);svc();buildCfg()}}
+const RECS=[
+['DAX','Acumulado no ano (YTD)',`Vendas YTD = TOTALYTD([Total Vendas]; Calendário[Data])`],
+['DAX','Mesmo período do ano anterior',`Vendas AA = CALCULATE([Total Vendas]; SAMEPERIODLASTYEAR(Calendário[Data]))`],
+['DAX','Variação % contra o ano anterior',`Var % AA = DIVIDE([Total Vendas] - [Vendas AA]; [Vendas AA])`],
+['DAX','% do total',`% do Total = DIVIDE([Total Vendas]; CALCULATE([Total Vendas]; ALLSELECTED(Produto)))`],
+['DAX','Média móvel de 3 meses',`Média Móvel 3M = DIVIDE(CALCULATE([Total Vendas]; DATESINPERIOD(Calendário[Data]; MAX(Calendário[Data]); -3; MONTH)); 3)`],
+['DAX','Curva ABC (% acumulado)',`% Acumulado =\nVAR vAtual = [Total Vendas]\nVAR vTotal = CALCULATE([Total Vendas]; ALLSELECTED(Produto))\nVAR vAcum = SUMX(FILTER(ALLSELECTED(Produto); [Total Vendas] >= vAtual); [Total Vendas])\nRETURN DIVIDE(vAcum; vTotal)`],
+['DAX','Ranking dinâmico',`Ranking = RANKX(ALLSELECTED(Produto[Nome]); [Total Vendas]; ; DESC; DENSE)`],
+['M','Tabela Calendário',`let\n    Inicio = #date(2020, 1, 1),\n    Fim = Date.EndOfYear(Date.From(DateTime.LocalNow())),\n    Datas = List.Dates(Inicio, Duration.Days(Fim - Inicio) + 1, #duration(1, 0, 0, 0)),\n    Tabela = Table.FromList(Datas, Splitter.SplitByNothing(), {"Data"}),\n    Tipada = Table.TransformColumnTypes(Tabela, {{"Data", type date}})\nin\n    Tipada`],
+['M','Parâmetro de caminho',`"C:\\Dados" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]`],
+['M','Remover duplicatas e vazios',`Table.SelectRows(Table.Distinct(Origem), each [Id] <> null)`],
+['M','Despivotar colunas de meses',`Table.UnpivotOtherColumns(Origem, {"Produto"}, "Mês", "Valor")`],
+['M','Combinar CSVs de uma pasta',`let\n    Origem = Folder.Files(Caminho),\n    Csvs = Table.SelectRows(Origem, each [Extension] = ".csv"),\n    Dados = Table.AddColumn(Csvs, "T", each Table.PromoteHeaders(Csv.Document([Content], [Delimiter = ";", Encoding = 65001]))),\n    Final = Table.Combine(Dados[T])\nin\n    Final`],
+['M','Mesclar consultas (left join)',`Table.NestedJoin(Vendas, {"ClienteID"}, Cliente, {"ID"}, "Cliente", JoinKind.LeftOuter)`]];
+function buildRec(){$('#recb').innerHTML=`<div class='lg'>Modelos prontos para adaptar. DAX usa ponto e vírgula (configuração em português); M usa vírgula.</div>`+RECS.map(([t,n,c],i)=>`<details class='lf'><summary><span class='lc'>${E(t)}</span><b>${E(n)}</b></summary><div class='lb'><pre>${E(c)}</pre><button type='button' class='fnb' data-cp='${i}'>Copiar</button></div></details>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;const r=RECS[+b.dataset.cp];if(!r)return;const t=document.createElement('textarea');t.value=r[2];document.body.appendChild(t);t.select();try{document.execCommand('copy');b.textContent='Copiado'}catch(x){}t.remove()});
+function mkzip(fs){const te=new TextEncoder(),ps=[],cd=[],ks=Object.keys(fs);let off=0;
+  for(const n of ks){const nb=te.encode(n),d=fs[n],db=typeof d==='string'?te.encode(d):d,h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(18,db.length,true);h.setUint32(22,db.length,true);h.setUint16(26,nb.length,true);ps.push(h.buffer,nb,db);
+    const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint32(20,db.length,true);c.setUint32(24,db.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);cd.push(c.buffer,nb);off+=30+nb.length+db.length}
+  const cs=cd.reduce((a,b)=>a+b.byteLength,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,ks.length,true);e.setUint16(10,ks.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...ps,...cd,e.buffer])}
+async function demo(){window.scrollTo({top:0,behavior:'smooth'});
+  const vc=(t,x,y,w,h,f)=>({x,y,width:w,height:h,config:JSON.stringify({singleVisual:{visualType:t,prototypeQuery:{Select:f.map(n=>n[0]==='*'?{Name:n.slice(1),Measure:{}}:{Name:n})}}})});
+  const lay={sections:[{displayName:'Resumo de Vendas',width:1280,height:720,config:'{}',visualContainers:[vc('slicer',20,10,200,60,['Calendário.Ano']),vc('card',20,80,200,100,['*Vendas.Total']),vc('card',230,80,200,100,['*Vendas.Margem']),vc('lineChart',20,190,700,300,['Calendário.Data.Variation.Date Hierarchy.Ano','*Vendas.Total']),vc('tableEx',300,250,600,300,['Cliente.Nome','Cliente.CPF','Vendas.Valor','Vendas.ClienteID','Vendas.Data','Cliente.ID','Calendário.Data','Vendas.Obs','Cliente.Nome']),vc('slicer',1100,10,150,60,['Cliente.Nome'])]}],config:'{}'};
+  const mdl={model:{tables:[{name:'Vendas',columns:[{name:'Valor',dataType:'double'},{name:'ClienteID',dataType:'int64',summarizeBy:'sum'},{name:'Data',dataType:'dateTime'},{name:'Obs',dataType:'string'}],measures:[{name:'Total',expression:'SUM(Vendas[Valor])',formatString:'#,0',description:'Soma das vendas'},{name:'Margem',expression:'[Total] / [Custo]'},{name:'Custo',expression:'SUM(Vendas[Valor]) * 0.7'}]},{name:'Cliente',columns:[{name:'ID',dataType:'int64'},{name:'Nome',dataType:'string'},{name:'CPF',dataType:'string'}],measures:[]},{name:'Calendário',columns:[{name:'Data',dataType:'dateTime'},{name:'Ano',dataType:'int64'}],measures:[]}],relationships:[{fromTable:'Vendas',fromColumn:'ClienteID',toTable:'Cliente',toColumn:'ID',crossFilteringBehavior:'bothDirections'},{fromTable:'Vendas',fromColumn:'Data',toTable:'Calendário',toColumn:'Data'}]}};
+  const inner=new Uint8Array(await mkzip({'Formulas/Section1.m':'section Section1;\nshared Vendas = let\n    Source = Sql.Database("srv-dw", "vendas"),\n    A = Table.Buffer(Source)\nin\n    A;\nshared Cliente = let\n    Source = Excel.Workbook(File.Contents("C:\\Dados\\clientes.xlsx"))\nin\n    Source;\n'}).arrayBuffer()),dm=new Uint8Array(8+inner.length);
+  new DataView(dm.buffer).setUint32(4,inner.length,true);dm.set(inner,8);
+  run(new File([mkzip({'Report/Layout':JSON.stringify(lay),'DataModelSchema':JSON.stringify(mdl),'DataMashup':dm})],'exemplo.pbit'))}
+function buildNav(){const d=$('#navd');d.textContent='';if(NIO)NIO.disconnect();const items=[];let last='';
+  const g=t=>{const e=document.createElement('div');e.className='ng';e.textContent=t;d.appendChild(e)};
+  const add=(t,el,n)=>{const b=document.createElement('button');b.type='button';b.textContent=t;
+    if(n!==undefined){const i=document.createElement('i');i.textContent=n;b.appendChild(i)}
+    b.onclick=()=>el.scrollIntoView({behavior:'smooth',block:'start'});d.appendChild(b);items.push([b,el])};
+  const first=$('#out').firstElementChild;if(first){g('Visão geral');add('Nota e resumo',first)}
+  document.querySelectorAll('#out h2').forEach(h=>{const t=h.textContent,c=CATS.includes(t),grp=c?'Diagnóstico':/Resumo/.test(t)?'Exportar':'Detalhamento';
+    if(grp!==last){g(grp);last=grp}add(t,h,c?F.filter(f=>f.c===t).length:undefined)});
+  items.push([$('#n2'),$('#libh')],[$('#n4'),$('#rech')],[$('#n5'),$('#cfgh')]);
+  if(window.IntersectionObserver){NIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)items.forEach(([b,el])=>b.classList.toggle('on',el===e.target))}),{rootMargin:'-10% 0px -75% 0px'});items.forEach(([,el])=>NIO.observe(el))}
+}
+
+/* Leitor ZIP próprio: lê só o diretório central e os itens necessários via Blob.slice (arquivos de até 10 GB
+   sem carregá-los na memória; suporta ZIP64). Cada item é descompactado com teto de bytes e orçamento global. */
+const u16=(d,o)=>d.getUint16(o,true),u32=(d,o)=>d.getUint32(o,true),u64=(d,o)=>{const n=Number(d.getBigUint64(o,true));if(!Number.isSafeInteger(n))throw new Error('zip');return n};
+async function inflate(blob,max,budget){
+  const rd=blob.stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+  const chunks=[];let got=0;
+  try{for(;;){const r=await rd.read();if(r.done)break;
+    got+=r.value.length;budget.left-=r.value.length;
+    if(got>max)throw new LimitError('file');
+    if(budget.left<0)throw new LimitError('budget');
+    chunks.push(r.value)}}
+  catch(e){try{await rd.cancel()}catch(_){}throw e}
+  const o=new Uint8Array(got);let p=0;for(const c of chunks){o.set(c,p);p+=c.length}return o;
+}
+async function openZip(blob){
+  const size=blob.size;
+  const tail=new Uint8Array(await blob.slice(Math.max(0,size-65600)).arrayBuffer());
+  const tv=new DataView(tail.buffer,tail.byteOffset,tail.byteLength);
+  let e=-1;for(let i=tail.length-22;i>=0;i--)if(u32(tv,i)===0x06054b50){e=i;break}
+  if(e<0)throw new Error('zip');
+  let count=u16(tv,e+10),cdSize=u32(tv,e+12),cdOff=u32(tv,e+16);
+  if(count===0xFFFF||cdSize===0xFFFFFFFF||cdOff===0xFFFFFFFF){            // ZIP64
+    const l=e-20;if(l<0||u32(tv,l)!==0x07064b50)throw new Error('zip');
+    const ro=u64(tv,l+8),rv=new DataView(await blob.slice(ro,ro+56).arrayBuffer());
+    if(rv.byteLength<56||u32(rv,0)!==0x06064b50)throw new Error('zip');
+    count=u64(rv,32);cdSize=u64(rv,40);cdOff=u64(rv,48);
+  }
+  if(count>LIM.entries||cdSize>64*MB)throw new LimitError('entries');
+  if(cdOff+cdSize>size)throw new Error('zip');
+  const cd=new Uint8Array(await blob.slice(cdOff,cdOff+cdSize).arrayBuffer()),cv=new DataView(cd.buffer,cd.byteOffset,cd.byteLength);
+  const ents=new Map();let p=0;
+  for(let i=0;i<count;i++){
+    if(p+46>cd.length||u32(cv,p)!==0x02014b50)throw new Error('zip');
+    const flags=u16(cv,p+8),method=u16(cv,p+10),nl=u16(cv,p+28),xl=u16(cv,p+30),cl=u16(cv,p+32);
+    let comp=u32(cv,p+20),unc=u32(cv,p+24),off=u32(cv,p+42);
+    if(p+46+nl+xl+cl>cd.length)throw new Error('zip');
+    const name=td(cd.subarray(p+46,p+46+nl));
+    for(let x=p+46+nl,xe=x+xl;x+4<=xe;){const id=u16(cv,x),sz=u16(cv,x+2);
+      if(id===1){let q=x+4;
+        if(unc===0xFFFFFFFF){unc=u64(cv,q);q+=8}
+        if(comp===0xFFFFFFFF){comp=u64(cv,q);q+=8}
+        if(off===0xFFFFFFFF){off=u64(cv,q)}}
+      x+=4+sz}
+    p+=46+nl+xl+cl;
+    if(!name.endsWith('/'))ents.set(name,{flags,method,comp,unc,off});
+  }
+  return{
+    names:[...ents.keys()],
+    has:n=>ents.has(n),
+    usize:n=>{const m=ents.get(n);return m?m.unc:null},
+    async read(n,max,budget){                      // devolve Uint8Array ou null (item ausente/ilegível)
+      const m=ents.get(n);if(!m||(m.flags&1))return null;
+      if(m.unc>max)throw new LimitError('file');
+      if(m.off+30>size)return null;
+      const lh=new DataView(await blob.slice(m.off,m.off+30).arrayBuffer());
+      if(lh.byteLength<30||u32(lh,0)!==0x04034b50)return null;
+      const st=m.off+30+u16(lh,26)+u16(lh,28);if(st+m.comp>size)return null;
+      const data=blob.slice(st,st+m.comp);
+      try{
+        if(m.method===0){if(m.comp>max)throw new LimitError('file');budget.left-=m.comp;if(budget.left<0)throw new LimitError('budget');return new Uint8Array(await data.arrayBuffer())}
+        if(m.method===8)return await inflate(data,max,budget);
+        return null;
+      }catch(e){if(e instanceof LimitError)throw e;return null}
+    }};
+}
+
+/* ---------- normalização dos dados lidos do arquivo ---------- */
+const fid=x=>{const c=O(x.Column||x.Measure||O(O(x.Aggregation).Expression).Column),e=O(O(c.Expression).SourceRef);return S(e.Entity,80)&&S(c.Property,80)?S(e.Entity,80)+'.'+S(c.Property,80):''};
+const normSel=x=>{x=O(x);const n=S(x.Name,200);return{Name:n,id:n.replace(/^\w+\((.*)\)$/,'$1')||fid(x),Aggregation:!!x.Aggregation,Measure:!!x.Measure}};
+const mkV=(x,y,w,h,type,sel,alt)=>({x:N(x),y:N(y),w:N(w),h:N(h),type:S(type,60)||'unknown',sel:A(sel).slice(0,200).map(normSel),alt:!!alt});
+
+async function readLayout(zip,budget){
+  const u=await zip.read('Report/Layout',LIM.layout,budget);if(!u)return null;
+  for(const enc of['utf-16le','utf-8']){try{return{j:O(JSON.parse(new TextDecoder(enc).decode(u).replace(/^\uFEFF/,''))),size:u.length}}catch(e){}}
+  return null;
+}
+function pagesFromLayout(L){
+  const secs=A(L.sections);const out=[];
+  for(const s0 of secs.slice(0,LIM.pages)){const s=O(s0),vcs=A(s.visualContainers);
+    const vs=vcs.slice(0,LIM.vis).map(v0=>{const v=O(v0),c=pj(v.config),sv=O(c.singleVisual);
+      const alt=O(O(A(O(sv.vcObjects).general)[0]).properties).altText;
+      return mkV(v.x,v.y,v.width,v.height,sv.visualType||(c.singleVisualGroup?'group':'unknown'),O(sv.prototypeQuery).Select,alt)});
+    out.push({name:S(s.displayName||s.name,120),hidden:pj(s.config).visibility===1,W:dim(s.width,1280),H:dim(s.height,720),vs,nTotal:vcs.length})}
+  return{pages:out,cut:secs.length>LIM.pages||secs.some(s=>A(O(s).visualContainers).length>LIM.vis)};
+}
+async function readPBIR(zip,names,budget){
+  const pg=new Map();let cut=false,skipped=0;   // Map: nomes como "__proto__" não poluem protótipos
+  for(const n of names){
+    const m=n.match(/^Report\/definition\/pages\/([^/]+)\/(page\.json|visuals\/[^/]+\/visual\.json)$/);if(!m)continue;
+    if(!pg.has(m[1])){if(pg.size>=LIM.pages){cut=true;continue}pg.set(m[1],{name:S(m[1],120),vs:[],hidden:false,W:1280,H:720,nTotal:0})}
+    const p=pg.get(m[1]),isPage=m[2]==='page.json';
+    if(!isPage){p.nTotal++;if(p.vs.length>=LIM.vis){cut=true;continue}}
+    let j;try{const u=await zip.read(n,LIM.visualJson,budget);if(!u)continue;j=O(JSON.parse(td(u)))}
+    catch(e){if(e instanceof LimitError&&e.kind==='budget')throw e;if(e instanceof LimitError)skipped++;continue}
+    if(isPage){p.name=S(j.displayName,120)||S(m[1],120);p.hidden=j.visibility==='HiddenInViewMode';p.W=dim(j.width,1280);p.H=dim(j.height,720)}
+    else{const v=O(j.visual),sel=[];
+      Object.values(O(O(v.query).queryState)).forEach(r=>A(O(r).projections).forEach(x=>{if(sel.length<200)sel.push(O(x).field)}));
+      const o=O(j.position);p.vs.push(mkV(o.x,o.y,o.width,o.height,v.visualType||'group',sel,/altText/.test(JSON.stringify(j))))}
+  }
+  return{pages:[...pg.values()],cut,skipped};
+}
+async function readM(zip,budget){
+  if(!zip.has('DataMashup'))return null;
+  try{const u=await zip.read('DataMashup',LIM.dm,budget);if(!u||u.length<8)return null;
+    const len=new DataView(u.buffer,u.byteOffset,u.byteLength).getUint32(4,true);if(len>u.length-8)return null;
+    const inner=await openZip(new Blob([u.subarray(8,8+len)]));
+    if(inner.names.length>LIM.mEntries)return null;
+    const m=await inner.read('Formulas/Section1.m',LIM.m,budget);return m?td(m):null}
+  catch(e){if(e instanceof LimitError)throw e;return null}
+}
+const list=a=>a.slice(0,5).join(', ')+(a.length>5?` e mais ${a.length-5}`:'');
+
+/* ---------- análise ---------- */
+let busy=false;
+async function run(file){
+  if(busy)return;busy=true;
+  try{await analyze(file)}
+  catch(e){msg(e instanceof LimitError?'O arquivo excede os limites de segurança da análise (tamanho descompactado ou quantidade de itens). Ele não foi processado.':'Não foi possível analisar este arquivo (estrutura inesperada).')}
+  finally{busy=false}
+}
+async function analyze(file){
+  F.length=0;
+  if(!file||!/\.(pbix|pbit|zip)$/i.test(S(file.name,300))){msg('Selecione um arquivo .pbix, .pbit ou o .zip de um projeto PBIP.');return}
+  if(!(file.size>0)||file.size>LIM.file){msg('Arquivo vazio ou acima de '+fmt(LIM.file)+'.');return}
+  if(typeof DecompressionStream==='undefined'){msg('Este navegador não suporta a leitura necessária. Use uma versão recente do Chrome, Edge, Firefox ou Safari.');return}
+  msg('Analisando…');
+  let zip;try{zip=await openZip(file)}catch(e){if(e instanceof LimitError)throw e;msg('Não foi possível abrir o arquivo. Ele é um .pbix válido?');return}
+  {const al=new Map();zip.names.forEach(n=>{const m=n.match(/^(?:.*\/)?[^\/]*\.Report\/(.*)$/);if(m)al.set('Report/'+m[1],n)});
+   if(al.size){const z0=zip;zip={names:[...z0.names,...al.keys()],has:n=>z0.has(al.get(n)||n),usize:n=>z0.usize(al.get(n)||n),read:(n,mx,b)=>z0.read(al.get(n)||n,mx,b)}}}
+  const names=zip.names;
+  const budget={left:LIM.budget};
+  let pages=[],layoutSize=0,cfg={},cut=false,skipped=0;
+  const L=await readLayout(zip,budget);
+  if(L){const r=pagesFromLayout(L.j);pages=r.pages;cut=r.cut;layoutSize=L.size;cfg=pj(L.j.config)}
+  else if(names.some(n=>n.startsWith('Report/definition/'))){const r=await readPBIR(zip,names,budget);pages=r.pages;cut=r.cut;skipped=r.skipped}
+  const hasModel=zip.has('DataModel'),live=zip.has('Connections')&&!hasModel;
+
+  // Estrutura / governança
+  if(file.size>100*1048576)add('Desempenho','w','Arquivo grande ('+fmt(file.size)+')','Arquivos acima de 100 MB demoram para abrir e publicar. Remova colunas e tabelas não usadas, reduza a cardinalidade (ex.: separe data e hora), use agregações ou importação incremental.');
+  if(layoutSize>5*1048576)add('Desempenho','w','Layout muito pesado ('+fmt(layoutSize)+')','Muitos visuais e formatações pesam no layout. Divida o relatório em páginas menores ou em vários relatórios sobre o mesmo modelo.');
+  if(live)add('Governança','i','Conexão ativa (live connection)','O arquivo não contém modelo próprio. Mantenha o modelo semântico centralizado e certificado, e crie medidas apenas quando necessário.');
+  const imgs=[];let ni=0;for(const n of names){if(!/StaticResources\/.*\.(png|jpe?g|gif|bmp)$/i.test(n))continue;if(++ni>LIM.images)break;const s=zip.usize(n);if(s!==null&&s>500*1024)imgs.push(S(n.split('/').pop(),80)+' ('+fmt(s)+')')}
+  if(imgs.length)add('Desempenho','w',imgs.length+' imagem(ns) grande(s) embutida(s)','Imagens acima de 500 KB aumentam o arquivo e o tempo de carga. Comprima ou redimensione: '+list(imgs)+'.');
+  const th=O(cfg.themeCollection);
+  if(pages.length&&!th.customTheme)add('Design do relatório','i','Nenhum tema personalizado','Use um tema JSON da sua marca para garantir cores, fontes e formatação consistentes em todos os visuais, em vez de formatar visual a visual.');
+  const bm=A(cfg.bookmarks).length;
+  if(bm>15)add('Desempenho','i',bm+' indicadores (bookmarks)','Muitos indicadores deixam a manutenção difícil. Considere parâmetros de campo ou páginas de detalhamento (drillthrough) no lugar de alguns deles.');
+  const ext=A(cfg.modelExtensions).flatMap(x=>A(O(x).entities)).flatMap(e=>A(O(e).measures)).length;
+  if(ext)add('Governança','i',ext+' medida(s) criada(s) no nível do relatório','Medidas no relatório não são reaproveitadas por outros relatórios. Mova as de uso geral para o modelo semântico.');
+  if(cut||skipped)add('Governança','i','Partes do arquivo foram ignoradas por limites de segurança','Para evitar travamentos, a análise considera até '+LIM.pages+' páginas e '+LIM.vis+' visuais por página'+(skipped?'; '+skipped+' arquivo(s) de visual grande(s) demais foram pulados':'')+'. Os números abaixo podem estar incompletos.');
+
+  // Páginas e visuais
+  let tot=0,imp=0,meas=0,empty=0,noAlt=0,dataV=0,custom=0;const types=new Map(),customN=new Set();
+  pages.forEach(p=>{
+    p.n=p.nTotal||p.vs.length;p.sl=p.vs.filter(v=>/slicer/i.test(v.type)).length;p.tb=p.vs.filter(v=>/tableEx|pivotTable/.test(v.type)).length;tot+=p.n;
+    p.vs.forEach(v=>{const k=(types.has(v.type)||types.size<LIM.types)?v.type:'(outros)';types.set(k,(types.get(k)||0)+1);if(DEC.has(v.type))return;dataV++;if(!v.alt)noAlt++;
+      if(!v.sel.length&&!/scriptVisual|pythonVisual|rdlVisual|qnaVisual/.test(v.type))empty++;
+      v.sel.forEach(s=>{if(s.Aggregation)imp++;if(s.Measure)meas++})});
+  });
+  pages.forEach(p=>{p.ov=[];p.off=[];p.ovN=0;p.offN=0;
+    p.vs.forEach(v=>v.label=v.type+(v.sel[0]&&v.sel[0].Name?': '+v.sel[0].Name.replace(/^\w+\(|\)$/g,''):''));
+    const rv=p.vs.filter(v=>!DEC.has(v.type)&&v.w).slice(0,LIM.ovVis);   // O(n²) limitado a 600 visuais/página
+    for(let i=0;i<rv.length;i++){const a=rv[i];
+      if(a.x+a.w>p.W+8||a.y+a.h>p.H+8||a.x<-8||a.y<-8){p.offN++;if(p.off.length<LIM.keep)p.off.push(a);a.bad=1}
+      for(let j=i+1;j<rv.length;j++){const b=rv[j];
+        const ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),oy=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
+        if(ox>0&&oy>0&&ox*oy>.15*Math.min(a.w*a.h,b.w*b.h)){p.ovN++;if(p.ov.length<LIM.keep)p.ov.push([a,b]);a.bad=b.bad=1}}}
+    if(p.ovN)add('Design do relatório','w','Página "'+p.name+'": '+p.ovN+' par(es) de visuais sobrepostos','Ex.: '+p.ov.slice(0,3).map(([a,b])=>a.label+' × '+b.label).join('; ')+'. Como corrigir: selecione os dois, Formato > Alinhar > Distribuir; use Exibir > Painel de seleção para conferir a ordem. Aparecem em vermelho na ilustração.');
+    if(p.offN)add('Design do relatório','w','Página "'+p.name+'": visuais fora da área da tela','Ex.: '+p.off.slice(0,3).map(a=>a.label).join('; ')+'. Parte do visual fica cortada ou escondida. Arraste-os para dentro dos limites da página.');
+    p.vs.filter(v=>/tableEx|pivotTable/.test(v.type)&&v.sel.length>8).forEach(v=>add('Desempenho','w','Tabela com '+v.sel.length+' colunas em "'+p.name+'"','Campos: '+list(v.sel.map(x=>x.Name||'?'))+'. Como corrigir: mantenha 5 a 7 colunas; leve o restante para uma página de detalhe (drillthrough) ou para a dica de ferramenta.'));
+  });
+  const big=pages.filter(p=>p.n>CF.vis),mid=pages.filter(p=>p.n>CF.vis*.6&&p.n<=CF.vis),sl=pages.filter(p=>p.sl>CF.sl),tb=pages.filter(p=>p.tb>2);
+  if(big.length)add('Desempenho','w','Páginas com mais de 20 visuais','Cada visual dispara ao menos uma consulta. Reduza, agrupe métricas em cartões de várias linhas ou mova detalhes para páginas de drillthrough. Páginas: '+list(big.map(p=>p.name+' ('+p.n+')'))+'.');
+  if(mid.length)add('Desempenho','i','Páginas com 13 a 20 visuais','Vale revisar se todos agregam valor: '+list(mid.map(p=>p.name+' ('+p.n+')'))+'.');
+  if(sl.length)add('Desempenho','w','Excesso de segmentações de dados','Mais de 6 segmentações por página geram muitas consultas e poluem o layout. Use o painel de filtros ou segmentações sincronizadas. Páginas: '+list(sl.map(p=>p.name))+'.');
+  if(tb.length)add('Desempenho','i','Várias tabelas/matrizes na mesma página','Tabelas e matrizes grandes são os visuais mais caros. Limite linhas, use filtros Top N ou separe em páginas de detalhe: '+list(tb.map(p=>p.name))+'.');
+  if(pages.length>15)add('Design do relatório','w',pages.length+' páginas','Relatórios longos confundem a navegação. Agrupe por assunto, use navegador de páginas ou divida em relatórios menores.');
+  const dn=pages.filter(p=>/^(P[áa]gina|Page)\s*\d+$/i.test(p.name||''));
+  if(dn.length)add('Design do relatório','i',dn.length+' página(s) com nome padrão','Nomes como "Página 1" não dizem nada ao usuário. Use nomes que descrevam a pergunta respondida pela página.');
+  if(empty>0)add('Design do relatório','i',empty+' visual(is) aparentemente sem campos','Visuais vazios ocupam espaço e podem ser lixo de edição. Remova ou preencha.');
+  if(imp>=5&&imp>meas)add('Governança','w','Muitas agregações implícitas ('+imp+' contra '+meas+' medidas)','Arrastar colunas numéricas direto para o visual cria somas implícitas. Crie medidas explícitas no modelo, que são reutilizáveis, testáveis e documentáveis.');
+  else if(imp>0)add('Governança','i',imp+' agregação(ões) implícita(s)','Prefira medidas explícitas no modelo para as principais métricas.');
+  for(const [t,n] of types)if(t!=='(outros)'&&(!/^[a-z][A-Za-z]+$/.test(t)||/[0-9]{5,}|PBI_CV|^[A-Z]/.test(t))){custom+=n;customN.add(t)}
+  if(custom)add('Governança','i',custom+' possível(is) visual(is) personalizado(s)','Visuais de terceiros podem quebrar com atualizações, não funcionar em exportações e ser bloqueados pela organização: '+list([...customN])+'. Prefira os nativos quando houver equivalente.');
+  if(dataV>3&&noAlt/dataV>.8)add('Acessibilidade','w','Quase nenhum visual tem texto alternativo','Adicione texto alternativo aos visuais principais (Formatar > Geral > Texto alternativo) para leitores de tela, e garanta bom contraste e ordem de tabulação lógica.');
+  else if(dataV>3&&noAlt>0)add('Acessibilidade','i',noAlt+' visual(is) sem texto alternativo','Complete os textos alternativos dos visuais restantes.');
+  if(!pages.length)add('Governança','i','Layout do relatório não encontrado','O arquivo pode não conter relatório (apenas modelo) ou usar um formato que este analisador não lê.');
+
+  // Campos, filtros e composição
+  const X={fields:new Map(),kc:new Map(),FL:{rep:0,pg:0,vis:0,hid:0,top:0,rel:0},con:new Map(),fn:new Map(),qm:[]};let dh=0;
+  pages.forEach(p=>p.vs.forEach(v=>{const k=kind(v.type);X.kc.set(k,(X.kc.get(k)||0)+1);let d=0;
+    v.sel.forEach(s=>{if(/Date Hierarchy|\.Variation\./.test(s.Name))d=1;if(!s.id)return;let f=X.fields.get(s.id);
+      if(!f){if(X.fields.size>=3000)return;f={n:0,m:s.Measure,a:0};X.fields.set(s.id,f)}
+      f.n++;if(s.Aggregation)f.a++});dh+=d}));
+  if(dh)add('Design do relatório','w',dh+' visual(is) com hierarquia automática de data','A data/hora automática cria tabelas ocultas por coluna de data e aumenta o modelo. Crie uma tabela Calendário (marcada como tabela de datas) e desative a opção nas configurações do arquivo.');
+  if(new Set(pages.map(p=>p.W+'x'+p.H)).size>1)add('Design do relatório','i','Páginas com tamanhos diferentes','Tamanhos diferentes mudam a escala ao navegar entre páginas. Padronize (ex.: 1280×720).');
+  if(L){const cf=(x,k)=>{let a=[];try{a=A(typeof x==='string'?JSON.parse(x):x)}catch(e){}a.slice(0,200).forEach(f=>{f=O(f);X.FL[k]++;if(f.isHiddenInViewMode)X.FL.hid++;if(f.type==='TopN')X.FL.top++;if(/Relative/.test(S(f.type,30)))X.FL.rel++})};
+    cf(L.j.filters,'rep');A(L.j.sections).slice(0,LIM.pages).forEach(s=>{cf(O(s).filters,'pg');A(O(s).visualContainers).slice(0,LIM.vis).forEach(v=>cf(O(v).filters,'vis'))})}
+  if(X.FL.hid)add('Governança','i',X.FL.hid+' filtro(s) oculto(s) no modo de leitura','Filtros ocultos restringem os dados sem que o usuário perceba. Documente-os ou deixe-os visíveis para evitar números aparentemente errados.');
+  // Medidas DAX: modelo (.pbit traz DataModelSchema legível) e medidas criadas no relatório
+  const dx=[],dxs=e=>typeof e==='string'?e:A(e).map(l=>S(l,2000)).join('\n');
+  // Projeto PBIP (zip): modelo em TMDL, que é texto
+  const tm=names.filter(n=>/(^|\/)definition\/(tables\/[^\/]+|relationships)\.tmdl$/i.test(n)).slice(0,600);
+  if(tm.length){const uq=t=>t.trim().replace(/^'(.*)'$/,'$1').replace(/''/g,"'"),TB2=[],RL2=[];
+    for(const n of tm){const u=await zip.read(n,5*MB,budget);if(!u)continue;let t=null,cur=null,r=null,fence=false,ds='';
+      for(const l of td(u).split('\n')){const ln=l.replace(/\r$/,''),ind=(ln.match(/^\t*/)||[''])[0].length,x=ln.trim();
+        if(fence){if(x.startsWith('```'))fence=false;else if(cur)cur.expression+=(cur.expression?'\n':'')+x;continue}
+        if(x.startsWith('///')){ds=x.slice(3).trim();continue}
+        let m;
+        if(ind===0&&(m=x.match(/^table\s+(.+)$/))){t={name:uq(m[1]),columns:[],measures:[]};TB2.push(t);cur=null;r=null;ds=''}
+        else if(ind===0&&/^relationship\s/.test(x)){r={};RL2.push(r);t=null;cur=null}
+        else if(ind===1&&t&&(m=x.match(/^measure\s+('(?:[^']|'')+'|[^=\s]+)\s*=?\s*(.*)$/))){cur={name:uq(m[1]),expression:'',description:ds};t.measures.push(cur);ds='';
+          let e=m[2];if(e.startsWith('```')){fence=true;e=e.slice(3)}cur.expression=e.trim()}
+        else if(ind===1&&t&&(m=x.match(/^column\s+('(?:[^']|'')+'|[^=\s]+)/))){cur={name:uq(m[1])};t.columns.push(cur);ds=''}
+        else if(ind===1&&t&&(m=x.match(/^dataCategory:\s*(.+)$/)))t.dataCategory=m[1].trim();
+        else if(ind>=2&&cur&&(m=x.match(/^(formatString|displayFolder|description|dataType|summarizeBy|type):\s*(.*)$/)))cur[m[1]]=m[2];
+        else if(ind===1&&r&&(m=x.match(/^(fromColumn|toColumn):\s*(.+)$/))){const q=uq(m[2]),i=q.lastIndexOf('.');r[m[1]]=uq(q.slice(i+1));r[m[1]==='fromColumn'?'fromTable':'toTable']=uq(q.slice(0,i))}
+        else if(ind===1&&r&&(m=x.match(/^(crossFilteringBehavior|fromCardinality|toCardinality):\s*(.+)$/)))r[m[1]]=m[2].trim()}}
+    if(TB2.length){X.model=1;X.mj={tables:TB2,relationships:RL2};TB2.forEach(t=>t.measures.forEach(m=>{if(dx.length<5000)dx.push({t:S(t.name,100),name:S(m.name,150),expr:S(m.expression,4000),fmt:S(m.formatString,100),dir:S(m.displayFolder,100),desc:S(m.description,500),src:'modelo'})}))}}
+  try{const u=zip.has('DataModelSchema')?await zip.read('DataModelSchema',LIM.layout,budget):null;
+    if(u){let j=null;for(const enc of['utf-16le','utf-8']){try{j=O(JSON.parse(new TextDecoder(enc).decode(u).replace(/^\uFEFF/,'')));break}catch(e){}}
+      if(j){X.model=1;X.mj=O(j.model);A(O(j.model).tables).slice(0,500).forEach(t0=>{const t=O(t0);A(t.measures).forEach(m0=>{const m=O(m0);
+        if(dx.length<5000)dx.push({t:S(t.name,100),name:S(m.name,150),expr:dxs(m.expression).slice(0,4000),fmt:S(m.formatString,100),dir:S(m.displayFolder,100),desc:dxs(m.description).slice(0,500),src:'modelo'})})})}}}
+  catch(e){if(e instanceof LimitError)throw e}
+  if(!X.mj&&zip.has('DataModel')){const dmSize=zip.usize('DataModel');add('Governança','i','DataModel comprimido não lido ('+fmt(dmSize||0)+')','O DataModel de .pbix é comprimido em formato proprietário e não é legível no navegador sem quebrar a análise. DAX, relacionamentos e RLS do modelo não foram avaliados; use .pbit/PBIP ou Tabular Editor/BPA para essa parte.')}
+  A(cfg.modelExtensions).forEach(x=>A(O(x).entities).forEach(e=>A(O(e).measures).forEach(m0=>{const m=O(m0);
+    if(dx.length<5000)dx.push({t:S(O(e).name,100),name:S(m.name,150),expr:dxs(m.expression).slice(0,4000),fmt:S(m.formatString,100),dir:'',desc:'',src:'relatório'})})));
+  const dnm=new Set(dx.map(m=>m.name));
+  dx.forEach(m=>{const f=X.fields.get(m.t+'.'+m.name);m.uso=f?f.n:0;m.dep=[...new Set((m.expr.match(/\[[^\]\n]{1,100}\]/g)||[]).map(r=>r.slice(1,-1)))].filter(n=>dnm.has(n)&&n!==m.name)});
+  dx.forEach(m=>m.by=dx.filter(o=>o.dep.includes(m.name)).length);X.dax=dx;
+  const sf2=[...X.fields.keys()].filter(id=>/(cpf|cnpj|e-?mail|salario|salário|telefone|celular|senha)/i.test(id));
+  // Análise do modelo (.pbit): relacionamentos, tabelas e colunas
+  if(X.mj){const TB=A(X.mj.tables).slice(0,500).map(t=>O(t)),RL=A(X.mj.relationships).slice(0,2000).map(r=>O(r)),pr=r=>S(r.fromTable,60)+' ↔ '+S(r.toTable,60),auto=n=>/^(LocalDateTable|DateTableTemplate)/.test(n);
+    const roles=A(X.mj.roles).map(r=>O(r));
+    if(roles.length){const semFiltro=roles.filter(r=>!A(r.tablePermissions).length);
+      add('Governança','i',roles.length+' papel(is) de RLS no modelo','Confira se cada papel tem filtro testado com "Exibir como" e membros corretos no serviço: '+list(roles.map(r=>S(r.name,80)))+'.');
+      if(semFiltro.length)add('Governança','w',semFiltro.length+' papel(is) de RLS sem permissão de tabela','Papel sem filtro não restringe nada: '+list(semFiltro.map(r=>S(r.name,80)))+'.')}
+    else if(sf2.length)add('Governança','w','Campos pessoais sem RLS detectável','Há campos com nome de dado pessoal e nenhum papel de RLS no modelo legível. Avalie RLS/OLS e acesso restrito.');
+    const parts=TB.flatMap(t=>A(t.partitions).map(x=>({t:S(t.name,80),p:O(x)})));
+    const inc=parts.filter(x=>x.p.refreshPolicy||/RangeStart|RangeEnd/.test(JSON.stringify(x.p.source||{})));
+    if(parts.length&&!inc.length)add('Desempenho','i','Sem atualização incremental detectável','Nenhuma partição com política de atualização incremental (RangeStart/RangeEnd). Em tabelas grandes, avalie incremental refresh para reduzir tempo e carga.');
+    if(inc.length)add('Desempenho','i',inc.length+' partição(ões) com atualização incremental','Confira janela de arquivamento/atualização e se RangeStart/RangeEnd estão tipados como data/hora: '+list(inc.map(x=>x.t))+'.');
+    const semCard=RL.filter(r=>!r.fromCardinality||!r.toCardinality);
+    if(RL.length&&semCard.length)add('Governança','i',semCard.length+' relacionamento(s) sem cardinalidade explícita','Cardinalidade não declarada pode esconder muitos-para-muitos. Declare e revise: '+list(semCard.map(pr))+'.');
+    const umUm=RL.filter(r=>r.fromCardinality==='one'&&r.toCardinality==='one');
+    if(umUm.length)add('Desempenho','i',umUm.length+' relacionamento(s) um-para-um','Avalie mesclar as tabelas ou confirmar se a separação é intencional: '+list(umUm.map(pr))+'.');
+    const bi=RL.filter(r=>r.crossFilteringBehavior==='bothDirections');if(bi.length)add('Desempenho','w',bi.length+' relacionamento(s) bidirecional(is)','Filtro nos dois sentidos gera ambiguidade e lentidão. Prefira um sentido e use CROSSFILTER em medidas específicas: '+list(bi.map(pr))+'.');
+    const mm=RL.filter(r=>r.fromCardinality==='many'&&r.toCardinality==='many');if(mm.length)add('Desempenho','w',mm.length+' relacionamento(s) muitos-para-muitos','Prefira modelo estrela, com uma tabela de dimensão entre as duas: '+list(mm.map(pr))+'.');
+    const rel=new Set(RL.flatMap(r=>[S(r.fromTable,100),S(r.toTable,100)])),iso=TB.map(t=>S(t.name,100)).filter(n=>!rel.has(n)&&!auto(n));
+    if(TB.length>1&&iso.length)add('Design do relatório','i',iso.length+' tabela(s) sem relacionamento','Tabelas isoladas só funcionam com medidas ou parâmetros; confirme se são intencionais: '+list(iso)+'.');
+    if(!TB.some(t=>S(t.dataCategory,20)==='Time'))add('Design do relatório','w','Nenhuma tabela de datas marcada','Crie uma tabela Calendário e marque-a como tabela de datas para a inteligência de tempo funcionar de forma confiável.');
+    const al=TB.filter(t=>auto(S(t.name,100))).length;if(al)add('Desempenho','i',al+' tabela(s) automática(s) de data/hora','Desative Data/hora automática e use uma única tabela Calendário para reduzir o modelo.');
+    const refs=new Set(((dx.map(m=>m.expr).join('\n')).match(/\[[^\]\n]{1,100}\]/g)||[]).map(r=>r.slice(1,-1)));RL.forEach(r=>{refs.add(S(r.fromColumn,100));refs.add(S(r.toColumn,100))});
+    const un=[],sm=[];TB.forEach(t=>{const tn=S(t.name,100);A(t.columns).forEach(c0=>{const c=O(c0),n=S(c.name,100);if(c.type==='rowNumber'||auto(tn))return;
+      if(!X.fields.has(tn+'.'+n)&&!refs.has(n)&&un.length<5000)un.push(tn+'['+n+']');
+      if(/^(int64|double|decimal)$/i.test(S(c.dataType,20))&&S(c.summarizeBy,20)!=='none'&&/(^|[_ ])(id|cod|codigo|código|chave|key)$/i.test(n))sm.push(tn+'['+n+']')})});
+    if(un.length)add('Desempenho','i',un.length+' coluna(s) não usadas em visuais, medidas ou relacionamentos','Candidatas a remoção para reduzir o modelo (confira antes: podem alimentar filtros, ordenação, RLS ou outros relatórios): '+list(un)+'.');
+    if(sm.length)add('Design do relatório','i',sm.length+' coluna(s) de identificador somáveis','IDs numéricos com sumarização padrão viram soma sem sentido. Defina "Não resumir": '+list(sm)+'.')}
+  // Verificador de DAX
+  if(dx.length){const lint=(re,t,d)=>{const l=dx.filter(m=>re(m.expr));if(l.length)add('Governança','i',t,d+list(l.map(m=>m.name))+'.')};
+    lint(e=>(e.match(/\bIF\s*\(/gi)||[]).length>=3,'Medidas com IF aninhado','Três ou mais IF costumam ficar mais claros com SWITCH(TRUE(); ...): ');
+    lint(e=>/FILTER\s*\(\s*ALL\s*\(/i.test(e),'FILTER(ALL()) em medidas','Prefira REMOVEFILTERS ou KEEPFILTERS dentro do CALCULATE: ');
+    lint(e=>/SUMX\s*\(\s*FILTER\s*\(/i.test(e),'SUMX(FILTER()) em medidas','Use CALCULATE(SUM(...); filtro) quando possível, evitando iterar linha a linha: ');
+    lint(e=>e.length>400&&!/\bVAR\b/i.test(e),'Medidas longas sem VAR','Use VAR para nomear e reaproveitar cálculos: ');
+    const seen=new Map(),dup=[];dx.forEach(m=>{const k=m.expr.replace(/\s+/g,'').replace(/'/g,'').toLowerCase();if(k.length>=10&&/\([^)]|\[/.test(k)){if(seen.has(k))dup.push(m.name+' = '+seen.get(k));else seen.set(k,m.name)}});
+    if(dup.length)add('Governança','i',dup.length+' medida(s) com expressão duplicada','Reaproveite uma medida base: '+list(dup)+'.');
+    const nmz=new Map();dx.forEach(m=>{const k=m.name.toLowerCase();if(!nmz.has(k))nmz.set(k,[]);nmz.get(k).push(m.t+'['+m.name+'] ('+m.src+')')});
+    const dn3=[...nmz.values()].filter(v=>v.length>1);
+    if(dn3.length)add('Governança','w',dn3.length+' nome(s) de medida duplicado(s)','Medidas com o mesmo nome tornam as referências [Nome] ambíguas e podem esconder conflitos, por exemplo entre o modelo e o relatório: '+list(dn3.map(v=>v.join(' e ')))+'.')}
+  // Dados pessoais (LGPD) nos campos usados
+  const sf=[...X.fields.keys()].filter(id=>/(^|[^a-z])(cpf|cnpj|rg|e-?mail|salario|salário|telefone|celular|senha|nascimento|endereco|endereço|cartao|cartão)([^a-z]|$)/i.test(id));
+  if(sf.length)add('Governança','w',sf.length+' campo(s) com nome de dado pessoal nos visuais','Campos como CPF, e-mail ou salário exigem atenção à LGPD (mascaramento, RLS, acesso restrito): '+list(sf)+'.');
+  if(dx.length){const mod=dx.filter(m=>m.src==='modelo');
+    const semPasta=mod.filter(m=>!m.dir);if(semPasta.length&&mod.length>5)add('Governança','i',semPasta.length+' medida(s) sem pasta de exibição','Organize medidas em pastas (display folders) para facilitar o uso no painel de campos: '+list(semPasta.map(m=>m.name))+'.');
+    const nd=mod.filter(m=>!m.desc);if(nd.length)add('Governança','i',nd.length+' medida(s) DAX sem descrição','Descrições alimentam a documentação e a dica de ferramenta do campo. Preencha ao menos as medidas principais: '+list(nd.map(m=>m.name))+'.');
+    const dv=dx.filter(m=>/(\]|\))\s*\/\s*(\[|[A-Za-z]+\()/.test(m.expr)&&!/DIVIDE\s*\(/i.test(m.expr));if(dv.length)add('Governança','w','Divisão com "/" em vez de DIVIDE','O operador / gera erro ou infinito quando o denominador é zero; DIVIDE trata o caso. Medidas: '+list(dv.map(m=>m.name))+'.');
+    const un=mod.filter(m=>!m.uso&&!m.by);if(un.length)add('Governança','i',un.length+' medida(s) sem uso neste arquivo','Não aparecem em visuais nem em outras medidas. Podem servir a outros relatórios ou ao Analisar no Excel; caso contrário, remova: '+list(un.map(m=>m.name))+'.')}
+  // Tema: paleta, fontes e contraste
+  const tn=names.filter(n=>/^Report\/StaticResources\/(SharedResources\/BaseThemes|RegisteredResources)\/[^\/]+\.json$/i.test(n)).sort((a,b)=>/Registered/.test(b)-/Registered/.test(a))[0];
+  if(tn){try{const u=await zip.read(tn,2*MB,budget),j=u?O(JSON.parse(td(u).replace(/^\uFEFF/,''))):{};
+    const hx=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'',lum=c=>{const v=[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255).map(x=>x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]},cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+    const cols=A(j.dataColors).map(c=>hx(S(c,9))).filter(Boolean).slice(0,20),fg=hx(S(j.foreground,9)),bg=hx(S(j.background,9))||'#ffffff',bad=cols.filter(c=>cr(c,bg)<3);
+    X.th={name:S(j.name,80)||tn.split('/').pop(),cols,fg,bg,fonts:[...new Set(Object.values(O(j.textClasses)).map(t=>S(O(t).fontFace,60)).filter(Boolean))].slice(0,6),r:fg?cr(fg,bg):0,bad:bad.length};
+    if(/Registered/.test(tn)){const k=F.findIndex(f=>f.t==='Nenhum tema personalizado');if(k>=0)F.splice(k,1)}
+    if(bad.length)add('Acessibilidade','w',bad.length+' cor(es) da paleta com contraste baixo com o fundo','Cores com contraste inferior a 3:1 em relação ao fundo ficam difíceis de ver em barras, linhas e legendas. Revise: '+bad.join(', ')+'.');
+    if(fg&&X.th.r<4.5)add('Acessibilidade','w','Contraste de texto baixo no tema ('+X.th.r.toFixed(1)+':1)','O mínimo recomendado (WCAG AA) é 4,5:1 entre texto e fundo.')}catch(e){if(e instanceof LimitError)throw e}}
+  // Power Query
+  const M=await readM(zip,budget);let nq=0;
+  if(M){
+    const qs=M.split(/^shared\s+/m).slice(1,1+LIM.queries).map(b0=>{const b=b0.slice(0,1000000);return{nm:S(((b.match(/^(#"[^"]+"|[\w.]+)/)||[''])[0]).replace(/^#"|"$/g,''),120),b,st:(b.match(/^\s{4}(?:#"[^"]+"|[\w.]+)\s*=/gm)||[]).length}});
+    nq=qs.length;const q=(re)=>qs.filter(x=>re.test(x.b)).map(x=>x.nm);
+    const CN=[['Excel',/Excel\.(Workbook|CurrentWorkbook)/],['CSV/Texto',/Csv\.Document|Lines\.FromBinary/],['SQL Server',/Sql\.Databases?\(/],['Oracle',/Oracle\.Database/],['PostgreSQL',/PostgreSQL\.Database/],['MySQL',/MySQL\.Database/],['Snowflake',/Snowflake\./],['BigQuery',/GoogleBigQuery/],['SharePoint',/SharePoint\./],['Pasta',/Folder\.(Files|Contents)/],['Web/API',/Web\.(Contents|BrowserContents|Page)/],['OData',/OData\.Feed/],['ODBC/OLE DB',/Odbc\.|OleDb\./],['Azure Storage/Lake',/AzureStorage\.|AzureDataLake/],['Dataflows/Fabric',/Dataflows|Lakehouse|Fabric\./],['JSON/XML',/Json\.Document|Xml\.Tables/],['Analysis Services',/AnalysisServices\./]];
+    const names=new Set(qs.map(x=>x.nm));
+    qs.forEach(x=>{x.src=CN.filter(([,r])=>r.test(x.b)).map(([n])=>n);x.src.forEach(n=>X.con.set(n,(X.con.get(n)||0)+1));
+      const tk=new Set((x.b.match(/#"[^"]+"|[A-Za-z_][\w.]*/g)||[]).map(t=>t.replace(/^#"|"$/g,'')));
+      const own=new Set((x.b.match(/^\s{4}(?:#"[^"]+"|[\w.]+)(?=\s*=)/gm)||[]).map(t=>t.trim().replace(/^#"|"$/g,'')));
+      x.dep=[...tk].filter(t=>names.has(t)&&t!==x.nm&&!own.has(t));
+      (x.b.match(/\b[A-Z][A-Za-z]*\.[A-Z][A-Za-z]*(?=\()/g)||[]).forEach(f=>{if(X.fn.has(f)||X.fn.size<300)X.fn.set(f,(X.fn.get(f)||0)+1)})});
+    qs.forEach(x=>x.by=qs.filter(y=>y.dep.includes(x.nm)).length);X.qm=qs;
+    const sq=q(/Query\s*=\s*"[^"]{0,5000}"\s*&|Value\.NativeQuery\([^,]{0,200},\s*"[^"]{0,5000}"\s*&/);if(sq.length)add('Power Query','w','SQL montado por concatenação de texto','Concatenar valores no SQL abre espaço para injeção de SQL e quebra o folding. Use Value.NativeQuery com parâmetros: '+list(sq)+'.');
+    const dt=q(/#date(time)?\(\s*\d{4}/);if(dt.length)add('Power Query','i','Datas fixas no código M','Datas escritas no código deixam de acompanhar o tempo. Prefira parâmetros ou Date.From(DateTime.LocalNow()): '+list(dt)+'.');
+    const so=q(/Table\.Sort\(/);if(so.length)add('Power Query','i','Table.Sort no Power Query','O modelo não preserva a ordem das linhas: ordene no visual e use Table.Sort só antes de remover duplicatas ou criar índice: '+list(so)+'.');
+    if(nq>30)add('Power Query','i',nq+' consultas','Muitas consultas dificultam a manutenção. Organize em pastas (staging, dimensões, fatos) e remova as que não alimentam o modelo.');
+    const lg=qs.filter(x=>x.st>CF.st);if(lg.length)add('Power Query','w','Consultas com mais de 25 etapas','Cadeias longas são lentas e difíceis de auditar. Consolide etapas e quebre em consultas de staging: '+list(lg.map(x=>x.nm+' ('+x.st+')'))+'.');
+    const pa=q(/[A-Za-z]:\\|\\\\[\w.$-]+\\|\/Users\/|\/home\//);if(pa.length)add('Power Query','c','Caminhos de arquivo fixos (locais ou de rede)','O relatório quebra em outro computador ou no serviço. Troque por parâmetros, SharePoint/OneDrive ou gateway. Consultas: '+list(pa)+'.');
+    const se=q(/(api[_-]?key|token|password|pwd|secret|authorization)[^=\n]{0,12}=\s*"[^"{]{6,200}"/i);if(se.length)add('Power Query','c','Possíveis credenciais escritas no código','Segredos dentro do M ficam visíveis a quem abrir o arquivo. Use parâmetros protegidos e o gerenciamento de credenciais da fonte. Consultas: '+list(se)+'.');
+    const bf=q(/Table\.Buffer|List\.Buffer/);if(bf.length)add('Power Query','w','Uso de Table.Buffer / List.Buffer','O buffer carrega tudo em memória e quebra o query folding. Use só quando necessário: '+list(bf)+'.');
+    const nat=q(/Value\.NativeQuery|Query\s*=\s*"/);if(nat.length)add('Power Query','i','Consultas SQL nativas','SQL nativo desativa o query folding das etapas seguintes. Prefira views no banco e confira se o folding foi mantido: '+list(nat)+'.');
+    const st=q(/select\s+\*/i);if(st.length)add('Power Query','w','SELECT * em consulta nativa','Traga só as colunas necessárias. Isso reduz tamanho do modelo e tempo de atualização: '+list(st)+'.');
+    const ct=qs.filter(x=>(x.b.match(/Changed Type/g)||[]).length>3).map(x=>x.nm);if(ct.length)add('Power Query','i','Várias etapas "Changed Type" na mesma consulta','Aplique os tipos uma vez, ao final. Elimine as etapas redundantes: '+list(ct)+'.');
+    const dn2=qs.filter(x=>/^(Query|Table|Planilha|Sheet|Consulta|Tabela)\d*$/i.test(x.nm)).map(x=>x.nm);if(dn2.length)add('Power Query','i','Consultas com nome genérico','Dê nomes claros (dim_Cliente, fato_Vendas) para facilitar o entendimento do modelo: '+list(dn2)+'.');
+  }else if(hasModel)add('Power Query','i','Consultas do Power Query não lidas','Nenhum código M legível foi encontrado no arquivo (pode não haver consultas ou o formato é diferente).');
+
+  render(file,pages,types,{tot,nq,hasModel,live,imp,meas,X});
+}
+
+/* ---------- renderização (todo valor dinâmico passa por E() ou N()/R()) ---------- */
+const COL={slicer:'#3b7dd8',card:'#2e9d5b',tbl:'#8a6bd1',chart:'#d98a00',map:'#1aa6a6',dec:'#9a9a92'};
+const kind=t=>/slicer/i.test(t)?'slicer':/^(card|multiRowCard|kpi|gauge|cardVisual)$/.test(t)?'card':/tableEx|pivotTable/.test(t)?'tbl':/map/i.test(t)?'map':DEC.has(t)?'dec':'chart';
+function svg(p,vs,bad){let r=`<svg viewBox="0 0 ${R(p.W)} ${R(p.H)}">`;
+  vs.slice(0,LIM.svgVis).forEach(v=>{const k=kind(v.type),b=bad&&v.bad,x=R(v.x),y=R(v.y),w=Math.max(0,R(v.w)),h=Math.max(0,R(v.h));
+    r+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${b?'#d64545':COL[k]}" fill-opacity="${k==='dec'?.15:.28}" stroke="${b?'#d64545':COL[k]}" stroke-width="${b?5:2}"/><text x="${R(x+8)}" y="${R(y+Math.min(26,h/2))}" font-size="${R(Math.max(13,Math.min(24,h/4)))}" fill="currentColor">${E(S(v.label||v.type,200).slice(0,Math.max(6,Math.floor(w/12))))}</text>`});
+  return r+'</svg>'}
+function better(p){const W=p.W,H=p.H,rv=p.vs.filter(v=>!DEC.has(v.type)&&v.w).slice(0,LIM.svgVis),g=k=>rv.filter(v=>kind(v.type)===k),out=[{type:'textbox',label:'Título e período',x:20,y:12,w:W-40,h:44}],moved=[];
+  const put=(arr,max,y,h,cols)=>{const a=arr.slice(0,max);moved.push(...arr.slice(max));const n=Math.max(1,Math.min(cols||a.length,a.length)),rows=Math.ceil(a.length/n),w=(W-40-(n-1)*12)/n,hh=(h-(rows-1)*12)/rows;
+    a.forEach((v,i)=>out.push({...v,bad:0,x:20+(i%n)*(w+12),y:y+Math.floor(i/n)*(hh+12),w,h:hh}))};
+  const ch=[...g('chart'),...g('map')],tb=g('tbl');
+  put(g('slicer'),5,66,44);put(g('card'),5,122,90);put(ch,4,226,tb.length?330:460,ch.length<=3?ch.length:2);put(tb,1,568,H-580);
+  return{out,moved}}
+function todo(p,b){const t=[];
+  if(p.ovN)t.push('Desfazer '+p.ovN+' sobreposição(ões): '+p.ov.slice(0,2).map(([a,c])=>a.label+' × '+c.label).join('; ')+'.');
+  if(p.offN)t.push('Trazer para dentro da página: '+p.off.slice(0,3).map(a=>a.label).join('; ')+'.');
+  if(p.sl>5)t.push('Reduzir de '+p.sl+' para 5 segmentações e sincronizar as demais (Exibir > Sincronizar segmentações).');
+  if(b.moved.length)t.push('Mover '+b.moved.length+' visual(is) para uma página "Detalhes" com drillthrough (botão direito na página > Detalhamento): '+list(b.moved.map(v=>v.label))+'.');
+  t.push('Organizar em grade, de cima para baixo: título, filtros, KPIs, gráficos, tabela. Selecione tudo e use Formato > Alinhar e Distribuir.');
+  return '<ol class="todo">'+t.map(x=>'<li>'+E(x)+'</li>').join('')+'</ol>'}
+function render(file,pages,types,s){
+  const pen={c:CF.pc,w:CF.pw,i:CF.pi},cs={};CATS.forEach(c=>cs[c]=100);let sc=100;
+  F.forEach(f=>{sc-=pen[f.s];cs[f.c]-=pen[f.s]*1.6});sc=Math.max(0,Math.round(sc));
+  const lab=sc>=85?'Excelente':sc>=70?'Bom':sc>=50?'Regular':'Precisa de atenção',k=sc>=70?'var(--ok)':sc>=50?'var(--w)':'var(--c)';
+  const sev={c:'Crítico',w:'Atenção',i:'Sugestão'};
+  const nc=F.filter(f=>f.s==='c').length,nw=F.filter(f=>f.s==='w').length,
+    vd=nc||sc<70?['Corrigir antes de publicar','há achado crítico ou a nota é baixa']:(nw||sc<85?['Publicar com ressalvas','revise os alertas de atenção antes']:['Apto à revisão final','sem achados críticos ou de atenção']);
+  const proj=Math.min(100,sc+F.filter(f=>/sobrepost|fora da área|mais de 20 visuais|segmentações|sem campos|colunas/.test(f.t)).reduce((a,f)=>a+pen[f.s],0));
+  let h=`<div class="card"><div class="top"><div class="ring" style="--p:${I(sc)};--k:${k}"><div>${I(sc)}</div></div>
+  <div><b style="font-size:18px">${lab}</b><div style="margin-top:4px;font-size:13px"><b>Sugestão: ${E(vd[0])}</b> (${E(vd[1])})</div><div style="color:var(--mu);font-size:12px;margin-top:2px">Triagem automática: a nota mede boas práticas visíveis no arquivo e não garante que os números estejam corretos.</div><div style="color:var(--mu);font-size:13px">${E(S(file.name,200))} · ${E(fmt(I(file.size)))}</div>${proj>sc?`<div style="font-size:13px;color:var(--ok);margin-top:6px">Nota projetada com o novo layout: <b>${I(proj)}</b></div>`:''}</div>
+  <div class="bars">${CATS.map(c=>{const v=Math.max(0,Math.round(cs[c]));return`<div class="bar"><span>${E(c)}</span><i><u style="width:${v}%"></u></i><span>${v}</span></div>`}).join('')}</div></div>
+  <div class="stats"><div class="stat"><b>${I(pages.length)}</b><span>páginas</span></div><div class="stat"><b>${I(s.tot)}</b><span>visuais</span></div>
+  <div class="stat"><b>${I(s.nq)}</b><span>consultas M</span></div><div class="stat"><b>${I(s.meas)}</b><span>medidas usadas</span></div>
+  <div class="stat"><b>${I(s.imp)}</b><span>agregações implícitas</span></div></div></div>`;
+  CATS.forEach(c=>{const fs=F.filter(f=>f.c===c).sort((a,b)=>'cwi'.indexOf(a.s)-'cwi'.indexOf(b.s));
+    h+=`<h2>${E(c)}</h2>`+(fs.length?fs.map(f=>`<div class="f ${E(f.s)}"><span class="tag">${E(sev[f.s])}</span><b>${E(f.t)}</b><p>${E(f.d)}</p></div>`).join(''):'<div class="ok">✓ Nenhum problema encontrado nesta categoria.</div>')});
+  const X=s.X,FL=X.FL,top=(m,n)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,n);
+  const chips=a=>a.length?`<div class='chips'>${a.map(([t,n])=>`<span>${E(t)} · ${I(n)}</span>`).join('')}</div>`:'';
+  const KN={slicer:'segmentações',card:'cartões/KPIs',tbl:'tabelas/matrizes',chart:'gráficos',map:'mapas',dec:'decorativos'};
+  h+='<h2>Composição e filtros</h2>'+chips(top(X.kc,8).map(([k,n])=>[KN[k]||k,n]))+chips([['filtros de relatório',FL.rep],['de página',FL.pg],['de visual',FL.vis],['ocultos',FL.hid],['Top N',FL.top],['data relativa',FL.rel]]);
+  if(X.fields.size){const tt=new Map();X.fields.forEach((f,id)=>{const t=id.split('.')[0];tt.set(t,(tt.get(t)||0)+f.n)});
+    h+=`<h2>Campos usados nos visuais</h2><div class='lg'>Mapa do que o relatório consome (o modelo em si não é legível no navegador). Colunas que não aparecem aqui nem em medidas são candidatas a remoção.</div><div class='card tw' style='margin-top:0'><table><tr><th>Campo</th><th>Tipo</th><th>Visuais</th></tr>${top(X.fields,15).map(([id,f])=>`<tr><td>${E(id)}</td><td>${f.m?'medida':f.a?'coluna (agregação implícita)':'coluna'}</td><td>${I(f.n)}</td></tr>`).join('')}</table></div><div class='lg' style='margin-top:8px'>Tabelas referenciadas: ${I(tt.size)} · ${E(top(tt,8).map(([t,n])=>t+' ('+n+')').join(', '))}</div>`}
+  if(X.qm.length){
+    h+=`<h2>Fontes e transformações do Power Query</h2><div class='lg'>Fontes (consultas por conector) e funções M mais usadas</div>`+chips(top(X.con,12))+chips(top(X.fn,15))
+     +`<div class='card tw' style='margin-top:8px'><table><tr><th>Consulta</th><th>Fonte</th><th>Etapas</th><th>Depende de</th><th>Usada por</th></tr>${[...X.qm].sort((a,b)=>b.st-a.st).slice(0,40).map(x=>`<tr><td>${E(x.nm)}</td><td>${E(x.src.join(', ')||'-')}</td><td>${I(x.st)}</td><td>${I(x.dep.length)}</td><td>${I(x.by)}</td></tr>`).join('')}</table></div><div class='lg' style='margin-top:8px'>Dependências detectadas pelo nome das consultas (heurística). Mostrando até 40 consultas, das mais longas.</div>`}
+  const tk=[...types].sort((a,b)=>b[1]-a[1]).slice(0,60);
+  if(tk.length)h+=`<h2>Visuais por tipo</h2><div class="chips">${tk.map(([t,n])=>`<span>${E(t)} · ${I(n)}</span>`).join('')}</div>`;
+  const sh=pages.filter(p=>p.vs.some(v=>v.w)).slice(0,8);
+  if(sh.length){h+='<h2>Ilustração do relatório: antes e depois</h2><div class="lg">Azul: segmentações · Verde: cartões/KPIs · Laranja: gráficos · Roxo: tabelas · Vermelho: problema de layout. O "depois" é uma proposta de layout em grade, gerada a partir dos visuais do seu arquivo.</div>';
+    sh.forEach(p=>{const b=better(p);h+=`<div class="card"><b>${E(p.name)}</b><div class="wf"><div><h3>Antes · ${I(p.n)} visuais</h3>${svg(p,p.vs,1)}</div><div><h3>Depois (sugerido) · ${I(b.out.length-1)} visuais</h3>${svg(p,b.out,0)}</div></div>${todo(p,b)}</div>`})}
+  if(pages.length)h+=`<h2>Páginas</h2><div class="card tw" style="margin-top:0"><table><tr><th>Página</th><th>Visuais</th><th>Segmentações</th><th>Tabelas/matrizes</th><th>Oculta</th></tr>${pages.map(p=>`<tr><td>${E(p.name)}</td><td>${I(p.n)}</td><td>${I(p.sl)}</td><td>${I(p.tb)}</td><td>${p.hidden?'sim':''}</td></tr>`).join('')}</table></div>`;
+  const dx=X.dax||[],dxl=[...dx].sort((a,b)=>b.uso-a.uso||(a.name<b.name?-1:1));
+  const dmd=dx.length?'\n\n## Medidas DAX\n'+dxl.slice(0,500).map(m=>'### '+m.t+'['+m.name+']\n'+(m.desc?m.desc+'\n':'')+'- Formato: '+(m.fmt||'-')+' · Pasta: '+(m.dir||'-')+' · Visuais: '+m.uso+'\n```dax\n'+m.expr+'\n```').join('\n'):'';
+  const hs=t=>{let x=0;for(let i=0;i<t.length;i++)x=Math.imul(31,x)+t.charCodeAt(i)|0;return x};
+  const snap={name:S(file.name,200),sc,pg:new Map(pages.map(p=>[p.name,p.n])),q:new Map((X.qm||[]).map(x=>[x.nm,hs(x.b)])),d:new Map((X.dax||[]).map(m=>[m.t+'['+m.name+']',hs(m.expr)])),f:new Set(F.map(f=>f.t.replace(/[0-9]+/g,'#')))};
+  const pv=LASTSNAP;LASTSNAP=snap;
+  if(pv){const df=(a,b)=>({a:[...b.keys()].filter(k=>!a.has(k)),r:[...a.keys()].filter(k=>!b.has(k)),c:[...b.keys()].filter(k=>a.has(k)&&a.get(k)!==b.get(k))});
+    const L=(t,a)=>a.length?`<p><b>${E(t)} (${I(a.length)}):</b> ${E(a.slice(0,12).join(', '))}${a.length>12?'…':''}</p>`:'';
+    const gp=df(pv.pg,snap.pg),gq=df(pv.q,snap.q),gd=df(pv.d,snap.d),nf=[...snap.f].filter(x=>!pv.f.has(x)),rf=[...pv.f].filter(x=>!snap.f.has(x)),dl=sc-pv.sc;
+    const body=L('Páginas adicionadas',gp.a)+L('Páginas removidas',gp.r)+L('Páginas com número de visuais alterado',gp.c)+L('Consultas M adicionadas',gq.a)+L('Consultas M removidas',gq.r)+L('Consultas M alteradas',gq.c)+L('Medidas DAX adicionadas',gd.a)+L('Medidas DAX removidas',gd.r)+L('Medidas DAX alteradas',gd.c)+L('Novos alertas',nf)+L('Alertas resolvidos',rf);
+    h+=`<h2>Comparação com a análise anterior</h2><div class='lg'>Comparando <b>${E(snap.name)}</b> com <b>${E(pv.name)}</b>, o arquivo analisado antes nesta sessão (nada é armazenado).</div><div class='card'><b>Nota: ${pv.sc} → ${sc} (${dl>0?'+':''}${dl})</b>${body||'<p>Nenhuma diferença encontrada nos itens comparados.</p>'}</div>`}
+  if(X.th){const t=X.th,sw=c=>`<span title='${E(c)}' style='display:inline-block;width:26px;height:26px;border-radius:6px;margin:0 4px 4px 0;background:${c};border:1px solid var(--bd)'></span>`;
+    h+=`<h2>Tema e contraste</h2><div class='card'><b>${E(t.name)}</b><p>${t.cols.map(sw).join('')}</p><p>Fundo ${E(t.bg)} · Texto ${E(t.fg||'-')}${t.fg?' · contraste '+t.r.toFixed(1)+':1':''} · Fontes: ${E(t.fonts.join(', ')||'-')} · Cores com contraste abaixo de 3:1: ${I(t.bad)}</p></div>`}
+  if(X.mj&&A(X.mj.tables).length){const TB=A(X.mj.tables).slice(0,30).map(t=>S(O(t).name,40)),RL=A(X.mj.relationships).slice(0,200).map(r=>O(r)),W=640,H0=360,pos=new Map(TB.map((n,i)=>[n,[W/2+250*Math.cos(2*Math.PI*i/TB.length-Math.PI/2),H0/2+140*Math.sin(2*Math.PI*i/TB.length-Math.PI/2)]]));
+    const c1=r=>(S(r.fromCardinality,8)||'many')==='many'?'*':'1',c2=r=>(S(r.toCardinality,8)||'one')==='many'?'*':'1';let sv=`<svg viewBox='0 0 ${W} ${H0}'>`;
+    RL.forEach(r=>{const a=pos.get(S(r.fromTable,40)),b=pos.get(S(r.toTable,40));if(!a||!b)return;const bi=r.crossFilteringBehavior==='bothDirections';
+      sv+=`<line x1='${R(a[0])}' y1='${R(a[1])}' x2='${R(b[0])}' y2='${R(b[1])}' stroke='${bi?'#d64545':'#9a9a92'}' stroke-width='${bi?3:1.5}'/><text x='${R((a[0]*2+b[0])/3)}' y='${R((a[1]*2+b[1])/3)}' font-size='12' fill='currentColor'>${c1(r)}</text><text x='${R((a[0]+b[0]*2)/3)}' y='${R((a[1]+b[1]*2)/3)}' font-size='12' fill='currentColor'>${c2(r)}</text>`});
+    TB.forEach(n=>{const p=pos.get(n);sv+=`<rect x='${R(p[0]-55)}' y='${R(p[1]-13)}' width='110' height='26' rx='6' fill='var(--cd)' stroke='#3b7dd8'/><text x='${R(p[0])}' y='${R(p[1]+4)}' font-size='12' text-anchor='middle' fill='currentColor'>${E(n.slice(0,16))}</text>`});
+    const qn=new Map((X.qm||[]).map(q=>[q.nm,q])),fu=n=>[...X.fields].filter(([id])=>id.startsWith(n+'.')).reduce((a,[,f])=>a+f.n,0);
+    h+=`<h2>Diagrama do modelo e linhagem</h2><div class='lg'>Linhas vermelhas: filtro bidirecional. * = lado muitos, 1 = lado um.</div><div class='card'>${sv}</svg></div><div class='card tw' style='margin-top:0'><table><tr><th>Tabela</th><th>Fonte (consulta M)</th><th>Colunas</th><th>Medidas</th><th>Usos em visuais</th></tr>${A(X.mj.tables).slice(0,60).map(t0=>{const t=O(t0),n=S(t.name,100),q=qn.get(n);return`<tr><td>${E(n)}</td><td>${E(q?(q.src.join(', ')||'consulta M'):'-')}</td><td>${I(A(t.columns).length)}</td><td>${I(A(t.measures).length)}</td><td>${I(fu(n))}</td></tr>`}).join('')}</table></div>`}
+  let hs2=[];try{hs2=A(JSON.parse(localStorage.getItem('pbixhist')))}catch(e){}
+  const hn=S(file.name,100);let he=hs2.find(x=>A(x)[0]===hn);if(!he){he=[hn,[]];hs2.push(he);if(hs2.length>30)hs2.shift()}
+  he[1]=A(he[1]).map(x=>I(x)).concat(sc).slice(-10);try{localStorage.setItem('pbixhist',JSON.stringify(hs2))}catch(e){}
+  if(he[1].length>1)h+=`<div class='lg' style='margin-top:8px'>Histórico local de notas de <b>${E(hn)}</b>: ${he[1].map(I).join(' → ')}</div>`;
+  const md='# Relatório: '+S(file.name,200)+'\nNota: '+sc+'/100 ('+lab+'; sugestão: '+vd[0]+') · '+pages.length+' páginas · '+s.tot+' visuais · '+s.nq+' consultas\n'+CATS.map(c=>{const fs=F.filter(f=>f.c===c);return '\n## '+c+'\n'+(fs.length?fs.map(f=>'- ['+sev[f.s]+'] '+f.t+': '+f.d).join('\n'):'- Sem problemas.')}).join('\n')+dmd;
+  h+=`<h2>Resumo em texto</h2><div class='lg'>Para documentação, e-mail ou para colar em uma IA como contexto.</div><textarea id='md' readonly style='width:100%;height:200px'></textarea><button id='cp' style='margin-top:6px'>Copiar</button> <button id='pr' style='margin-top:6px'>Imprimir / PDF</button>`;
+  $('#out').innerHTML=h;renderLib(dx);buildNav();const ta=$('#md'),cb=$('#cp');ta.value=md;$('#pr').onclick=()=>window.print();cb.onclick=()=>{ta.select();try{document.execCommand('copy');cb.textContent='Copiado'}catch(e){}};
+}
+
+/* ---------- entrada de arquivos ---------- */
+const drop=$('#drop'),fi=$('#fi');buildCfg();buildRec();$('#n3').onclick=demo;$('#n4').onclick=()=>$('#rech').scrollIntoView({behavior:'smooth',block:'start'});$('#n5').onclick=()=>$('#cfgh').scrollIntoView({behavior:'smooth',block:'start'});$('#n0').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('#n2').onclick=()=>$('#libh').scrollIntoView({behavior:'smooth',block:'start'});drop.onclick=()=>fi.click();fi.onchange=()=>{const f=fi.files[0];fi.value='';f&&run(f)};
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');e.dataTransfer.files[0]&&run(e.dataTransfer.files[0])};
+/* ---------- biblioteca de funções DAX ---------- */
+const LIBRAW=`Agregação~SUM~SUM(Tabela[Coluna])~Soma todos os valores numéricos de uma coluna no contexto de filtro atual.~Total Vendas = SUM(Vendas[Valor])~Só aceita uma coluna. Para somar uma expressão linha a linha (Qtd * Preço) use SUMX.
+Agregação~AVERAGE~AVERAGE(Tabela[Coluna])~Média aritmética dos valores de uma coluna. Ignora vazios e texto.~Ticket Médio = AVERAGE(Vendas[Valor])~Para média ponderada ou calculada linha a linha, use AVERAGEX.
+Agregação~COUNT~COUNT(Tabela[Coluna])~Conta células com número (ou data) na coluna. Ignora vazios e texto.~Qtd Numéricos = COUNT(Vendas[Valor])~Para contar linhas da tabela use COUNTROWS; para qualquer tipo de valor, COUNTA.
+Agregação~COUNTROWS~COUNTROWS(Tabela)~Conta as linhas de uma tabela ou expressão de tabela, já com os filtros aplicados.~Qtd Pedidos = COUNTROWS(Vendas)~É a forma mais clara de contar registros. Aceita também tabelas filtradas: COUNTROWS(FILTER(...)).
+Agregação~DISTINCTCOUNT~DISTINCTCOUNT(Tabela[Coluna])~Conta valores únicos de uma coluna (vazio conta como um valor).~Clientes Ativos = DISTINCTCOUNT(Vendas[ClienteID])~Se precisar ignorar vazios, use DISTINCTCOUNTNOBLANK.
+Agregação~MAX~MAX(Tabela[Coluna])  ou  MAX(Valor1; Valor2)~Maior valor de uma coluna, ou o maior entre dois valores escalares.~Última Venda = MAX(Vendas[Data])~Com duas expressões vira comparação (ex.: MAX(0; [Saldo])). MIN funciona do mesmo jeito.
+Agregação~MIN~MIN(Tabela[Coluna])  ou  MIN(Valor1; Valor2)~Menor valor de uma coluna, ou o menor entre dois valores.~Primeira Venda = MIN(Vendas[Data])~Útil para achar limites de período e para travar valores: MIN([Meta]; [Real]).
+Agregação~SUMX~SUMX(Tabela; Expressão)~Iterador: avalia a expressão em cada linha da tabela e soma os resultados.~Receita = SUMX(Vendas; Vendas[Qtd] * Vendas[Preço])~Família X (AVERAGEX, MAXX, COUNTX...) sempre tem contexto de linha. Evite iterar tabelas enormes sem necessidade.
+Agregação~AVERAGEX~AVERAGEX(Tabela; Expressão)~Calcula a expressão em cada linha e devolve a média dos resultados.~Média por Cliente = AVERAGEX(VALUES(Cliente[ID]); [Total Vendas])~Combine com VALUES para fazer "média das somas" (média por cliente, por mês, etc.).
+Agregação~RANKX~RANKX(Tabela; Expressão; [Valor]; [Ordem]; [Empates])~Posição de um item no ranking, comparando a expressão em todas as linhas da tabela.~Ranking = RANKX(ALL(Produto[Nome]); [Total Vendas]; ; DESC; DENSE)~Use ALL na tabela para o ranking não mudar quando um filtro for aplicado. Ordem padrão é DESC (maior = 1º).
+Lógica~IF~IF(Teste; ValorSeVerdadeiro; [ValorSeFalso])~Retorna um valor se a condição for verdadeira e outro se for falsa (vazio, se omitido).~Status = IF([Total Vendas] >= [Meta]; "Bateu"; "Abaixo")~Para muitas condições encadeadas prefira SWITCH, que é mais legível.
+Lógica~SWITCH~SWITCH(Expressão; Valor1; Resultado1; ...; [Senão])~Compara uma expressão com vários valores e devolve o resultado do primeiro que combinar.~Faixa = SWITCH(TRUE(); [Margem] > 0,3; "Alta"; [Margem] > 0,1; "Média"; "Baixa")~SWITCH(TRUE(); ...) permite usar condições com > e <. A ordem importa: vence a primeira verdadeira.
+Lógica~IFERROR~IFERROR(Expressão; ValorSeErro)~Devolve a expressão; se ela resultar em erro, devolve o valor alternativo.~Margem = IFERROR([Lucro] / [Receita]; 0)~Pode esconder erros reais. Para divisões, DIVIDE é mais seguro e rápida.
+Lógica~DIVIDE~DIVIDE(Numerador; Denominador; [ResultadoAlternativo])~Divisão segura: se o denominador for zero ou vazio, devolve vazio (ou o alternativo) em vez de erro.~Margem % = DIVIDE([Lucro]; [Receita])~Boa prática: use sempre DIVIDE em vez do operador "/" em medidas.
+Lógica~COALESCE~COALESCE(Valor1; Valor2; ...)~Devolve o primeiro argumento que não seja vazio.~Vendas ou Zero = COALESCE([Total Vendas]; 0)~Ótima para mostrar 0 em vez de vazio em cartões e linhas sem dados.
+Lógica~ISBLANK~ISBLANK(Valor)~Verdadeiro se o valor for vazio (BLANK). Zero e texto vazio não são BLANK.~Sem Venda = IF(ISBLANK([Total Vendas]); "Sem venda"; "Com venda")~Vazio é diferente de 0 e de "". Teste o que você realmente espera.
+Filtro~CALCULATE~CALCULATE(Expressão; Filtro1; Filtro2; ...)~A função mais importante do DAX: avalia uma expressão alterando (ou criando) o contexto de filtro.~Vendas SP = CALCULATE([Total Vendas]; Cliente[Estado] = "SP")~Filtros booleanos simples (coluna = valor) substituem filtros existentes da mesma coluna. Para tabelas use FILTER.
+Filtro~FILTER~FILTER(Tabela; Condição)~Devolve a tabela com somente as linhas em que a condição é verdadeira (itera linha a linha).~Vendas Grandes = CALCULATE([Total Vendas]; FILTER(Vendas; Vendas[Valor] > 1000))~Mais lenta que filtro booleano direto no CALCULATE. Use quando a condição depende de medida ou várias colunas.
+Filtro~ALL~ALL(Tabela ou Coluna; ...)~Remove filtros de uma tabela ou colunas. Como função de tabela, devolve todas as linhas ignorando filtros.~% do Total = DIVIDE([Total Vendas]; CALCULATE([Total Vendas]; ALL(Vendas)))~Dentro do CALCULATE funciona como "limpar filtro". Para só limpar, REMOVEFILTERS deixa a intenção mais clara.
+Filtro~REMOVEFILTERS~REMOVEFILTERS([Tabela ou Coluna])~Remove filtros (só pode ser usada como modificador do CALCULATE). Equivale ao ALL nesse uso.~Total Geral = CALCULATE([Total Vendas]; REMOVEFILTERS(Produto))~Mais legível que ALL quando o objetivo é apenas limpar filtros.
+Filtro~ALLEXCEPT~ALLEXCEPT(Tabela; Coluna1; Coluna2; ...)~Remove todos os filtros da tabela, exceto os das colunas informadas.~Total da Categoria = CALCULATE([Total Vendas]; ALLEXCEPT(Produto; Produto[Categoria]))~Ideal para "participação dentro do grupo" mantendo só a categoria filtrada.
+Filtro~ALLSELECTED~ALLSELECTED([Tabela ou Coluna])~Remove filtros do contexto interno, mas mantém os filtros externos (segmentações e filtros de página).~% do Selecionado = DIVIDE([Total Vendas]; CALCULATE([Total Vendas]; ALLSELECTED(Produto)))~O total reflete o que o usuário selecionou, e não o total absoluto do modelo.
+Filtro~VALUES~VALUES(Coluna ou Tabela)~Devolve os valores únicos visíveis no contexto atual (uma coluna de tabela).~Qtd Categorias = COUNTROWS(VALUES(Produto[Categoria]))~Pode incluir uma linha em branco se houver chaves sem correspondência. Útil como tabela de iteração.
+Filtro~SELECTEDVALUE~SELECTEDVALUE(Coluna; [ValorAlternativo])~Devolve o valor da coluna quando há exatamente um visível; senão, o alternativo (ou vazio).~Título = "Vendas de " & SELECTEDVALUE(Produto[Categoria]; "todas as categorias")~Perfeito para títulos dinâmicos e parâmetros de segmentação.
+Filtro~HASONEVALUE~HASONEVALUE(Coluna)~Verdadeiro se só um valor da coluna está visível no contexto.~Meta = IF(HASONEVALUE(Calendário[Ano]); [Meta Anual]; BLANK())~Geralmente SELECTEDVALUE resolve com menos código.
+Filtro~KEEPFILTERS~KEEPFILTERS(Filtro)~No CALCULATE, adiciona o filtro em vez de substituir o filtro existente na coluna (faz interseção).~CALCULATE([Total Vendas]; KEEPFILTERS(Cliente[Estado] = "SP"))~Útil quando o filtro do usuário deve continuar valendo junto com o seu.
+Filtro~TREATAS~TREATAS(TabelaDeValores; Coluna1; ...)~Aplica os valores de uma tabela como filtro em colunas de outra tabela, mesmo sem relacionamento.~CALCULATE([Total Vendas]; TREATAS(VALUES(Metas[Região]); Cliente[Região]))~Ótima para ligar tabelas sem relacionamento físico.
+Filtro~TOPN~TOPN(N; Tabela; Expressão; [Ordem])~Devolve as N primeiras linhas da tabela segundo a expressão de ordenação.~Top 5 = CALCULATE([Total Vendas]; TOPN(5; ALL(Produto[Nome]); [Total Vendas]))~Empates podem devolver mais de N linhas. Normalmente vai dentro de CALCULATE ou iterador.
+Filtro~ISFILTERED~ISFILTERED(Coluna ou Tabela)~Verdadeiro se há filtro direto na coluna ou tabela.~Aviso = IF(ISFILTERED(Calendário[Ano]); "Ano filtrado"; "Todos os anos")~Considera só filtros diretos; ISCROSSFILTERED também inclui filtros indiretos.
+Filtro~ISINSCOPE~ISINSCOPE(Coluna)~Verdadeiro quando a coluna é o nível atual de uma hierarquia na matriz.~Valor = IF(ISINSCOPE(Produto[Nome]); [Total Vendas]; BLANK())~Padrão para controlar o que aparece em subtotais e totais de matrizes.
+Inteligência de tempo~TOTALYTD~TOTALYTD(Expressão; Datas; [Filtro]; [FimDoAno])~Acumulado do ano até a data atual do contexto (Year-To-Date).~Vendas YTD = TOTALYTD([Total Vendas]; Calendário[Data])~Exige uma tabela calendário completa, sem lacunas, marcada como tabela de datas. TOTALMTD e TOTALQTD seguem o mesmo padrão.
+Inteligência de tempo~DATESYTD~DATESYTD(Datas; [FimDoAno])~Devolve as datas do início do ano até a data atual do contexto. Versão em tabela do TOTALYTD.~CALCULATE([Total Vendas]; DATESYTD(Calendário[Data]))~Use quando precisar combinar com outros filtros dentro do CALCULATE.
+Inteligência de tempo~SAMEPERIODLASTYEAR~SAMEPERIODLASTYEAR(Datas)~Devolve o mesmo período do ano anterior ao período filtrado.~Vendas AA = CALCULATE([Total Vendas]; SAMEPERIODLASTYEAR(Calendário[Data]))~Base para comparativos YoY: Variação % = DIVIDE([Total Vendas] - [Vendas AA]; [Vendas AA]).
+Inteligência de tempo~DATEADD~DATEADD(Datas; Intervalo; Unidade)~Desloca as datas do contexto N dias, meses, trimestres ou anos (positivo ou negativo).~Vendas Mês Ant = CALCULATE([Total Vendas]; DATEADD(Calendário[Data]; -1; MONTH))~Unidades: DAY, MONTH, QUARTER, YEAR. Funciona melhor com períodos completos.
+Inteligência de tempo~DATESINPERIOD~DATESINPERIOD(Datas; DataInicial; Intervalo; Unidade)~Devolve as datas dentro de um período que começa (ou termina) em uma data, com N unidades.~Vendas 3M = CALCULATE([Total Vendas]; DATESINPERIOD(Calendário[Data]; MAX(Calendário[Data]); -3; MONTH))~Padrão de "últimos N meses" (média móvel, acumulado móvel).
+Inteligência de tempo~PREVIOUSMONTH~PREVIOUSMONTH(Datas)~Devolve todas as datas do mês anterior ao primeiro dia do contexto atual.~Vendas Mês Ant = CALCULATE([Total Vendas]; PREVIOUSMONTH(Calendário[Data]))~Também existem PREVIOUSDAY, PREVIOUSQUARTER e PREVIOUSYEAR.
+Data e hora~TODAY~TODAY()~Devolve a data de hoje, sem hora, conforme o relógio de quem abre o relatório (serviço: UTC).~Dias Desde Venda = DATEDIFF(MAX(Vendas[Data]); TODAY(); DAY)~No serviço do Power BI usa UTC, o que pode "virar o dia" antes no Brasil. Considere ajustar o fuso.
+Data e hora~DATE~DATE(Ano; Mês; Dia)~Cria uma data a partir de ano, mês e dia.~Início do Ano = DATE(YEAR(TODAY()); 1; 1)~Aceita mês 13 como janeiro do ano seguinte, o que ajuda em cálculos de períodos.
+Data e hora~YEAR~YEAR(Data)~Extrai o ano de uma data. MONTH e DAY fazem o mesmo para mês e dia.~Ano Atual = YEAR(TODAY())~Para colunas de calendário, prefira criar colunas de ano/mês na tabela de datas.
+Data e hora~EOMONTH~EOMONTH(DataInicial; Meses)~Devolve o último dia do mês, N meses antes ou depois da data.~Fim do Mês = EOMONTH(TODAY(); 0)~Com Meses = -1, soma 1 dia e você tem o primeiro dia do mês atual.
+Data e hora~DATEDIFF~DATEDIFF(Data1; Data2; Intervalo)~Conta quantas unidades (DAY, MONTH, YEAR...) existem entre duas datas.~Idade = DATEDIFF(Cliente[Nascimento]; TODAY(); YEAR)~Conta fronteiras cruzadas, não períodos completos: 31/12 → 01/01 já conta 1 ano.
+Texto~FORMAT~FORMAT(Valor; "Formato")~Converte um valor em texto usando um formato (ex.: "0,0%", "dd/mm/yyyy", "mmm/yy").~Mês = FORMAT(Calendário[Data]; "mmm/yy")~O resultado é texto, não número: ordena alfabeticamente. Use "Ordenar por coluna" para meses.
+Texto~CONCATENATEX~CONCATENATEX(Tabela; Expressão; [Delimitador]; [Ordem])~Itera uma tabela e junta os resultados em um único texto, com separador.~Lista = CONCATENATEX(VALUES(Produto[Categoria]); Produto[Categoria]; ", ")~Ótima para mostrar a lista de itens selecionados em um cartão.
+Texto~LEFT~LEFT(Texto; [N])~Devolve os N primeiros caracteres de um texto. RIGHT pega do fim, MID do meio.~Sigla = LEFT(Cliente[Estado]; 2)~Para localizar posições use SEARCH (ignora maiúsculas) ou FIND (diferencia).
+Texto~SUBSTITUTE~SUBSTITUTE(Texto; Antigo; Novo; [Ocorrência])~Troca todas as ocorrências de um texto por outro (ou só a N-ésima).~Limpo = SUBSTITUTE(Cliente[Fone]; "-"; "")~Diferencia maiúsculas de minúsculas.
+Tabela e relacionamento~RELATED~RELATED(Coluna)~Traz um valor da tabela do lado "um" do relacionamento, a partir de uma linha do lado "muitos".~Categoria = RELATED(Produto[Categoria])  // coluna calculada em Vendas~Só funciona em contexto de linha (coluna calculada ou iterador). Segue o relacionamento ativo.
+Tabela e relacionamento~RELATEDTABLE~RELATEDTABLE(Tabela)~Devolve as linhas relacionadas do lado "muitos" para a linha atual do lado "um".~Pedidos do Cliente = COUNTROWS(RELATEDTABLE(Vendas))  // coluna em Cliente~É o caminho inverso do RELATED; ideal em colunas calculadas de dimensões.
+Tabela e relacionamento~USERELATIONSHIP~USERELATIONSHIP(ColunaA; ColunaB)~Ativa um relacionamento inativo apenas durante o CALCULATE.~Vendas por Entrega = CALCULATE([Total Vendas]; USERELATIONSHIP(Vendas[DataEntrega]; Calendário[Data]))~Padrão para várias datas na mesma fato (pedido, entrega, pagamento).
+Tabela e relacionamento~SUMMARIZE~SUMMARIZE(Tabela; Coluna1; ...)~Agrupa a tabela pelas colunas informadas e devolve uma linha por combinação.~SUMMARIZE(Vendas; Produto[Categoria]; Calendário[Ano])~Para adicionar colunas calculadas, prefira ADDCOLUMNS(SUMMARIZE(...); ...).
+Tabela e relacionamento~ADDCOLUMNS~ADDCOLUMNS(Tabela; "Nome"; Expressão; ...)~Devolve a tabela com colunas calculadas extras. A expressão é avaliada em cada linha.~ADDCOLUMNS(VALUES(Produto[Nome]); "Vendas"; [Total Vendas])~Em medidas, use CALCULATE ou uma medida ao referenciar valores para forçar a transição de contexto.
+Tabela e relacionamento~SELECTCOLUMNS~SELECTCOLUMNS(Tabela; "Nome"; Expressão; ...)~Devolve uma tabela só com as colunas/expressões escolhidas, renomeando como quiser.~SELECTCOLUMNS(Produto; "Item"; Produto[Nome])~Útil para criar tabelas auxiliares leves.
+Variáveis~VAR~VAR Nome = Expressão   RETURN Resultado~Guarda um resultado em variável. Calcula uma vez, evita repetição e deixa o código legível.~Margem = VAR Receita = [Total Vendas] ⏎ VAR Custo = [Total Custo] ⏎ RETURN DIVIDE(Receita - Custo; Receita)~Variáveis são avaliadas no contexto onde foram definidas, não onde são usadas. Dê nomes claros.
+Matemática~ROUND~ROUND(Número; Casas)~Arredonda para o número de casas decimais indicado. ROUNDUP e ROUNDDOWN forçam o sentido.~Preço Final = ROUND([Preço] * 1,1; 2)~Casas negativas arredondam à esquerda da vírgula: ROUND(1234; -2) = 1200.
+Matemática~ABS~ABS(Número)~Devolve o valor absoluto (sem sinal).~Desvio = ABS([Real] - [Meta])~Útil para medir distância entre real e meta sem se preocupar com o sinal.`;
+const DL=LIBRAW.split('\n').map(l=>{const p=l.split('~');return{c:p[0],n:p[1],s:p[2],d:p[3],x:(p[4]||'').split('⏎').map(z=>z.trim()).join('\n'),t:p[5]||''}});
+const DLC=[...new Set(DL.map(f=>f.c))];let LC='',LU=new Map(),LBUILT=0;
+const fnKey=f=>f.n.split(' ')[0];
+const fnRe=f=>new RegExp('\\b'+fnKey(f)+(fnKey(f)==='VAR'?'\\b':'\\s*\\('),'i');
+function fnUsed(expr){return DL.filter(f=>fnRe(f).test(expr)).map(f=>f.n)}
+function libList(){const q=$('#lq').value.trim().toLowerCase();
+  const r=DL.filter(f=>(!LC||f.c===LC)&&(!q||(f.n+' '+f.c+' '+f.d+' '+f.s).toLowerCase().includes(q)));
+  $('#lcount').textContent=r.length+' de '+DL.length+' funções';
+  $('#llist').innerHTML=r.length?r.map(f=>{const u=LU.get(f.n)||0;
+    return `<details class='lf' id='fn-${E(fnKey(f))}'><summary><b>${E(f.n)}</b><span class='lc'>${E(f.c)}</span>${u?`<span class='lu'>usada em ${I(u)} medida(s) do seu arquivo</span>`:''}<span class='lg' style='flex-basis:100%'>${E(f.d)}</span></summary><div class='lb'><h4>Sintaxe</h4><pre>${E(f.s)}</pre><h4>Exemplo</h4><pre>${E(f.x)}</pre><h4>Dica</h4>${E(f.t)}</div></details>`}).join(''):"<div class='lg'>Nenhuma função encontrada para esta busca.</div>"}
+function renderLib(dx){LU=new Map();A(dx).forEach(m=>fnUsed(m.expr).forEach(n=>LU.set(n,(LU.get(n)||0)+1)));
+  if(!LBUILT){LBUILT=1;$('#libb').innerHTML=`<div class='lg'>Guia de consulta: abra uma função para ver sintaxe, exemplo e dica de uso. Os exemplos usam tabelas fictícias (Vendas, Produto, Cliente, Calendário). No Power BI em português, o separador de argumentos pode ser ponto e vírgula ou vírgula, conforme a configuração regional.</div><div class='lib-bar'><input id='lq' type='search' placeholder='Buscar função, categoria ou palavra (ex.: acumulado, filtro)' aria-label='Buscar função DAX'></div><div class='lcat chips' id='lcats'></div><div id='lused'></div><div class='lg' id='lcount' style='margin:8px 0 2px'></div><div id='llist'></div>`;
+    $('#lq').oninput=libList;
+    $('#lcats').onclick=e=>{const b=e.target.closest('button');if(!b)return;LC=b.dataset.c||'';catBtns();libList()}}
+  catBtns();
+  const us=[...LU].sort((a,b)=>b[1]-a[1]);
+  $('#lused').innerHTML=us.length?`<div class='card' style='margin:10px 0'><b>Funções usadas nas medidas do seu arquivo</b><div class='lg' style='margin:4px 0'>Atalho para estudar o que o seu modelo já usa:</div>${us.map(([n,c])=>`<button type='button' class='fnb' data-fn='${E(n)}'>${E(n)} · ${I(c)}</button>`).join('')}</div>`:'';
+  libList()}
+function catBtns(){$('#lcats').innerHTML=['',...DLC].map(c=>`<button type='button' data-c='${E(c)}' class='${c===LC?'on':''}'>${E(c||'Todas')}</button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fn]');if(!b)return;
+  const f=DL.find(x=>x.n===b.dataset.fn);if(!f)return;LC='';$('#lq').value='';catBtns();libList();
+  const d=document.getElementById('fn-'+fnKey(f));if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}});
+renderLib([]);(function(){var b=document.getElementById('themeBtn');if(!b)return;function cur(){return document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}b.textContent=cur()==='dark'?'Tema claro':'Tema escuro';b.onclick=function(){var t=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('pbix-theme',t)}catch(e){}b.textContent=t==='dark'?'Tema claro':'Tema escuro'};})();
+</script> <script> /* Itens rapidos: limpar, copiar resumo, JSON/CSV, filtro/busca, tempo/tamanho, aviso de arquivo grande, atalhos (desktop). Nao altera regras, pesos nem nota. */ (function(){ 'use strict'; var LARGE=50*1024*1024, pending=false, last=null; var css=document.createElement('style'); css.textContent=".qk-bar{margin:14px 0;padding:14px;border:1px solid var(--bd);border-radius:16px;background:var(--cd)}" +".qk-meta{font-size:.92rem;opacity:.85;margin:0 0 10px}" +".qk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}" +".qk-row+.qk-row{margin-top:10px}" +".qk-btn{border:1px solid #16283f;background:#16283f;color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}" +".qk-btn.alt{background:transparent;color:var(--tx);border-color:var(--bd)}" +".qk-btn:hover{border-color:#f5c518;box-shadow:0 0 0 2px rgba(245,197,24,.45)}" +".qk-btn[aria-pressed='true']{background:#f5c518;color:#16283f;border-color:#f5c518}" +".qk-search{flex:1 1 200px;border:1px solid var(--bd);border-radius:999px;padding:8px 16px;font:inherit;background:var(--bg);color:var(--tx)}" +".qk-count{font-size:.9rem;opacity:.8}" +".qk-hint{display:none;text-align:center;font-size:.88rem;opacity:.75;margin:8px 0 0}" +"@media (hover:hover) and (pointer:fine) and (min-width:900px){.qk-hint{display:block}}" +"@media print{.qk-bar,.qk-hint{display:none!important}}"; document.head.appendChild(css); function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')} function fmtTime(ms){return ms<1000?Math.max(1,Math.round(ms))+' ms':(ms/1000).toFixed(2).replace('.',',')+' s'} function findings(){var cat='',arr=[];out.querySelectorAll('h2,.f').forEach(function(el){  if(el.tagName==='H2'){cat=el.textContent.trim();return}  var sev=el.classList.contains('c')?'critico':el.classList.contains('w')?'aviso':'sugestao';  var b=el.querySelector('b'),p=el.querySelector('p');  arr.push({categoria:cat,severidade:sev,achado:b?b.textContent.trim():'',detalhe:p?p.textContent.trim():''});});return arr} function score(){var m=out.textContent.match(/(\d+)\s*\/\s*100/);return m?Number(m[1]):null} function counts(a){return{criticos:a.filter(function(x){return x.severidade==='critico'}).length,avisos:a.filter(function(x){return x.severidade==='aviso'}).length,sugestoes:a.filter(function(x){return x.severidade==='sugestao'}).length}} function summaryText(){var a=findings(),c=counts(a);  var top=a.filter(function(x){return x.severidade!=='sugestao'}).slice(0,8);  var lines=['Analisador de PBIX — resumo','Arquivo: '+last.name+' ('+fmt(last.size)+') · Tempo de análise: '+fmtTime(last.ms),'Nota: '+score()+'/100','Achados: '+c.criticos+' críticos, '+c.avisos+' avisos, '+c.sugestoes+' sugestões','','Principais achados:'];  if(!top.length)lines.push('- Nenhum achado crítico ou aviso.');  top.forEach(function(x){lines.push('- ['+(x.severidade==='critico'?'Crítico':'Aviso')+'] '+x.achado+' ('+x.categoria+')')});  return lines.join(String.fromCharCode(10))} function feedback(btn,msg){var old=btn.textContent;btn.textContent=msg;setTimeout(function(){btn.textContent=old},2200)} function copyText(t,btn){function done(){feedback(btn,'Copiado ✓')}  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();  function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){feedback(btn,'Não foi possível copiar')}ta.remove()}} function download(name,content,type){var blob=new Blob([content],{type:type});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)} function baseName(){return last.name.replace(/\.pbix$/i,'').replace(/[^\wÀ-ÿ-]+/g,'-')||'analisador-pbix'} function clearAll(){out.innerHTML='';fi.value='';F.length=0;last=null;  try{LASTSNAP=null}catch(e){}  try{renderLib([])}catch(e){}  try{buildNav()}catch(e){}  window.scrollTo({top:0,behavior:'smooth'});drop.setAttribute('tabindex','-1');drop.focus({preventScroll:true})} function enhance(){  if(!out.querySelector('.ring')||out.querySelector('.qk-bar'))return;  var bar=document.createElement('div');bar.className='qk-bar';  bar.innerHTML="<p class='qk-meta'>Arquivo: <b>"+E(last.name)+"</b> · Tamanho: <b>"+fmt(last.size)+"</b> · Tempo de análise: <b>"+fmtTime(last.ms)+"</b></p>"  +"<div class='qk-row'><button type='button' class='qk-btn' data-qk='clear'>↺ Limpar / recomeçar</button>"  +"<button type='button' class='qk-btn alt' data-qk='copy'>Copiar resumo</button>"  +"<button type='button' class='qk-btn alt' data-qk='json'>Baixar JSON</button>"  +"<button type='button' class='qk-btn alt' data-qk='csv'>Baixar CSV</button></div>"  +"<div class='qk-row' role='group' aria-label='Filtrar achados por severidade'>"  +"<button type='button' class='qk-btn alt' data-sev='todos' aria-pressed='true'>Todos</button>"  +"<button type='button' class='qk-btn alt' data-sev='critico' aria-pressed='false'>Só críticos</button>"  +"<button type='button' class='qk-btn alt' data-sev='aviso' aria-pressed='false'>Só avisos</button>"  +"<input class='qk-search' type='search' placeholder='Buscar nos achados (tabela, medida, regra…)' aria-label='Buscar nos achados'>"  +"<span class='qk-count' aria-live='polite'></span></div>";  var first=out.querySelector('.card');  if(first&&first.nextSibling)out.insertBefore(bar,first.nextSibling);else out.insertBefore(bar,out.firstChild);  var sev='todos',search=bar.querySelector('.qk-search'),count=bar.querySelector('.qk-count');  function apply(){var q=norm(search.value.trim()),shown=0,total=0;   out.querySelectorAll('.f').forEach(function(el){total++;    var s=el.classList.contains('c')?'critico':el.classList.contains('w')?'aviso':'sugestao';    var ok=(sev==='todos'||sev===s)&&(!q||norm(el.textContent).indexOf(q)>=0);    el.style.display=ok?'':'none';if(ok)shown++});   var kids=Array.prototype.slice.call(out.children);   kids.forEach(function(el,i){if(el.tagName!=='H2')return;var has=false,vis=false;    for(var j=i+1;j<kids.length&&kids[j].tagName!=='H2';j++){     if(kids[j].classList&&kids[j].classList.contains('f')){has=true;if(kids[j].style.display!=='none')vis=true}     if(kids[j].classList&&kids[j].classList.contains('ok'))kids[j].style.display=(sev==='todos'&&!q)?'':'none'}    if(has)el.style.display=vis?'':'none'});   count.textContent=shown+' de '+total+' achados'}  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;   if(b.dataset.sev){sev=b.dataset.sev;bar.querySelectorAll('[data-sev]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});apply();return}   var act=b.dataset.qk;   if(act==='clear')clearAll();   else if(act==='copy')copyText(summaryText(),b);   else if(act==='json'){var a=findings();download(baseName()+'-analise.json',JSON.stringify({arquivo:last.name,tamanhoBytes:last.size,tamanho:fmt(last.size),tempoAnaliseMs:Math.round(last.ms),nota:score(),contagens:counts(a),geradoEm:new Date().toISOString(),achados:a},null,2),'application/json');feedback(b,'JSON baixado ✓')}   else if(act==='csv'){var rows=[['categoria','severidade','achado','detalhe']].concat(findings().map(function(x){return[x.categoria,x.severidade,x.achado,x.detalhe]}));    download(baseName()+'-achados.csv',String.fromCharCode(65279)+rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(';')}).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8');feedback(b,'CSV baixado ✓')}});  search.addEventListener('input',apply);apply(); } function confirmLarge(file){return new Promise(function(resolve){  out.innerHTML="<div class='card'><h2>⚠️ Arquivo grande</h2><p><b>"+E(file.name)+"</b> tem <b>"+fmt(file.size)+"</b>. A análise roda no seu navegador e pode demorar ou deixar a aba lenta. Nada é enviado para servidor.</p><div class='qk-row'><button type='button' class='qk-btn' id='qk-go'>Continuar mesmo assim</button><button type='button' class='qk-btn alt' id='qk-no'>Cancelar</button></div></div>";  out.scrollIntoView({behavior:'smooth',block:'start'});  document.getElementById('qk-go').onclick=function(){resolve(true)};  document.getElementById('qk-no').onclick=function(){resolve(false)};})} var origRun=run; run=async function(file){  if(!file||pending)return;  if(file.size>LARGE){pending=true;var go=await confirmLarge(file);pending=false;   if(!go){out.innerHTML="<div class='card'>Análise cancelada. Escolha outro arquivo ou rode o exemplo.</div>";fi.value='';return}}  var t0=performance.now();  await origRun(file);  last={name:file.name,size:file.size,ms:performance.now()-t0};  enhance(); }; var hint=document.createElement('p');hint.className='qk-hint'; hint.textContent='Atalhos de teclado: O — abrir arquivo · E — rodar o exemplo'; drop.insertAdjacentElement('afterend',hint); document.addEventListener('keydown',function(e){  if(e.ctrlKey||e.metaKey||e.altKey)return;  if(!window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)').matches)return;  var t=e.target;  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;  var k=(e.key||'').toLowerCase();  if(k==='o'){e.preventDefault();fi.click()}  else if(k==='e'){e.preventDefault();demo()} }); })(); </script>
+<script>/* Seção 5: exportar HTML/PDF, comparar versões, EN. */
+(function(){'use strict';
+var EN=new URLSearchParams(location.search).get('lang')==='en';
+var DICT={'Analisador de PBIX':'PBIX Analyzer','Enviar arquivo':'Upload file','Ver exemplo':'View example','Biblioteca de funções DAX':'DAX function library','Receitas DAX e M':'DAX and M recipes','Regras e histórico':'Rules and history','Tema':'Theme','Portfólio':'Portfolio','Arraste o .pbix aqui ou clique para escolher':'Drag the .pbix here or click to choose','Relatório, Power Query, desempenho, acessibilidade e governança':'Report, Power Query, performance, accessibility and governance','Receitas de DAX e Power Query':'DAX and Power Query recipes','Design do relatório':'Report design','Desempenho':'Performance','Acessibilidade':'Accessibility','Governança':'Governance','Limpar / recomeçar':'Clear / restart','Copiar resumo':'Copy summary','Baixar JSON':'Download JSON','Baixar CSV':'Download CSV','Todos':'All','Só críticos':'Critical only','Só avisos':'Warnings only','Exportar HTML':'Export HTML','Exportar PDF':'Export PDF','Comparar versões':'Compare versions','Arquivo':'File','Tamanho':'Size','Tempo de análise':'Analysis time','Nota':'Score','achados':'findings','Crítico':'Critical','Aviso':'Warning','Sugestão':'Suggestion'};
+function tr(root){if(!EN)return;document.documentElement.lang='en';document.title='PBIX Analyzer';
+ var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);var n;
+ while(n=w.nextNode()){var t=n.nodeValue;for(var k in DICT){if(t.indexOf(k)>=0)t=t.split(k).join(DICT[k])}n.nodeValue=t}
+ document.querySelectorAll('[placeholder]').forEach(function(e){for(var k in DICT)e.placeholder=e.placeholder.split(k).join(DICT[k])});}
+var nav=document.querySelector('#nav .nt');
+if(nav){var a=document.createElement('a');a.href='?lang='+(EN?'pt':'en');a.textContent=EN?'PT':'EN';a.setAttribute('aria-label',EN?'Português':'English');nav.appendChild(a)}
+function dl(name,content,type){var b=new Blob([content],{type:type});var x=document.createElement('a');x.href=URL.createObjectURL(b);x.download=name;document.body.appendChild(x);x.click();setTimeout(function(){URL.revokeObjectURL(x.href);x.remove()},600)}
+function findingsOf(j){return (j&&j.achados)||[]}
+function key(f){return [f.categoria,f.severidade,f.achado].join('|')}
+function compare(a,b){var ka={},kb={};findingsOf(a).forEach(function(f){ka[key(f)]=f});findingsOf(b).forEach(function(f){kb[key(f)]=f});
+ var novos=Object.keys(kb).filter(function(k){return !ka[k]}).map(function(k){return kb[k]});
+ var resolvidos=Object.keys(ka).filter(function(k){return !kb[k]}).map(function(k){return ka[k]});
+ return {notaAntes:a.nota,notaDepois:b.nota,delta:(b.nota||0)-(a.nota||0),novos:novos,resolvidos:resolvidos,mantidos:Object.keys(kb).filter(function(k){return ka[k]}).length}}
+window.PBIXCompare=compare;
+function enhance2(){var out=document.getElementById('out');if(!out||!out.querySelector('.qk-bar')||out.querySelector('.s5-bar'))return;
+ var bar=document.createElement('div');bar.className='qk-bar s5-bar';
+ bar.innerHTML="<div class='qk-row'><button type='button' class='qk-btn alt' data-s5='html'>Exportar HTML</button>"
+ +"<button type='button' class='qk-btn alt' data-s5='pdf'>Exportar PDF</button>"
+ +"<label class='qk-btn alt' style='cursor:pointer'>Comparar versões (2 JSON)<input type='file' accept='.json,application/json' multiple hidden data-s5file></label></div>"
+ +"<div class='s5-cmp' aria-live='polite'></div>";
+ var qk=out.querySelector('.qk-bar');qk.insertAdjacentElement('afterend',bar);
+ bar.addEventListener('click',function(e){var b=e.target.closest('[data-s5]');if(!b)return;
+  if(b.dataset.s5==='pdf'){window.print();return}
+  var clone=document.documentElement.cloneNode(true);
+  clone.querySelectorAll('script').forEach(function(x){x.remove()});
+  dl('analise-pbix.html','<!doctype html>\n'+clone.outerHTML,'text/html;charset=utf-8')});
+ bar.querySelector('[data-s5file]').addEventListener('change',async function(e){
+  var fs=[].slice.call(e.target.files).slice(0,2);var box=bar.querySelector('.s5-cmp');
+  if(fs.length<2){box.textContent='Selecione dois arquivos JSON exportados (antes e depois).';return}
+  try{var a=JSON.parse(await fs[0].text()),b=JSON.parse(await fs[1].text());var c=compare(a,b);
+   box.innerHTML='<p><b>Comparação:</b> nota '+c.notaAntes+' → '+c.notaDepois+' ('+(c.delta>=0?'+':'')+c.delta+') · '
+   +c.novos.length+' novo(s) · '+c.resolvidos.length+' resolvido(s) · '+c.mantidos+' mantido(s)</p>'
+   +(c.novos.length?'<p><b>Novos:</b> '+c.novos.map(function(f){return E(f.achado)}).join('; ')+'</p>':'')
+   +(c.resolvidos.length?'<p><b>Resolvidos:</b> '+c.resolvidos.map(function(f){return E(f.achado)}).join('; ')+'</p>':'');
+  }catch(x){box.textContent='Não foi possível ler os JSON selecionados.'}
+  tr(bar);});
+ tr(bar);}
+new MutationObserver(function(){enhance2();tr(document.getElementById('out'))}).observe(document.getElementById('out'),{childList:true,subtree:false});
+tr(document.body);
+})();
+</script></body></html>
