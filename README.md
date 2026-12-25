@@ -1,5 +1,7 @@
 # Analisador de PBIX
 
+**[▶ Testar agora](https://ericvrocha.github.io/Analisador-PBIX/)** — demonstração online, com exemplo de dados sintéticos. O arquivo analisado nunca sai do seu computador: todo o processamento acontece localmente, no navegador. Licença: [MIT](LICENSE).
+
 Ferramenta que analisa, no navegador e sem enviar o arquivo a nenhum serviço, relatórios do Power BI (`.pbix`, `.pbit` e projetos PBIP em `.zip`) e aponta problemas de layout, Power Query, modelo de dados, acessibilidade e governança. Produz uma nota de 0 a 100 e uma sugestão de decisão (corrigir antes de publicar, publicar com ressalvas ou apto à revisão final).
 
 A nota e a sugestão são uma triagem de boas práticas. Elas não garantem que os números do relatório estejam corretos.
@@ -9,7 +11,7 @@ A nota e a sugestão são uma triagem de boas práticas. Elas não garantem que 
 - `src/analisador-pbix.html`: a ferramenta, em um único arquivo. Abra no navegador e arraste o arquivo a analisar.
 - `tests/gerar_arquivos_de_teste.py`: gera os arquivos sintéticos de teste (defeitos plantados, bem construídos e casos-limite).
 - `tests/executar_testes.py`: envia cada arquivo de teste à ferramenta, em um navegador (Playwright/Chromium), e grava os achados.
-- `tests/resultados_rodada2.json` e `tests/resultados_rodada3.json`: resultados registrados nas rodadas 2 e 3 de testes.
+- `tests/resultados_rodada2.json` e `tests/resultados_rodada3.json`: resultados registrados nas rodadas de teste.
 - `prompts/prompts.md`: principais solicitações feitas ao assistente de IA.
 - `docs/`: documento do projeto aplicado.
 
@@ -25,8 +27,8 @@ python3 executar_testes.py
 
 ## Dados
 
-Todos os arquivos de teste são sintéticos, gerados por programa. Não há dados reais nem dados pessoais; campos como CPF existem apenas como nomes de colunas.
+Todos os arquivos de teste são sintéticos, gerados por programa. Não há dados reais nem dados pessoais neste repositório.
 
 ## Uso de IA generativa
 
-O código, os testes e parte dos textos foram produzidos com apoio do Claude (Anthropic), em uso substancial. Detalhes na declaração do documento em `docs/`.
+O código, os testes e parte dos textos foram produzidos com apoio do Claude (Anthropic), em uso substancial, e revisados por mim. As principais solicitações estão em `prompts/prompts.md`.
