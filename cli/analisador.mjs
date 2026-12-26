@@ -29,7 +29,16 @@ if(schemaRaw){let model=null;for(const enc of['utf16le','utf8']){try{model=JSON.
   if(roles.length)add('Governança','sugestao',roles.length+' papel(is) de RLS','Teste cada papel com "Exibir como".');
   const parts=tables.flatMap(t=>t.partitions||[]);
   if(parts.length&&!parts.some(p=>p.refreshPolicy))add('Desempenho','sugestao','Sem atualização incremental detectável','Avalie incremental refresh em tabelas grandes.');}}
-else if(m.has('DataModel'))add('Governança','sugestao','DataModel comprimido não lido','Use .pbit/PBIP ou Tabular Editor/BPA para DAX, relacionamentos e RLS.');
+else if(m.has('DataModel')){let rotulo='DataModel comprimido não lido',extra='';
+ try{const dm=read(buf,m,'DataModel');const head=dm?dm.subarray(0,102).toString('utf16le'):'';
+  if(head.startsWith('STREAM_STORAGE_SIGNATURE'))rotulo='DataModel em ABF sem compressão, ainda não lido';
+  else if(head.includes('multithreaded XPrs9'))rotulo='DataModel comprimido em XPress9 multithread, não lido';
+  else if(head.includes('XPress9 compression')){rotulo='DataModel comprimido em XPress9, não lido';
+   let off=102,chunks=0,unc=0;
+   while(off+8<=dm.length&&chunks<100000){const u=dm.readUInt32LE(off),c=dm.readUInt32LE(off+4);
+    if(c===0||off+8+c>dm.length)break;unc+=u;off+=8+c;chunks++}
+   if(chunks)extra=chunks+' chunk(s) XPress9, ~'+Math.round(unc/1024)+' KB descomprimido. '}}catch{}
+ add('Governança','sugestao',rotulo,extra+'Use .pbit/PBIP ou Tabular Editor/BPA para DAX, relacionamentos e RLS.')}
 const pesos={critico:12,aviso:6,sugestao:2};
 const nota=Math.max(0,100-achados.reduce((a,f)=>a+(pesos[f.severidade]||0),0));
 const out={arquivo:file,tamanhoBytes:buf.length,paginas:pages,visuais:visuals,nota,achados,geradoEm:new Date().toISOString()};
