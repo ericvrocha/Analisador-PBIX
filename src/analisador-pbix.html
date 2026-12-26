@@ -1586,14 +1586,16 @@ function render(file,pages,types,s){
   ${(()=>{const tot=F.reduce((a,f)=>a+pen[f.s],0),ni=F.filter(f=>f.s==='i').length;
     const porCat=CATS.map(c=>[c,F.filter(f=>f.c===c).reduce((a,f)=>a+pen[f.s],0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
     const topF=[...F].sort((a,b)=>pen[b.s]-pen[a.s]).slice(0,8),resto=tot-topF.reduce((a,f)=>a+pen[f.s],0);
-    return `<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Por que esta nota? ${I(sc)} = 100 − ${I(tot)} de penalidades</summary>
-    <div style="font-size:13px;line-height:1.55;margin-top:8px">
-    <div>A nota geral começa em 100 e perde pontos por achado: crítico −${I(pen.c)}, atenção −${I(pen.w)}, sugestão −${I(pen.i)} (pesos ajustáveis em Configurações). Neste arquivo: ${I(nc)} crítico(s) × ${I(pen.c)} + ${I(nw)} de atenção × ${I(pen.w)} + ${I(ni)} sugestão(ões) × ${I(pen.i)} = <b>${I(tot)} pontos</b>, logo 100 − ${I(tot)} = <b>${I(sc)}</b>.</div>
-    <div style="margin-top:6px">Cada barra: 100 − 1,6 × penalidades da categoria.</div>
-    <ul style="margin:4px 0 0 18px;padding:0">${CATS.map(c=>{const fs=F.filter(f=>f.c===c),v=fs.reduce((a,f)=>a+pen[f.s],0),nota=Math.max(0,Math.round(100-1.6*v));
-      return `<li><b>${E(c)}: ${I(nota)}</b> = 100 − 1,6 × ${I(v)}${fs.length?' — '+fs.map(f=>'−'+I(pen[f.s])+' '+E(f.t)).join('; '):' — nenhum achado'}</li>`}).join('')}</ul>
-    ${topF.length?`<div style="margin-top:6px">Maiores descontos:</div><ul style="margin:4px 0 0 18px;padding:0">${topF.map(f=>`<li>−${I(pen[f.s])} · ${E(sev[f.s])} (${E(f.c)}): ${E(f.t)}</li>`).join('')}${resto>0?`<li>−${I(resto)} · demais ${I(F.length-topF.length)} achado(s)</li>`:''}</ul>`:''}
-    <div style="margin-top:6px;color:var(--mu)">As barras medem cada categoria isolada (100 − 1,6 × penalidades da categoria), por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias. Corrigir os maiores descontos acima é o caminho mais curto para subir a nota.</div>
+    return `<details style="margin-top:12px;border:1px solid var(--bd);border-radius:12px;padding:10px 14px"><summary style="cursor:pointer;font-weight:600">Por que esta nota? ${I(sc)} = 100 − ${I(tot)} de penalidades</summary>
+    <div style="font-size:13px;line-height:1.55;margin-top:10px;padding-left:14px;border-left:3px solid var(--bd)">
+    <div style="font-weight:600;margin-bottom:2px">Nota geral</div>
+    <div style="padding-left:14px">A nota geral começa em 100 e perde pontos por achado: crítico −${I(pen.c)}, atenção −${I(pen.w)}, sugestão −${I(pen.i)} (pesos ajustáveis em Configurações). Neste arquivo: ${I(nc)} crítico(s) × ${I(pen.c)} + ${I(nw)} de atenção × ${I(pen.w)} + ${I(ni)} sugestão(ões) × ${I(pen.i)} = <b>${I(tot)} pontos</b>, logo 100 − ${I(tot)} = <b>${I(sc)}</b>.</div>
+    <div style="font-weight:600;margin:12px 0 2px">Barras por categoria</div>
+    <div style="padding-left:14px;color:var(--mu)">Cada barra: 100 − 1,6 × penalidades da categoria.</div>
+    ${CATS.map(c=>{const fs=F.filter(f=>f.c===c),v=fs.reduce((a,f)=>a+pen[f.s],0),nota=Math.max(0,Math.round(100-1.6*v));
+      return `<div style="padding-left:14px;margin-top:8px"><b>${E(c)}: ${I(nota)}</b> <span style="color:var(--mu)">= 100 − 1,6 × ${I(v)}</span>${fs.length?`<ul style="margin:2px 0 0;padding-left:22px">${fs.map(f=>`<li>−${I(pen[f.s])} · ${E(f.t)}</li>`).join('')}</ul>`:'<div style="padding-left:22px;color:var(--mu)">nenhum achado</div>'}</div>`}).join('')}
+    ${topF.length?`<div style="font-weight:600;margin:12px 0 2px">Maiores descontos</div><ul style="margin:2px 0 0;padding-left:36px">${topF.map(f=>`<li>−${I(pen[f.s])} · ${E(sev[f.s])} (${E(f.c)}): ${E(f.t)}</li>`).join('')}${resto>0?`<li>−${I(resto)} · demais ${I(F.length-topF.length)} achado(s)</li>`:''}</ul>`:''}
+    <div style="margin-top:12px;color:var(--mu)">As barras medem cada categoria isolada (100 − 1,6 × penalidades da categoria), por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias. Corrigir os maiores descontos acima é o caminho mais curto para subir a nota.</div>
     </div></details>`})()}</div>`;
   CATS.forEach(c=>{const fs=F.filter(f=>f.c===c).sort((a,b)=>'cwi'.indexOf(a.s)-'cwi'.indexOf(b.s));
     h+=`<h2>${E(c)}</h2>`+(fs.length?fs.map(f=>`<div class="f ${E(f.s)}"><span class="tag">${E(sev[f.s])}</span><b>${E(f.t)}</b><p>${E(f.d)}</p></div>`).join(''):'<div class="ok">✓ Nenhum problema encontrado nesta categoria.</div>')});
