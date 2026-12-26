@@ -27,6 +27,8 @@ Cada achado tem uma severidade, com penalidade fixa (pesos padrão, ajustáveis 
 - **Nota geral** = 100 − (soma das penalidades de todos os achados), limitada entre 0 e 100.
 - **Nota da categoria** = 100 − 1,6 × (soma das penalidades dos achados da categoria), limitada entre 0 e 100 e arredondada.
 
+A própria tela da nota mostra esse argumento em "Por que esta nota?": a conta 100 − penalidades, o desconto por severidade e por categoria e os maiores descontos individuais. Como a nota geral soma os descontos de todas as categorias e cada barra mede só a sua categoria, a nota geral costuma ficar bem abaixo das barras quando há achados espalhados — é a fórmula, não erro de conta.
+
 Exemplo real da demonstração sintética: 1 crítico (12) + 9 de atenção (9 × 6) + 3 sugestões (3 × 2) = 72 de penalidade, nota geral 28. A categoria Design, com 3 de atenção e 2 sugestões (22), fica com 100 − 1,6 × 22 = 64,8, exibida como 65.
 
 ## Faixas e veredito
