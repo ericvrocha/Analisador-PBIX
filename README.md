@@ -1,6 +1,6 @@
 # Analisador de PBIX
 
-**[▶ Testar agora](https://ericvrocha.github.io/Analisador-PBIX/)** — demonstração online, com exemplo de dados sintéticos. O arquivo analisado nunca sai do seu computador: todo o processamento acontece localmente, no navegador. Licença: [MIT](LICENSE).  [![Testes](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml/badge.svg)](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml)  **Exemplo completo:** abra a [demonstração](https://ericvrocha.github.io/Analisador-PBIX/), clique em “Ver exemplo” (arquivo sintético gerado no navegador, sem dados reais) e veja a [saída em Markdown](exemplo/saida-do-exemplo.md). **Como a nota é calculada:** [regras e pesos da nota 0–100](docs/regras-da-nota.md).
+**[▶ Testar agora](https://ericvrocha.github.io/Analisador-PBIX/)** — demonstração online, com exemplo de dados sintéticos. O arquivo analisado nunca sai do seu computador: todo o processamento acontece localmente, no navegador. Licença: [MIT](LICENSE). Versão atual: **v1.2.0** (26/12/2026).  [![Testes](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml/badge.svg)](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml)  **Exemplo completo:** abra a [demonstração](https://ericvrocha.github.io/Analisador-PBIX/), clique em “Ver exemplo” (arquivo sintético gerado no navegador, sem dados reais) e veja a [saída em Markdown](exemplo/saida-do-exemplo.md). **Como a nota é calculada:** [regras e pesos da nota 0–100](docs/regras-da-nota.md).
 
 Ferramenta que analisa, no navegador e sem enviar o arquivo a nenhum serviço, relatórios do Power BI (`.pbix`, `.pbit` e projetos PBIP em `.zip`) e aponta problemas de layout, Power Query, modelo de dados, acessibilidade e governança. Produz uma nota de 0 a 100 e uma sugestão de decisão (corrigir antes de publicar, publicar com ressalvas ou apto à revisão final).
 
@@ -17,6 +17,10 @@ A nota e a sugestão são uma triagem de boas práticas. Elas não garantem que 
 - `docs/`: documento do projeto aplicado.
 
 ## Como executar os testes
+
+Pré-requisitos: Python 3 e Node ≥ 18 (para os testes de DataModel/VertiPaq e para a CLI). O workflow `.github/workflows/testes.yml` roda exatamente estes passos no CI, a cada push.
+
+Testes no navegador (Playwright/Chromium) — os scripts geram e leem `tests/files/`, por isso rodam a partir de `tests/`:
 
 ```bash
 pip install playwright && playwright install chromium
@@ -45,6 +49,14 @@ Todos os arquivos de teste são sintéticos, gerados por programa. Não há dado
 
 
 ![Analisador de PBIX](docs/screenshot.png)
+
+## Novidades (26/12/2026) — v1.2.0
+
+- **CLI convergente**: a CLI aplica as mesmas regras da página e declara a cobertura da análise (o que foi lido e o que ficou de fora); números formatados na saída. `node cli/analisador.mjs arquivo.pbit --json` ou `--md`.
+- **Novas regras DAX** (sugestões): `CALCULATE` com filtro de tabela inteira; iteradores (`SUMX`, `AVERAGEX`, `COUNTX`, `MINX`, `MAXX`) sobre tabela inteira sem filtro aparente; medida referenciando coluna de tabela sem relacionamento. Relacionamento bidirecional e muitos-para-muitos já eram apontados.
+- **"Como corrigir" em cada achado**, na página e nas exportações; as exportações também incluem a seção **"Por que esta nota?"**.
+- **VertiPaq no mobile**, com aviso quando a lista exibida é truncada.
+- Seções novas traduzidas no modo EN (`?lang=en`); workflow de testes do CI corrigido para a estrutura atual, incluindo os testes de DataModel e VertiPaq.
 
 ## Novidades (25/12/2026)
 
