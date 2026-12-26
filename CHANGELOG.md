@@ -1,5 +1,8 @@
 # Changelog
 
+## Não lançado
+- Exportar análise em Markdown (PT/EN).
+
 ## v1.1.0 — 25/12/2026
 - Exportar HTML/PDF; comparar duas versões (JSON antes/depois).
 - Tradução EN (`?lang=en`) e README.en.md.

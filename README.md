@@ -35,7 +35,7 @@ Todos os arquivos de teste são sintéticos, gerados por programa. Não há dado
 
 ## Novidades (25/12/2026)
 
-- Exportar análise em **HTML** e **PDF** (imprimir), além de JSON/CSV.
+- Exportar análise em **HTML**, **PDF** (imprimir) e **Markdown**, além de JSON/CSV.
 - **Comparar duas versões**: selecione dois JSON exportados (antes/depois) e veja nota, achados novos e resolvidos.
 - **English**: abra com `?lang=en` (alternância PT/EN na navegação). [README in English](README.en.md)
 - Novas regras: RLS (papéis sem filtro / campos pessoais sem RLS), atualização incremental, cardinalidade (sem declaração, um-para-um, muitos-para-muitos) e medidas sem pasta de exibição.

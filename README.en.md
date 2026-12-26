@@ -9,7 +9,7 @@ The score is a best-practice triage. It does not guarantee that the report numbe
 ## Features
 
 - Findings by category and severity, with search and filters; copy summary; download JSON/CSV.
-- Export the analysis as **HTML** or **PDF** (print).
+- Export the analysis as **HTML**, **PDF** (print) or **Markdown**, plus JSON/CSV.
 - **Compare two versions**: pick two exported JSON files (before/after) to see score change, new and resolved findings.
 - Rules for RLS roles, incremental refresh, relationship cardinality and measures without display folders.
 - Compressed `DataModel` in `.pbix` cannot be read in the browser; the tool warns and suggests `.pbit`/PBIP or Tabular Editor/BPA.
