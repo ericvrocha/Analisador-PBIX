@@ -185,17 +185,36 @@ async function openZip(blob){
     p+=46+nl+xl+cl;
     if(!name.endsWith('/'))ents.set(name,{flags,method,comp,unc,off});
   }
+  const startOf=async m=>{                          // offset dos dados do item, ou -1
+    if(m.off+30>size)return -1;
+    const lh=new DataView(await blob.slice(m.off,m.off+30).arrayBuffer());
+    if(lh.byteLength<30||u32(lh,0)!==0x04034b50)return -1;
+    const st=m.off+30+u16(lh,26)+u16(lh,28);return st+m.comp>size?-1:st};
   return{
     names:[...ents.keys()],
     has:n=>ents.has(n),
     usize:n=>{const m=ents.get(n);return m?m.unc:null},
+    async range(n,off,len){                        // trecho de item gravado sem compressão (method 0); null nos demais casos
+      const m=ents.get(n);if(!m||(m.flags&1)||m.method!==0||off<0||len<=0||off>=m.unc)return null;
+      const st=await startOf(m);if(st<0)return null;
+      return new Uint8Array(await blob.slice(st+off,st+Math.min(m.unc,off+len)).arrayBuffer())},
+    async head(n,len){                             // primeiros bytes do item, sem descompactar o item inteiro
+      const m=ents.get(n);if(!m||(m.flags&1))return null;
+      if(m.method===0)return this.range(n,0,len);
+      if(m.method!==8)return null;
+      const st=await startOf(m);if(st<0)return null;
+      const rd=blob.slice(st,st+m.comp).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+      const parts=[];let got=0;
+      try{while(got<len){const r=await rd.read();if(r.done)break;parts.push(r.value);got+=r.value.length}}
+      catch(e){try{await rd.cancel()}catch(_){}return null}
+      try{await rd.cancel()}catch(_){}
+      const o=new Uint8Array(Math.min(got,len));let q=0;
+      for(const c of parts){if(q>=o.length)break;const t=c.subarray(0,o.length-q);o.set(t,q);q+=t.length}
+      return o},
     async read(n,max,budget){                      // devolve Uint8Array ou null (item ausente/ilegível)
       const m=ents.get(n);if(!m||(m.flags&1))return null;
       if(m.unc>max)throw new LimitError('file');
-      if(m.off+30>size)return null;
-      const lh=new DataView(await blob.slice(m.off,m.off+30).arrayBuffer());
-      if(lh.byteLength<30||u32(lh,0)!==0x04034b50)return null;
-      const st=m.off+30+u16(lh,26)+u16(lh,28);if(st+m.comp>size)return null;
+      const st=await startOf(m);if(st<0)return null;
       const data=blob.slice(st,st+m.comp);
       try{
         if(m.method===0){if(m.comp>max)throw new LimitError('file');budget.left-=m.comp;if(budget.left<0)throw new LimitError('budget');return new Uint8Array(await data.arrayBuffer())}
@@ -267,7 +286,7 @@ async function analyze(file){
   msg('Analisando…');
   let zip;try{zip=await openZip(file)}catch(e){if(e instanceof LimitError)throw e;msg('Não foi possível abrir o arquivo. Ele é um .pbix válido?');return}
   {const al=new Map();zip.names.forEach(n=>{const m=n.match(/^(?:.*\/)?[^\/]*\.Report\/(.*)$/);if(m)al.set('Report/'+m[1],n)});
-   if(al.size){const z0=zip;zip={names:[...z0.names,...al.keys()],has:n=>z0.has(al.get(n)||n),usize:n=>z0.usize(al.get(n)||n),read:(n,mx,b)=>z0.read(al.get(n)||n,mx,b)}}}
+   if(al.size){const z0=zip;zip={names:[...z0.names,...al.keys()],has:n=>z0.has(al.get(n)||n),usize:n=>z0.usize(al.get(n)||n),read:(n,mx,b)=>z0.read(al.get(n)||n,mx,b),head:(n,l)=>z0.head(al.get(n)||n,l),range:(n,o,l)=>z0.range(al.get(n)||n,o,l)}}}
   const names=zip.names;
   const budget={left:LIM.budget};
   let pages=[],layoutSize=0,cfg={},cut=false,skipped=0;
@@ -363,7 +382,28 @@ async function analyze(file){
       if(j){X.model=1;X.mj=O(j.model);A(O(j.model).tables).slice(0,500).forEach(t0=>{const t=O(t0);A(t.measures).forEach(m0=>{const m=O(m0);
         if(dx.length<5000)dx.push({t:S(t.name,100),name:S(m.name,150),expr:dxs(m.expression).slice(0,4000),fmt:S(m.formatString,100),dir:S(m.displayFolder,100),desc:dxs(m.description).slice(0,500),src:'modelo'})})})}}}
   catch(e){if(e instanceof LimitError)throw e}
-  if(!X.mj&&zip.has('DataModel')){const dmSize=zip.usize('DataModel');add('Governança','i','DataModel comprimido não lido ('+fmt(dmSize||0)+')','O DataModel de .pbix é comprimido em formato proprietário e não é legível no navegador sem quebrar a análise. DAX, relacionamentos e RLS do modelo não foram avaliados; use .pbit/PBIP ou Tabular Editor/BPA para essa parte.')}
+  if(!X.mj&&zip.has('DataModel')){const dmSize=zip.usize('DataModel')||0;
+    // Detecção do formato pelos primeiros 102 bytes (UTF-16LE). Ler de verdade exige
+    // decodificador XPress9 + parser ABF + SQLite de metadados; sem isso, avisar com
+    // precisão (formato, chunks, tamanho descomprimido estimado) em vez de simular.
+    let det=null;
+    try{const hb=await zip.head('DataModel',102);
+      if(hb&&hb.length>=8){let head='';for(let i=0;i+1<hb.length;i+=2)head+=String.fromCharCode(hb[i]|(hb[i+1]<<8));
+        if(head.startsWith('STREAM_STORAGE_SIGNATURE'))det={f:'ABF sem compressão'};
+        else if(head.includes('multithreaded XPrs9'))det={f:'XPress9 multithread'};
+        else if(head.includes('XPress9 compression')){det={f:'XPress9',chunks:0,unc:0,completo:false};
+          let off=102;                              // chunks [u32le descomprimido][u32le comprimido][payload]
+          while(off+8<=dmSize&&det.chunks<100000){const h=await zip.range('DataModel',off,8);if(!h||h.length<8)break;
+            const dv=new DataView(h.buffer,h.byteOffset,h.byteLength),u=dv.getUint32(0,true),c=dv.getUint32(4,true);
+            if(c===0||off+8+c>dmSize)break;det.unc+=u;off+=8+c;det.chunks++}
+          det.completo=off>=dmSize}}}
+    catch(e){det=null}
+    const rotulo=det?(det.f==='ABF sem compressão'?'DataModel em ABF sem compressão, ainda não lido ('+fmt(dmSize)+')'
+      :'DataModel comprimido em '+det.f+', não lido ('+fmt(dmSize)+')')
+      :'DataModel comprimido não lido ('+fmt(dmSize)+')';
+    const extra=det&&det.chunks?(det.completo?det.chunks+' chunk(s) XPress9, ~'+fmt(det.unc)+' descomprimido. '
+      :'Ao menos '+det.chunks+' chunk(s) XPress9 identificados. '):'';
+    add('Governança','i',rotulo,extra+'DAX, relacionamentos e RLS do modelo não foram avaliados: a leitura completa exige decodificador XPress9 e o parser do contêiner ABF, que esta ferramenta não embute. Use .pbit/PBIP ou Tabular Editor/BPA para essa parte.')}
   A(cfg.modelExtensions).forEach(x=>A(O(x).entities).forEach(e=>A(O(e).measures).forEach(m0=>{const m=O(m0);
     if(dx.length<5000)dx.push({t:S(O(e).name,100),name:S(m.name,150),expr:dxs(m.expression).slice(0,4000),fmt:S(m.formatString,100),dir:'',desc:'',src:'relatório'})})));
   const dnm=new Set(dx.map(m=>m.name));
