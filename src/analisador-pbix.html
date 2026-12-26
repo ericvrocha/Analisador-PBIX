@@ -28,7 +28,8 @@ h1{font-size:26px;margin:0 0 4px}h1 span{background:var(--y);color:#111;padding:
 h2{font-size:17px;margin:26px 0 8px}
 .f{border:1px solid var(--bd);border-left:5px solid var(--i);background:var(--cd);border-radius:10px;padding:11px 14px;margin:8px 0}
 .f.c{border-left-color:var(--c)}.f.w{border-left-color:var(--w)}.f.i{border-left-color:var(--i)}
-.f b{display:block}.f p{margin:3px 0 0;color:var(--mu);font-size:14px}.f em{font-style:normal;color:var(--tx)}
+.f b{display:block}.f .fix{margin:6px 0 0;font-size:13.5px}.f .fix b{display:inline}
+@media(max-width:640px){.vp td,.vp th{white-space:normal;padding:5px 4px;font-size:12px}.vp th:nth-child(3),.vp td:nth-child(3),.vp th:nth-child(9),.vp td:nth-child(9){display:none}.vp.tudo th,.vp.tudo td{display:table-cell}.vp.tudo{overflow-x:auto}}.f p{margin:3px 0 0;color:var(--mu);font-size:14px}.f em{font-style:normal;color:var(--tx)}
 .tag{font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
 .f.c .tag{color:var(--c)}.f.w .tag{color:var(--w)}.f.i .tag{color:var(--i)}
 .ok{color:var(--ok);font-size:14px;margin:6px 0}
@@ -55,7 +56,7 @@ details.lf{border:1px solid var(--bd);background:var(--cd);border-radius:10px;ma
 :root{--bg:#f4f6f8;--cd:#fff;--tx:#141c26;--mu:#54657a;--bd:rgba(20,35,55,.16);--y:#e8bd2a}:root[data-theme="dark"]{--bg:#10151d;--cd:#171f2a;--tx:#eceff3;--mu:#9aa7b8;--bd:rgba(190,205,225,.14)}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151d;--cd:#171f2a;--tx:#eceff3;--mu:#9aa7b8;--bd:rgba(190,205,225,.14)}}.card,#drop{border-radius:10px}h1 span{border-radius:6px}#nav .nt .bars-logo{background:transparent;padding:0}.byline{color:var(--mu);margin:0 0 14px;font-size:14px}.byline a{color:var(--tx);font-weight:600}.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px;color:var(--tx);text-decoration:none}.bars-logo{display:inline-flex;align-items:flex-end;gap:2px}.bars-logo i{display:block;width:4px;background:var(--y);border-radius:1px}.bars-logo i:nth-child(1){height:8px}.bars-logo i:nth-child(2){height:13px}.bars-logo i:nth-child(3){height:18px}.nt a{color:var(--mu);font-size:13px}#n3{background:var(--y);color:#111;font-weight:700;border-radius:999px;text-align:center}#n1{border:1px solid var(--bd);border-radius:999px;text-align:center}#themeBtn{border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--tx);padding:6px 12px;cursor:pointer;font:inherit;font-size:13px}footer.byline{margin-top:34px;border-top:1px solid var(--bd);padding-top:16px}@media(max-width:899px){#nav{display:flex;overflow-x:auto;white-space:nowrap;align-items:center;gap:6px;scrollbar-width:none}#nav::-webkit-scrollbar{display:none}#nav button{width:auto;flex:none}#navd{display:contents}.ng{display:none}.nt{display:flex;align-items:center;gap:10px;flex:none}} #nav .nt{display:flex!important;align-items:center;gap:10px;flex:none}#nav #n3{background:var(--y)!important;color:#111!important;font-weight:700;border-radius:999px}#nav #n1{border:1px solid var(--bd)!important;border-radius:999px}</style>
 </style></head><body><nav id="nav" aria-label="Navegação"><div class="nt"><a class="brand" href="https://ericvrocha.github.io/portfolio/"><span class="bars-logo" aria-hidden="true"><i></i><i></i><i></i></span>Eric Rocha</a> <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a> <button id="themeBtn" type="button" style="width:auto" aria-label="Alternar tema claro/escuro">Tema</button></div><button type="button" id="n0">Enviar arquivo</button><button type="button" id="n3">Ver exemplo</button><div id="navd"></div><div class="ng">Documentação</div><button type="button" id="n2">Biblioteca de funções DAX</button><button type="button" id="n4">Receitas DAX e M</button><button type="button" id="n5">Regras e histórico</button></nav><main>
 <h1>Analisador de <span>PBIX</span></h1><p class="byline">por Eric Rocha · <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> · <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a></p>
-<p class="sub">Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
+<p class="sub">v1.2.0 · Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
 <div id="drop"><b>Arraste o .pbix aqui ou clique para escolher</b><small>Relatório, Power Query, desempenho, acessibilidade e governança</small></div>
 <input id="fi" type="file" accept=".pbix,.pbit,.zip" hidden>
 <div id="out"></div>
@@ -1304,62 +1305,227 @@ async function dmReadModel(dm){
 
 /* ---------- análise ---------- */
 let busy=false;
-async function run(file){
-  if(busy)return;busy=true;
-  try{await analyze(file)}
-  catch(e){msg(e instanceof LimitError?'O arquivo excede os limites de segurança da análise (tamanho descompactado ou quantidade de itens). Ele não foi processado.':'Não foi possível analisar este arquivo (estrutura inesperada).')}
-  finally{busy=false}
-}
-async function analyze(file){
-  F.length=0;
-  if(!file||!/\.(pbix|pbit|zip)$/i.test(S(file.name,300))){msg('Selecione um arquivo .pbix, .pbit ou o .zip de um projeto PBIP.');return}
-  if(!(file.size>0)||file.size>LIM.file){msg('Arquivo vazio ou acima de '+fmt(LIM.file)+'.');return}
-  if(typeof DecompressionStream==='undefined'){msg('Este navegador não suporta a leitura necessária. Use uma versão recente do Chrome, Edge, Firefox ou Safari.');return}
-  msg('Analisando…');
-  let zip;try{zip=await openZip(file)}catch(e){if(e instanceof LimitError)throw e;msg('Não foi possível abrir o arquivo. Ele é um .pbix válido?');return}
-  {const al=new Map();zip.names.forEach(n=>{const m=n.match(/^(?:.*\/)?[^\/]*\.Report\/(.*)$/);if(m)al.set('Report/'+m[1],n)});
-   if(al.size){const z0=zip;zip={names:[...z0.names,...al.keys()],has:n=>z0.has(al.get(n)||n),usize:n=>z0.usize(al.get(n)||n),read:(n,mx,b)=>z0.read(al.get(n)||n,mx,b),head:(n,l)=>z0.head(al.get(n)||n,l),range:(n,o,l)=>z0.range(al.get(n)||n,o,l)}}}
-  const names=zip.names;
-  const budget={left:LIM.budget};
-  let pages=[],layoutSize=0,cfg={},cut=false,skipped=0;
-  const L=await readLayout(zip,budget);
-  if(L){const r=pagesFromLayout(L.j);pages=r.pages;cut=r.cut;layoutSize=L.size;cfg=pj(L.j.config)}
-  else if(names.some(n=>n.startsWith('Report/definition/'))){const r=await readPBIR(zip,names,budget);pages=r.pages;cut=r.cut;skipped=r.skipped}
-  const hasModel=zip.has('DataModel'),live=zip.has('Connections')&&!hasModel;
+/* == regras-core:inicio == */
+/* ---------- núcleo de regras compartilhado (página + CLI) ----------
+   Fonte: src/regras-core.js, injetado nos dois por tools/inline-datamodel.py
+   entre os marcadores regras-core. Mesmas regras, mesmos pesos e mesma
+   fórmula nos dois lados: a nota da CLI converge com a da página quando a
+   cobertura de leitura é a mesma (a CLI declara o que não leu).
+   Privacidade: só metadados e agregados; nenhum valor cru de linha. */
+const RG_CATS=['Design do relatório','Desempenho','Power Query','Acessibilidade','Governança'];
+const RG_DEC=new Set(['textbox','image','shape','basicShape','actionButton','group','pageNavigator','bookmarkNavigator']);
+const rgA=x=>Array.isArray(x)?x:[];
+const rgO=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+const rgS=(x,max=200)=>(typeof x==='string'||typeof x==='number')?String(x).slice(0,max):'';
+const rgN=(x,d=0)=>{const n=typeof x==='number'?x:(typeof x==='string'&&x.trim()!==''?Number(x):NaN);return Number.isFinite(n)?Math.max(-1e6,Math.min(1e6,n)):d};
+const rgDim=(x,d)=>{const n=rgN(x,d);return n>=1&&n<=20000?n:d};
+const rgFmt=n=>n>=1073741824?(n/1073741824).toFixed(1)+' GB':n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
+const rgList=a=>a.slice(0,5).join(', ')+(a.length>5?` e mais ${a.length-5}`:'');
+const rgKind=t=>/slicer/i.test(t)?'slicer':/^(card|multiRowCard|kpi|gauge|cardVisual)$/.test(t)?'card':/tableEx|pivotTable/.test(t)?'tbl':/map/i.test(t)?'map':RG_DEC.has(t)?'dec':'chart';
+const rgPj=s=>{try{return rgO(typeof s==='string'?JSON.parse(s):s)}catch(e){return{}}};
 
+/* "Como corrigir": passo curto e concreto por tipo de achado. */
+function rgFix(t){
+  const regras=[
+    [/Arquivo grande/,'No Power BI Desktop: Exibir > Analisador de desempenho e Modelagem > Gerenciar relações; remova colunas/tabelas não usadas (clique direito no campo > Excluir), separe data e hora e avalie agregações ou atualização incremental.'],
+    [/Layout muito pesado/,'Divida em páginas menores (clique direito na aba da página > Duplicar e apague metade dos visuais em cada uma) ou em relatórios separados sobre o mesmo modelo semântico.'],
+    [/Conexão ativa/,'Publique o modelo semântico no serviço, certifique-o (Configurações do modelo > Endosso) e crie medidas no relatório só quando forem específicas dele.'],
+    [/imagem\(ns\) grande/,'Redimensione/comprima a imagem fora do Power BI (largura do visual em pixels) e reinsira em Inserir > Imagem; ou hospede e use URL em vez de embutir.'],
+    [/tema personalizado/,'Exibir > Temas > Procurar temas e importe um JSON da marca; depois Formatar visual > Redefinir para o padrão nos visuais formatados à mão.'],
+    [/indicadores \(bookmarks\)/,'Exibir > Indicadores: apague os sem uso e troque grupos de mostrar/ocultar por parâmetros de campo (Modelagem > Novo parâmetro > Campos).'],
+    [/medida\(s\) criada\(s\) no nível do relatório/,'Recrie a medida no modelo (Modelagem > Nova medida, com a tabela certa selecionada), troque o uso nos visuais e exclua a do relatório.'],
+    [/limites de segurança/,'Reduza páginas/visuais ou analise o arquivo em partes; confira no Power BI Desktop se há páginas ou visuais gigantes que podem ser divididos.'],
+    [/visuais sobrepostos/,'Selecione os dois visuais (Ctrl+clique), Formato > Alinhar > Distribuir; confira a ordem em Exibir > Painel de seleção.'],
+    [/fora da área da tela/,'Selecione o visual e, em Formatar visual > Geral > Propriedades, ajuste Posição horizontal/vertical e Tamanho para dentro da página (Formatar página > Informações da página).'],
+    [/Tabela com \d+ colunas/,'No visual, remova campos do poço Colunas até ficar com 5 a 7; leve o restante para página de detalhamento (clique direito na página > Detalhamento) ou dica de ferramenta.'],
+    [/mais de 20 visuais|13 a 20 visuais/,'Mova detalhes para páginas de drillthrough e agrupe métricas em um cartão de várias linhas; deixe na página só o que responde à pergunta principal.'],
+    [/segmentações/,'Mova filtros para o painel Filtros (Exibir > Filtros) ou sincronize segmentações entre páginas em Exibir > Sincronizar segmentações.'],
+    [/tabelas\/matrizes na mesma página/,'Separe cada tabela/matriz grande em sua página ou aplique filtro Top N no painel Filtros para limitar as linhas retornadas.'],
+    [/^\d+ páginas/,'Agrupe páginas por assunto com um navegador de páginas (Inserir > Botões > Navegador de páginas) ou divida em relatórios menores.'],
+    [/nome padrão/,'Clique direito na aba da página > Renomear e use a pergunta que a página responde (ex.: "Vendas por região").'],
+    [/sem campos/,'Selecione o visual vazio e Delete; se era intencional, arraste os campos para os poços em Visualizações.'],
+    [/agregações implícitas/,'Modelagem > Nova medida para cada métrica (ex.: Total = SUM(Tabela[Valor])), arraste a medida para o visual e remova a coluna somada implicitamente.'],
+    [/visual\(is\) personalizado/,'Teste o visual no serviço e em exportações; havendo equivalente nativo, substitua pelo visual padrão da galeria Visualizações.'],
+    [/texto alternativo/,'Selecione o visual > Formatar visual > Geral > Texto alternativo e descreva a conclusão do gráfico em uma frase.'],
+    [/Layout do relatório não encontrado/,'Abra o arquivo no Power BI Desktop e salve como .pbix/.pbit; se for só modelo, analise um relatório ligado a ele ou use o Tabular Editor.'],
+    [/hierarquia automática de data/,'Arquivo > Opções e configurações > Opções > Carregamento de dados: desmarque "Data/hora automática"; crie uma tabela Calendário e marque-a em Ferramentas de tabela > Marcar como tabela de datas.'],
+    [/tamanhos diferentes/,'Formatar página > Informações da página > Tipo: padronize (ex.: 16:9, 1280×720) em todas as páginas.'],
+    [/filtro\(s\) oculto/,'No painel Filtros, clique no olho para mostrar o filtro ao leitor ou documente a restrição num cartão de texto da página.'],
+    [/DataModel não lido|Modelo do DataModel/,'Salve uma cópia como .pbit (Arquivo > Exportar > Modelo do Power BI) e analise o .pbit, ou abra o modelo no Tabular Editor/BPA.'],
+    [/papel\(is\) de RLS sem permissão/,'Modelagem > Gerenciar papéis: selecione o papel, marque a tabela e escreva o filtro DAX (ex.: [Região] = USERPRINCIPALNAME()); teste em Modelagem > Exibir como.'],
+    [/papel\(is\) de RLS no modelo/,'Modelagem > Exibir como: teste cada papel com um usuário de exemplo e confira os membros no serviço (segurança do modelo semântico).'],
+    [/Campos pessoais sem RLS/,'Modelagem > Gerenciar papéis e crie papéis com filtro por usuário/grupo; para esconder colunas, use OLS no Tabular Editor.'],
+    [/atualização incremental/,'Clique direito na tabela > Atualização incremental: defina arquivamento/atualização e crie os parâmetros RangeStart/RangeEnd (data/hora) filtrando a coluna de data no Power Query.'],
+    [/cardinalidade explícita/,'Modelagem > Gerenciar relações > Editar: confirme a cardinalidade (um/muitos) e a direção do filtro de cada relacionamento.'],
+    [/um-para-um/,'Avalie mesclar as tabelas no Power Query (Página Inicial > Mesclar consultas) ou documente por que ficam separadas.'],
+    [/bidirecional/,'Modelagem > Gerenciar relações > Editar: direção do filtro = Única; onde precisar do sentido inverso, use CROSSFILTER(TabelaA[Chave]; TabelaB[Chave]; Both) só na medida.'],
+    [/muitos-para-muitos/,'Crie uma tabela dimensão com chaves únicas (Power Query: remover duplicatas) e ligue as duas tabelas a ela em um-para-muitos.'],
+    [/sem relacionamento/,'Modelagem > Gerenciar relações > Novo: ligue a tabela pela chave; se for parâmetro/medidas, documente e oculte da exibição de relatório se for o caso.'],
+    [/tabela de datas marcada/,'Selecione a tabela Calendário > Ferramentas de tabela > Marcar como tabela de datas e escolha a coluna de data.'],
+    [/automática\(s\) de data\/hora/,'Arquivo > Opções > Carregamento de dados: desmarque "Data/hora automática" e use uma única tabela Calendário relacionada às fatos.'],
+    [/coluna\(s\) não usadas/,'Confira filtros/RLS/outros relatórios e, confirmando o desuso, exclua a coluna (clique direito no campo > Excluir) ou oculte-a (Ocultar na exibição de relatório).'],
+    [/domina o tamanho|altíssima cardinalidade|majoritariamente nula|pesada\(s\) sem uso/,'Na tabela indicada: exclua colunas sem uso, separe data de hora, troque textos repetidos por códigos com dimensão e filtre linhas históricas no Power Query.'],
+    [/identificador somáveis/,'Selecione a coluna > Ferramentas de coluna > Resumo: Não resumir.'],
+    [/IF aninhado/,'Reescreva com SWITCH(TRUE(); condição1; valor1; condição2; valor2; padrão) na barra de fórmulas da medida.'],
+    [/FILTER\(ALL\(\)\)/,'Troque FILTER(ALL(Tabela); ...) por REMOVEFILTERS(Tabela) ou KEEPFILTERS dentro do CALCULATE.'],
+    [/SUMX\(FILTER\(\)\)/,'Troque SUMX(FILTER(Tabela; condição); Tabela[Valor]) por CALCULATE(SUM(Tabela[Valor]); condição) quando a condição for filtro simples.'],
+    [/CALCULATE com filtro de tabela inteira/,'Substitua o argumento Tabela por filtro de coluna (Tabela[Coluna] = valor), REMOVEFILTERS(Tabela) para limpar filtros ou FILTER com condição explícita.'],
+    [/Iterador sobre tabela inteira/,'Troque SUMX(Tabela; Tabela[Coluna]) por SUM(Tabela[Coluna]) (idem AVERAGE/COUNT/MIN/MAX) ou restrinja a tabela com FILTER/VALUES antes de iterar.'],
+    [/sem relacionamento com a tabela da medida/,'Crie o relacionamento em Modelagem > Gerenciar relações, mova a medida para a tabela certa ou use TREATAS/USERELATIONSHIP de forma explícita e documentada.'],
+    [/longas sem VAR/,'Quebre a expressão em VARs nomeadas (VAR vBase = ... RETURN ...) na barra de fórmulas; reutilize em vez de repetir subexpressões.'],
+    [/expressão duplicada/,'Mantenha uma medida base e faça as outras referenciarem [Medida Base]; exclua as cópias após trocar os usos.'],
+    [/nome\(s\) de medida duplicado/,'Renomeie uma das medidas (clique direito > Renomear) e ajuste as referências [Nome] que apontavam para ela.'],
+    [/dado pessoal/,'Remova/mascare o campo no Power Query (substituir valores), restrinja com RLS/OLS e confira a base legal (LGPD) antes de publicar.'],
+    [/sem pasta de exibição/,'Selecione as medidas (Ctrl+clique) > Propriedades > Pasta de exibição: informe a pasta (use \\ para subpastas).'],
+    [/sem descrição/,'Selecione a medida > Propriedades > Descrição: escreva o que ela calcula e a regra de negócio em uma frase.'],
+    [/Divisão com/,'Troque [A] / [B] por DIVIDE([A]; [B]) (ou DIVIDE([A]; [B]; 0) se zero for o retorno desejado).'],
+    [/medida\(s\) sem uso/,'Confira outros relatórios/Analisar no Excel; sem uso, exclua a medida (clique direito > Excluir do modelo).'],
+    [/contraste/,'Exibir > Temas > Personalizar tema atual: ajuste cores de dados/texto até contraste ≥ 4,5:1 (texto) e ≥ 3:1 (elementos gráficos) sobre o fundo.'],
+    [/SQL montado por concatenação/,'No Power Query, use Value.NativeQuery(fonte, "select ... where x = @p", [p = valor], [EnableFolding = true]) em vez de concatenar texto.'],
+    [/Datas fixas no código M/,'Troque #date(2024,1,1) por parâmetro (Página Inicial > Gerenciar parâmetros) ou Date.From(DateTime.LocalNow()).'],
+    [/Table\.Sort/,'Remova a etapa de classificação no Power Query e ordene no visual (clique no cabeçalho ou ... > Classificar por).'],
+    [/^\d+ consultas/,'Organize consultas em grupos (clique direito > Mover para grupo: staging, dimensões, fatos) e desmarque "Habilitar carregamento" nas intermediárias.'],
+    [/mais de 25 etapas|etapas/,'Consolide etapas repetidas (tipos aplicados uma vez ao fim) e quebre em consulta de staging referenciada (clique direito > Referência).'],
+    [/Caminhos de arquivo fixos/,'Troque o caminho por parâmetro (Gerenciar parâmetros) ou mova a fonte para SharePoint/OneDrive e reconecte pelo conector correspondente.'],
+    [/credenciais escritas/,'Apague o segredo do código M, rotacione a credencial exposta e use o gerenciamento de credenciais da fonte (Arquivo > Opções > Configurações da fonte de dados).'],
+    [/Table\.Buffer/,'Remova Table.Buffer/List.Buffer e confira se o query folding volta (clique direito na etapa > Exibir consulta nativa).'],
+    [/SQL nativas|SELECT \*/,'Liste só as colunas necessárias no SELECT ou crie uma view no banco e conecte nela pelo conector, preservando o folding.'],
+    [/Changed Type/,'Apague as etapas "Tipo Alterado" intermediárias e aplique os tipos uma única vez, na última etapa da consulta.'],
+    [/nome genérico/,'Clique direito na consulta > Renomear para dim_Cliente, fato_Vendas etc., seguindo o papel dela no modelo.'],
+    [/Power Query não lidas/,'Abra Transformar dados e confira se há consultas; salve como .pbit para o código M ficar legível à análise.'],
+  ];
+  for(const [re,fix] of regras)if(re.test(t))return fix;
+  return 'Abra o item no Power BI Desktop, revise a configuração indicada no achado e reanalise o arquivo para confirmar a correção.';
+}
+
+/* ---------- preparação compartilhada (layout, PBIR, TMDL, tema) ---------- */
+function rgNormSel(x){x=rgO(x);const n=rgS(x.Name,200);
+  const c=rgO(x.Column||x.Measure||rgO(rgO(x.Aggregation).Expression).Column),e=rgO(rgO(c.Expression).SourceRef);
+  const fid=rgS(e.Entity,80)&&rgS(c.Property,80)?rgS(e.Entity,80)+'.'+rgS(c.Property,80):'';
+  return{Name:n,id:n.replace(/^\w+\((.*)\)$/,'$1')||fid,Aggregation:!!x.Aggregation,Measure:!!x.Measure}}
+const rgMkV=(x,y,w,h,type,sel,alt)=>({x:rgN(x),y:rgN(y),w:rgN(w),h:rgN(h),type:rgS(type,60)||'unknown',sel:rgA(sel).slice(0,200).map(rgNormSel),alt:!!alt});
+function rgPaginasLayout(L,lim){
+  const secs=rgA(L.sections),out=[];
+  for(const s0 of secs.slice(0,lim.pages)){const s=rgO(s0),vcs=rgA(s.visualContainers);
+    const vs=vcs.slice(0,lim.vis).map(v0=>{const v=rgO(v0),c=rgPj(v.config),sv=rgO(c.singleVisual);
+      const alt=rgO(rgO(rgA(rgO(sv.vcObjects).general)[0]).properties).altText;
+      return rgMkV(v.x,v.y,v.width,v.height,sv.visualType||(c.singleVisualGroup?'group':'unknown'),rgO(sv.prototypeQuery).Select,alt)});
+    out.push({name:rgS(s.displayName||s.name,120),hidden:rgPj(s.config).visibility===1,W:rgDim(s.width,1280),H:rgDim(s.height,720),vs,nTotal:vcs.length})}
+  return{pages:out,cut:secs.length>lim.pages||secs.some(s=>rgA(rgO(s).visualContainers).length>lim.vis)};
+}
+async function rgPaginasPBIR(names,readJson,lim){
+  const pg=new Map();let cut=false,skipped=0;
+  for(const n of names){
+    const m=n.match(/^Report\/definition\/pages\/([^/]+)\/(page\.json|visuals\/[^/]+\/visual\.json)$/);if(!m)continue;
+    if(!pg.has(m[1])){if(pg.size>=lim.pages){cut=true;continue}pg.set(m[1],{name:rgS(m[1],120),vs:[],hidden:false,W:1280,H:720,nTotal:0})}
+    const p=pg.get(m[1]),isPage=m[2]==='page.json';
+    if(!isPage){p.nTotal++;if(p.vs.length>=lim.vis){cut=true;continue}}
+    let j;try{j=await readJson(n)}catch(e){skipped++;continue}
+    if(!j){skipped++;continue}
+    if(isPage){p.name=rgS(j.displayName,120)||rgS(m[1],120);p.hidden=j.visibility==='HiddenInViewMode';p.W=rgDim(j.width,1280);p.H=rgDim(j.height,720)}
+    else{const v=rgO(j.visual),sel=[];
+      Object.values(rgO(rgO(v.query).queryState)).forEach(r=>rgA(rgO(r).projections).forEach(x=>{if(sel.length<200)sel.push(rgO(x).field)}));
+      const o=rgO(j.position);p.vs.push(rgMkV(o.x,o.y,o.width,o.height,v.visualType||'group',sel,/altText/.test(JSON.stringify(j))))}
+  }
+  return{pages:[...pg.values()],cut,skipped};
+}
+function rgModeloTMDL(arquivos){ /* [{name,text}] -> {model,dx} */
+  const uq=t=>t.trim().replace(/^'(.*)'$/,'$1').replace(/''/g,"'"),TB2=[],RL2=[],dx=[];
+  for(const {text} of arquivos){let t=null,cur=null,r=null,fence=false,ds='';
+    for(const l of text.split('\n')){const ln=l.replace(/\r$/,''),ind=(ln.match(/^\t*/)||[''])[0].length,x=ln.trim();
+      if(fence){if(x.startsWith('```'))fence=false;else if(cur)cur.expression+=(cur.expression?'\n':'')+x;continue}
+      if(x.startsWith('///')){ds=x.slice(3).trim();continue}
+      let m;
+      if(ind===0&&(m=x.match(/^table\s+(.+)$/))){t={name:uq(m[1]),columns:[],measures:[]};TB2.push(t);cur=null;r=null;ds=''}
+      else if(ind===0&&/^relationship\s/.test(x)){r={};RL2.push(r);t=null;cur=null}
+      else if(ind===1&&t&&(m=x.match(/^measure\s+('(?:[^']|'')+'|[^=\s]+)\s*=?\s*(.*)$/))){cur={name:uq(m[1]),expression:'',description:ds};t.measures.push(cur);ds='';
+        let e=m[2];if(e.startsWith('```')){fence=true;e=e.slice(3)}cur.expression=e.trim()}
+      else if(ind===1&&t&&(m=x.match(/^column\s+('(?:[^']|'')+'|[^=\s]+)/))){cur={name:uq(m[1])};t.columns.push(cur);ds=''}
+      else if(ind===1&&t&&(m=x.match(/^dataCategory:\s*(.+)$/)))t.dataCategory=m[1].trim();
+      else if(ind>=2&&cur&&(m=x.match(/^(formatString|displayFolder|description|dataType|summarizeBy|type):\s*(.*)$/)))cur[m[1]]=m[2];
+      else if(ind===1&&r&&(m=x.match(/^(fromColumn|toColumn):\s*(.+)$/))){const q=uq(m[2]),i=q.lastIndexOf('.');r[m[1]]=uq(q.slice(i+1));r[m[1]==='fromColumn'?'fromTable':'toTable']=uq(q.slice(0,i))}
+      else if(ind===1&&r&&(m=x.match(/^(crossFilteringBehavior|fromCardinality|toCardinality):\s*(.+)$/)))r[m[1]]=m[2].trim()}}
+  if(!TB2.length)return null;
+  TB2.forEach(t=>t.measures.forEach(m=>{if(dx.length<5000)dx.push({t:rgS(t.name,100),name:rgS(m.name,150),expr:rgS(m.expression,4000),fmt:rgS(m.formatString,100),dir:rgS(m.displayFolder,100),desc:rgS(m.description,500),src:'modelo'})}));
+  return{model:{tables:TB2,relationships:RL2},dx};
+}
+function rgMedidasModelo(model,dx){
+  const dxs=e=>typeof e==='string'?e:rgA(e).map(l=>rgS(l,2000)).join('\n');
+  rgA(rgO(model).tables).slice(0,500).forEach(t0=>{const t=rgO(t0);rgA(t.measures).forEach(m0=>{const m=rgO(m0);
+    if(dx.length<5000)dx.push({t:rgS(t.name,100),name:rgS(m.name,150),expr:dxs(m.expression).slice(0,4000),fmt:rgS(m.formatString,100),dir:rgS(m.displayFolder,100),desc:dxs(m.description).slice(0,500),src:'modelo'})})});
+  return dx;
+}
+function rgTema(j,nome){
+  const hx=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'',lum=c=>{const v=[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255).map(x=>x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]},cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+  const cols=rgA(j.dataColors).map(c=>hx(rgS(c,9))).filter(Boolean).slice(0,20),fg=hx(rgS(j.foreground,9)),bg=hx(rgS(j.background,9))||'#ffffff',bad=cols.filter(c=>cr(c,bg)<3);
+  return{name:rgS(j.name,80)||nome,cols,fg,bg,fonts:[...new Set(Object.values(rgO(j.textClasses)).map(t=>rgS(rgO(t).fontFace,60)).filter(Boolean))].slice(0,6),r:fg?cr(fg,bg):0,bad:bad.length,badCols:bad};
+}
+/* Argumentos de topo de FUNCAO(...) em DAX, respeitando aspas/parênteses/colchetes. */
+function rgChamadas(expr,funcao){
+  const out=[],re=new RegExp('\\b'+funcao+'\\s*\\(','gi');let m;
+  while((m=re.exec(expr))){
+    let i=re.lastIndex,prof=1,aspas=false,colch=false,inicio=i;const args=[];let atual='';
+    for(;i<expr.length&&prof>0;i++){const ch=expr[i];
+      if(aspas){atual+=ch;if(ch==='"')aspas=false;continue}
+      if(colch){atual+=ch;if(ch===']')colch=false;continue}
+      if(ch==='"'){aspas=true;atual+=ch;continue}
+      if(ch==='['){colch=true;atual+=ch;continue}
+      if(ch==='('){prof++;atual+=ch;continue}
+      if(ch===')'){prof--;if(prof===0){args.push(atual.trim());break}atual+=ch;continue}
+      if((ch===';'||ch===',')&&prof===1){args.push(atual.trim());atual='';continue}
+      atual+=ch}
+    if(prof===0)out.push(args);
+    re.lastIndex=Math.max(re.lastIndex,inicio);
+  }
+  return out;
+}
+const rgNomeTabelaArg=a=>{
+  a=(a||'').trim();
+  let m=a.match(/^'((?:[^']|'')+)'$/);if(m)return m[1].replace(/''/g,"'");
+  if(/^[A-Za-z_À-ÿ][\wÀ-ÿ ]*$/.test(a))return a;
+  return null;
+};
+
+/* ---------- regras (ctx preparado pela página ou pela CLI) ---------- */
+function rgAplicar(ctx){
+  const A=rgA,O=rgO,S=rgS,list=rgList,fmt=rgFmt,DEC=RG_DEC;
+  const lim=ctx.limites||{pages:500,vis:3000,ovVis:600,keep:200,types:200,queries:2000,findings:300,images:2000};
+  const CF=ctx.cfg||{vis:20,sl:6,st:25};
+  const pages=ctx.pages||[],cfg=O(ctx.layoutCfg),names=ctx.names||[];
+  const F=[];const add=(c,s,t,d)=>{if(F.length<lim.findings)F.push({c,s,t,d,fix:rgFix(t)})};
+  const X={fields:new Map(),kc:new Map(),FL:{rep:0,pg:0,vis:0,hid:0,top:0,rel:0},con:new Map(),fn:new Map(),qm:[]};
   // Estrutura / governança
-  if(file.size>100*1048576)add('Desempenho','w','Arquivo grande ('+fmt(file.size)+')','Arquivos acima de 100 MB demoram para abrir e publicar. Remova colunas e tabelas não usadas, reduza a cardinalidade (ex.: separe data e hora), use agregações ou importação incremental.');
-  if(layoutSize>5*1048576)add('Desempenho','w','Layout muito pesado ('+fmt(layoutSize)+')','Muitos visuais e formatações pesam no layout. Divida o relatório em páginas menores ou em vários relatórios sobre o mesmo modelo.');
-  if(live)add('Governança','i','Conexão ativa (live connection)','O arquivo não contém modelo próprio. Mantenha o modelo semântico centralizado e certificado, e crie medidas apenas quando necessário.');
-  const imgs=[];let ni=0;for(const n of names){if(!/StaticResources\/.*\.(png|jpe?g|gif|bmp)$/i.test(n))continue;if(++ni>LIM.images)break;const s=zip.usize(n);if(s!==null&&s>500*1024)imgs.push(S(n.split('/').pop(),80)+' ('+fmt(s)+')')}
+  if(ctx.fileSize>100*1048576)add('Desempenho','w','Arquivo grande ('+fmt(ctx.fileSize)+')','Arquivos acima de 100 MB demoram para abrir e publicar. Remova colunas e tabelas não usadas, reduza a cardinalidade (ex.: separe data e hora), use agregações ou importação incremental.');
+  if(ctx.layoutSize>5*1048576)add('Desempenho','w','Layout muito pesado ('+fmt(ctx.layoutSize)+')','Muitos visuais e formatações pesam no layout. Divida o relatório em páginas menores ou em vários relatórios sobre o mesmo modelo.');
+  if(ctx.live)add('Governança','i','Conexão ativa (live connection)','O arquivo não contém modelo próprio. Mantenha o modelo semântico centralizado e certificado, e crie medidas apenas quando necessário.');
+  const imgs=[];let ni=0;for(const n of names){if(!/StaticResources\/.*\.(png|jpe?g|gif|bmp)$/i.test(n))continue;if(++ni>lim.images)break;const s=ctx.usize?ctx.usize(n):null;if(s!==null&&s>500*1024)imgs.push(S(n.split('/').pop(),80)+' ('+fmt(s)+')')}
   if(imgs.length)add('Desempenho','w',imgs.length+' imagem(ns) grande(s) embutida(s)','Imagens acima de 500 KB aumentam o arquivo e o tempo de carga. Comprima ou redimensione: '+list(imgs)+'.');
   const th=O(cfg.themeCollection);
-  if(pages.length&&!th.customTheme)add('Design do relatório','i','Nenhum tema personalizado','Use um tema JSON da sua marca para garantir cores, fontes e formatação consistentes em todos os visuais, em vez de formatar visual a visual.');
+  if(pages.length&&!th.customTheme&&!ctx.themeRegistered)add('Design do relatório','i','Nenhum tema personalizado','Use um tema JSON da sua marca para garantir cores, fontes e formatação consistentes em todos os visuais, em vez de formatar visual a visual.');
   const bm=A(cfg.bookmarks).length;
   if(bm>15)add('Desempenho','i',bm+' indicadores (bookmarks)','Muitos indicadores deixam a manutenção difícil. Considere parâmetros de campo ou páginas de detalhamento (drillthrough) no lugar de alguns deles.');
   const ext=A(cfg.modelExtensions).flatMap(x=>A(O(x).entities)).flatMap(e=>A(O(e).measures)).length;
   if(ext)add('Governança','i',ext+' medida(s) criada(s) no nível do relatório','Medidas no relatório não são reaproveitadas por outros relatórios. Mova as de uso geral para o modelo semântico.');
-  if(cut||skipped)add('Governança','i','Partes do arquivo foram ignoradas por limites de segurança','Para evitar travamentos, a análise considera até '+LIM.pages+' páginas e '+LIM.vis+' visuais por página'+(skipped?'; '+skipped+' arquivo(s) de visual grande(s) demais foram pulados':'')+'. Os números abaixo podem estar incompletos.');
-
+  if(ctx.cut||ctx.skipped)add('Governança','i','Partes do arquivo foram ignoradas por limites de segurança','Para evitar travamentos, a análise considera até '+lim.pages+' páginas e '+lim.vis+' visuais por página'+(ctx.skipped?'; '+ctx.skipped+' arquivo(s) de visual grande(s) demais foram pulados':'')+'. Os números abaixo podem estar incompletos.');
   // Páginas e visuais
   let tot=0,imp=0,meas=0,empty=0,noAlt=0,dataV=0,custom=0;const types=new Map(),customN=new Set();
   pages.forEach(p=>{
     p.n=p.nTotal||p.vs.length;p.sl=p.vs.filter(v=>/slicer/i.test(v.type)).length;p.tb=p.vs.filter(v=>/tableEx|pivotTable/.test(v.type)).length;tot+=p.n;
-    p.vs.forEach(v=>{const k=(types.has(v.type)||types.size<LIM.types)?v.type:'(outros)';types.set(k,(types.get(k)||0)+1);if(DEC.has(v.type))return;dataV++;if(!v.alt)noAlt++;
+    p.vs.forEach(v=>{const k=(types.has(v.type)||types.size<lim.types)?v.type:'(outros)';types.set(k,(types.get(k)||0)+1);if(DEC.has(v.type))return;dataV++;if(!v.alt)noAlt++;
       if(!v.sel.length&&!/scriptVisual|pythonVisual|rdlVisual|qnaVisual/.test(v.type))empty++;
       v.sel.forEach(s=>{if(s.Aggregation)imp++;if(s.Measure)meas++})});
   });
   pages.forEach(p=>{p.ov=[];p.off=[];p.ovN=0;p.offN=0;
     p.vs.forEach(v=>v.label=v.type+(v.sel[0]&&v.sel[0].Name?': '+v.sel[0].Name.replace(/^\w+\(|\)$/g,''):''));
-    const rv=p.vs.filter(v=>!DEC.has(v.type)&&v.w).slice(0,LIM.ovVis);   // O(n²) limitado a 600 visuais/página
+    const rv=p.vs.filter(v=>!DEC.has(v.type)&&v.w).slice(0,lim.ovVis);
     for(let i=0;i<rv.length;i++){const a=rv[i];
-      if(a.x+a.w>p.W+8||a.y+a.h>p.H+8||a.x<-8||a.y<-8){p.offN++;if(p.off.length<LIM.keep)p.off.push(a);a.bad=1}
+      if(a.x+a.w>p.W+8||a.y+a.h>p.H+8||a.x<-8||a.y<-8){p.offN++;if(p.off.length<lim.keep)p.off.push(a);a.bad=1}
       for(let j=i+1;j<rv.length;j++){const b=rv[j];
         const ox=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),oy=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);
-        if(ox>0&&oy>0&&ox*oy>.15*Math.min(a.w*a.h,b.w*b.h)){p.ovN++;if(p.ov.length<LIM.keep)p.ov.push([a,b]);a.bad=b.bad=1}}}
-    if(p.ovN)add('Design do relatório','w','Página "'+p.name+'": '+p.ovN+' par(es) de visuais sobrepostos','Ex.: '+p.ov.slice(0,3).map(([a,b])=>a.label+' × '+b.label).join('; ')+'. Como corrigir: selecione os dois, Formato > Alinhar > Distribuir; use Exibir > Painel de seleção para conferir a ordem. Aparecem em vermelho na ilustração.');
+        if(ox>0&&oy>0&&ox*oy>.15*Math.min(a.w*a.h,b.w*b.h)){p.ovN++;if(p.ov.length<lim.keep)p.ov.push([a,b]);a.bad=b.bad=1}}}
+    if(p.ovN)add('Design do relatório','w','Página "'+p.name+'": '+p.ovN+' par(es) de visuais sobrepostos','Ex.: '+p.ov.slice(0,3).map(([a,b])=>a.label+' × '+b.label).join('; ')+'. Aparecem em vermelho na ilustração.');
     if(p.offN)add('Design do relatório','w','Página "'+p.name+'": visuais fora da área da tela','Ex.: '+p.off.slice(0,3).map(a=>a.label).join('; ')+'. Parte do visual fica cortada ou escondida. Arraste-os para dentro dos limites da página.');
-    p.vs.filter(v=>/tableEx|pivotTable/.test(v.type)&&v.sel.length>8).forEach(v=>add('Desempenho','w','Tabela com '+v.sel.length+' colunas em "'+p.name+'"','Campos: '+list(v.sel.map(x=>x.Name||'?'))+'. Como corrigir: mantenha 5 a 7 colunas; leve o restante para uma página de detalhe (drillthrough) ou para a dica de ferramenta.'));
+    p.vs.filter(v=>/tableEx|pivotTable/.test(v.type)&&v.sel.length>8).forEach(v=>add('Desempenho','w','Tabela com '+v.sel.length+' colunas em "'+p.name+'"','Campos: '+list(v.sel.map(x=>x.Name||'?'))+'.'));
   });
   const big=pages.filter(p=>p.n>CF.vis),mid=pages.filter(p=>p.n>CF.vis*.6&&p.n<=CF.vis),sl=pages.filter(p=>p.sl>CF.sl),tb=pages.filter(p=>p.tb>2);
   if(big.length)add('Desempenho','w','Páginas com mais de 20 visuais','Cada visual dispara ao menos uma consulta. Reduza, agrupe métricas em cartões de várias linhas ou mova detalhes para páginas de drillthrough. Páginas: '+list(big.map(p=>p.name+' ('+p.n+')'))+'.');
@@ -1377,82 +1543,27 @@ async function analyze(file){
   if(dataV>3&&noAlt/dataV>.8)add('Acessibilidade','w','Quase nenhum visual tem texto alternativo','Adicione texto alternativo aos visuais principais (Formatar > Geral > Texto alternativo) para leitores de tela, e garanta bom contraste e ordem de tabulação lógica.');
   else if(dataV>3&&noAlt>0)add('Acessibilidade','i',noAlt+' visual(is) sem texto alternativo','Complete os textos alternativos dos visuais restantes.');
   if(!pages.length)add('Governança','i','Layout do relatório não encontrado','O arquivo pode não conter relatório (apenas modelo) ou usar um formato que este analisador não lê.');
-
   // Campos, filtros e composição
-  const X={fields:new Map(),kc:new Map(),FL:{rep:0,pg:0,vis:0,hid:0,top:0,rel:0},con:new Map(),fn:new Map(),qm:[]};let dh=0;
-  pages.forEach(p=>p.vs.forEach(v=>{const k=kind(v.type);X.kc.set(k,(X.kc.get(k)||0)+1);let d=0;
+  let dh=0;
+  pages.forEach(p=>p.vs.forEach(v=>{const k=rgKind(v.type);X.kc.set(k,(X.kc.get(k)||0)+1);let d=0;
     v.sel.forEach(s=>{if(/Date Hierarchy|\.Variation\./.test(s.Name))d=1;if(!s.id)return;let f=X.fields.get(s.id);
       if(!f){if(X.fields.size>=3000)return;f={n:0,m:s.Measure,a:0};X.fields.set(s.id,f)}
       f.n++;if(s.Aggregation)f.a++});dh+=d}));
   if(dh)add('Design do relatório','w',dh+' visual(is) com hierarquia automática de data','A data/hora automática cria tabelas ocultas por coluna de data e aumenta o modelo. Crie uma tabela Calendário (marcada como tabela de datas) e desative a opção nas configurações do arquivo.');
   if(new Set(pages.map(p=>p.W+'x'+p.H)).size>1)add('Design do relatório','i','Páginas com tamanhos diferentes','Tamanhos diferentes mudam a escala ao navegar entre páginas. Padronize (ex.: 1280×720).');
-  if(L){const cf=(x,k)=>{let a=[];try{a=A(typeof x==='string'?JSON.parse(x):x)}catch(e){}a.slice(0,200).forEach(f=>{f=O(f);X.FL[k]++;if(f.isHiddenInViewMode)X.FL.hid++;if(f.type==='TopN')X.FL.top++;if(/Relative/.test(S(f.type,30)))X.FL.rel++})};
-    cf(L.j.filters,'rep');A(L.j.sections).slice(0,LIM.pages).forEach(s=>{cf(O(s).filters,'pg');A(O(s).visualContainers).slice(0,LIM.vis).forEach(v=>cf(O(v).filters,'vis'))})}
+  if(ctx.layout){const L=ctx.layout,cf=(x,k)=>{let a=[];try{a=A(typeof x==='string'?JSON.parse(x):x)}catch(e){}a.slice(0,200).forEach(f=>{f=O(f);X.FL[k]++;if(f.isHiddenInViewMode)X.FL.hid++;if(f.type==='TopN')X.FL.top++;if(/Relative/.test(S(f.type,30)))X.FL.rel++})};
+    cf(L.filters,'rep');A(L.sections).slice(0,lim.pages).forEach(s=>{cf(O(s).filters,'pg');A(O(s).visualContainers).slice(0,lim.vis).forEach(v=>cf(O(v).filters,'vis'))})}
   if(X.FL.hid)add('Governança','i',X.FL.hid+' filtro(s) oculto(s) no modo de leitura','Filtros ocultos restringem os dados sem que o usuário perceba. Documente-os ou deixe-os visíveis para evitar números aparentemente errados.');
-  // Medidas DAX: modelo (.pbit traz DataModelSchema legível) e medidas criadas no relatório
-  const dx=[],dxs=e=>typeof e==='string'?e:A(e).map(l=>S(l,2000)).join('\n');
-  // Projeto PBIP (zip): modelo em TMDL, que é texto
-  const tm=names.filter(n=>/(^|\/)definition\/(tables\/[^\/]+|relationships)\.tmdl$/i.test(n)).slice(0,600);
-  if(tm.length){const uq=t=>t.trim().replace(/^'(.*)'$/,'$1').replace(/''/g,"'"),TB2=[],RL2=[];
-    for(const n of tm){const u=await zip.read(n,5*MB,budget);if(!u)continue;let t=null,cur=null,r=null,fence=false,ds='';
-      for(const l of td(u).split('\n')){const ln=l.replace(/\r$/,''),ind=(ln.match(/^\t*/)||[''])[0].length,x=ln.trim();
-        if(fence){if(x.startsWith('```'))fence=false;else if(cur)cur.expression+=(cur.expression?'\n':'')+x;continue}
-        if(x.startsWith('///')){ds=x.slice(3).trim();continue}
-        let m;
-        if(ind===0&&(m=x.match(/^table\s+(.+)$/))){t={name:uq(m[1]),columns:[],measures:[]};TB2.push(t);cur=null;r=null;ds=''}
-        else if(ind===0&&/^relationship\s/.test(x)){r={};RL2.push(r);t=null;cur=null}
-        else if(ind===1&&t&&(m=x.match(/^measure\s+('(?:[^']|'')+'|[^=\s]+)\s*=?\s*(.*)$/))){cur={name:uq(m[1]),expression:'',description:ds};t.measures.push(cur);ds='';
-          let e=m[2];if(e.startsWith('```')){fence=true;e=e.slice(3)}cur.expression=e.trim()}
-        else if(ind===1&&t&&(m=x.match(/^column\s+('(?:[^']|'')+'|[^=\s]+)/))){cur={name:uq(m[1])};t.columns.push(cur);ds=''}
-        else if(ind===1&&t&&(m=x.match(/^dataCategory:\s*(.+)$/)))t.dataCategory=m[1].trim();
-        else if(ind>=2&&cur&&(m=x.match(/^(formatString|displayFolder|description|dataType|summarizeBy|type):\s*(.*)$/)))cur[m[1]]=m[2];
-        else if(ind===1&&r&&(m=x.match(/^(fromColumn|toColumn):\s*(.+)$/))){const q=uq(m[2]),i=q.lastIndexOf('.');r[m[1]]=uq(q.slice(i+1));r[m[1]==='fromColumn'?'fromTable':'toTable']=uq(q.slice(0,i))}
-        else if(ind===1&&r&&(m=x.match(/^(crossFilteringBehavior|fromCardinality|toCardinality):\s*(.+)$/)))r[m[1]]=m[2].trim()}}
-    if(TB2.length){X.model=1;X.mj={tables:TB2,relationships:RL2};TB2.forEach(t=>t.measures.forEach(m=>{if(dx.length<5000)dx.push({t:S(t.name,100),name:S(m.name,150),expr:S(m.expression,4000),fmt:S(m.formatString,100),dir:S(m.displayFolder,100),desc:S(m.description,500),src:'modelo'})}))}}
-  try{const u=zip.has('DataModelSchema')?await zip.read('DataModelSchema',LIM.layout,budget):null;
-    if(u){let j=null;for(const enc of['utf-16le','utf-8']){try{j=O(JSON.parse(new TextDecoder(enc).decode(u).replace(/^\uFEFF/,'')));break}catch(e){}}
-      if(j){X.model=1;X.mj=O(j.model);A(O(j.model).tables).slice(0,500).forEach(t0=>{const t=O(t0);A(t.measures).forEach(m0=>{const m=O(m0);
-        if(dx.length<5000)dx.push({t:S(t.name,100),name:S(m.name,150),expr:dxs(m.expression).slice(0,4000),fmt:S(m.formatString,100),dir:S(m.displayFolder,100),desc:dxs(m.description).slice(0,500),src:'modelo'})})})}}}
-  catch(e){if(e instanceof LimitError)throw e}
-  if(!X.mj&&zip.has('DataModel')){const dmSize=zip.usize('DataModel')||0;
-    // Leitura do modelo comprimido: XPress9 -> ABF -> metadata.sqlitedb.
-    // Se qualquer etapa falhar (arquivo corrompido, acima dos tetos), degrada
-    // para o aviso com o formato detectado e o motivo — sem quebrar o resto.
-    let lido=null,motivo='';
-    try{
-      const dm=await zip.read('DataModel',LIM.dm,budget);
-      if(!dm)throw new Error('DataModel ilegível no ZIP');
-      lido=await dmReadModel(dm);
-    }catch(e){motivo=e instanceof LimitError?'DataModel acima do limite de leitura ('+fmt(LIM.dm)+')':S(e&&e.message,160)}
-    if(lido){X.model=1;X.mj=lido.model;X.dmInfo=lido.info;X.vertipaq=lido.vertipaq;
-      A(lido.model.tables).forEach(t=>A(t.measures).forEach(m=>{
-        if(dx.length<5000)dx.push({t:S(t.name,100),name:S(m.name,150),expr:S(m.expression,4000),fmt:S(m.formatString,100),dir:S(m.displayFolder,100),desc:S(m.description,500),src:'modelo'})}))}
-    else{
-      let det=null;
-      try{const hb=await zip.head('DataModel',102);
-        if(hb&&hb.length>=8){let head='';for(let i=0;i+1<hb.length;i+=2)head+=String.fromCharCode(hb[i]|(hb[i+1]<<8));
-          if(head.startsWith('\uFEFFSTREAM_STORAGE_SIGNATURE'))det={f:'ABF sem compressão'};
-          else if(head.includes('multithreaded XPrs9'))det={f:'XPress9 multithread'};
-          else if(head.includes('XPress9 compression')){det={f:'XPress9',chunks:0,unc:0,completo:false};
-            let off=102;
-            while(off+8<=dmSize&&det.chunks<100000){const h=await zip.range('DataModel',off,8);if(!h||h.length<8)break;
-              const dv=new DataView(h.buffer,h.byteOffset,h.byteLength),u=dv.getUint32(0,true),c=dv.getUint32(4,true);
-              if(c===0||off+8+c>dmSize)break;det.unc+=u;off+=8+c;det.chunks++}
-            det.completo=off>=dmSize}}}
-      catch(e){det=null}
-      const rotulo='Modelo do DataModel não lido ('+fmt(dmSize)+(det?', '+det.f:'')+')';
-      const extra=det&&det.chunks?(det.completo?det.chunks+' chunk(s) XPress9, ~'+fmt(det.unc)+' descomprimido. '
-        :'Ao menos '+det.chunks+' chunk(s) XPress9 identificados. '):'';
-      add('Governança','i',rotulo,extra+'A leitura do modelo falhou'+(motivo?': '+motivo:'')+'. DAX, relacionamentos e RLS não foram avaliados; use .pbit/PBIP ou Tabular Editor/BPA para essa parte.')}}
-  A(cfg.modelExtensions).forEach(x=>A(O(x).entities).forEach(e=>A(O(e).measures).forEach(m0=>{const m=O(m0);
-    if(dx.length<5000)dx.push({t:S(O(e).name,100),name:S(m.name,150),expr:dxs(m.expression).slice(0,4000),fmt:S(m.formatString,100),dir:'',desc:'',src:'relatório'})})));
+  if(ctx.dmFalha)add('Governança','i',ctx.dmFalha.titulo,ctx.dmFalha.detalhe);
+  const dx=ctx.dx||[];
   const dnm=new Set(dx.map(m=>m.name));
   dx.forEach(m=>{const f=X.fields.get(m.t+'.'+m.name);m.uso=f?f.n:0;m.dep=[...new Set((m.expr.match(/\[[^\]\n]{1,100}\]/g)||[]).map(r=>r.slice(1,-1)))].filter(n=>dnm.has(n)&&n!==m.name)});
   dx.forEach(m=>m.by=dx.filter(o=>o.dep.includes(m.name)).length);X.dax=dx;
   const sf2=[...X.fields.keys()].filter(id=>/(cpf|cnpj|e-?mail|salario|salário|telefone|celular|senha)/i.test(id));
-  // Análise do modelo (.pbit): relacionamentos, tabelas e colunas
-  if(X.mj){const TB=A(X.mj.tables).slice(0,500).map(t=>O(t)),RL=A(X.mj.relationships).slice(0,2000).map(r=>O(r)),pr=r=>S(r.fromTable,60)+' ↔ '+S(r.toTable,60),auto=n=>/^(LocalDateTable|DateTableTemplate)/.test(n);
-    const roles=A(X.mj.roles).map(r=>O(r));
+  // Modelo: relacionamentos, tabelas e colunas
+  if(ctx.model){const TB=A(ctx.model.tables).slice(0,500).map(t=>O(t)),RL=A(ctx.model.relationships).slice(0,2000).map(r=>O(r)),pr=r=>S(r.fromTable,60)+' ↔ '+S(r.toTable,60),auto=n=>/^(LocalDateTable|DateTableTemplate)/.test(n);
+    X.mj=ctx.model;
+    const roles=A(ctx.model.roles).map(r=>O(r));
     if(roles.length){const semFiltro=roles.filter(r=>!A(r.tablePermissions).length);
       add('Governança','i',roles.length+' papel(is) de RLS no modelo','Confira se cada papel tem filtro testado com "Exibir como" e membros corretos no serviço: '+list(roles.map(r=>S(r.name,80)))+'.');
       if(semFiltro.length)add('Governança','w',semFiltro.length+' papel(is) de RLS sem permissão de tabela','Papel sem filtro não restringe nada: '+list(semFiltro.map(r=>S(r.name,80)))+'.')}
@@ -1476,7 +1587,7 @@ async function analyze(file){
       if(!X.fields.has(tn+'.'+n)&&!refs.has(n)&&un.length<5000)un.push(tn+'['+n+']');
       if(/^(int64|double|decimal)$/i.test(S(c.dataType,20))&&S(c.summarizeBy,20)!=='none'&&/(^|[_ ])(id|cod|codigo|código|chave|key)$/i.test(n))sm.push(tn+'['+n+']')})});
     if(un.length)add('Desempenho','i',un.length+' coluna(s) não usadas em visuais, medidas ou relacionamentos','Candidatas a remoção para reduzir o modelo (confira antes: podem alimentar filtros, ordenação, RLS ou outros relatórios): '+list(un)+'.');
-    if(X.vertipaq){const vp=X.vertipaq,total=vp.bytesTabelasUsuario||0,unSet=new Set(un);
+    if(ctx.vertipaq){const vp=ctx.vertipaq,total=vp.bytesTabelasUsuario||0,unSet=new Set(un);
       const pesadas=[];
       for(const t of vp.tabelas){
         if(total>=10*1048576&&t.bytes/total>=0.7)
@@ -1491,7 +1602,7 @@ async function analyze(file){
         }}
       if(pesadas.length)add('Desempenho','w',pesadas.length+' coluna(s) pesada(s) sem uso detectável','Sem uso em visuais, medidas ou relacionamentos e ocupando espaço relevante do modelo: '+list(pesadas)+'. Confira filtros/RLS/outros relatórios antes de remover.')}
     if(sm.length)add('Design do relatório','i',sm.length+' coluna(s) de identificador somáveis','IDs numéricos com sumarização padrão viram soma sem sentido. Defina "Não resumir": '+list(sm)+'.')}
-  // Verificador de DAX
+  // DAX
   if(dx.length){const lint=(re,t,d)=>{const l=dx.filter(m=>re(m.expr));if(l.length)add('Governança','i',t,d+list(l.map(m=>m.name))+'.')};
     lint(e=>(e.match(/\bIF\s*\(/gi)||[]).length>=3,'Medidas com IF aninhado','Três ou mais IF costumam ficar mais claros com SWITCH(TRUE(); ...): ');
     lint(e=>/FILTER\s*\(\s*ALL\s*\(/i.test(e),'FILTER(ALL()) em medidas','Prefira REMOVEFILTERS ou KEEPFILTERS dentro do CALCULATE: ');
@@ -1501,8 +1612,36 @@ async function analyze(file){
     if(dup.length)add('Governança','i',dup.length+' medida(s) com expressão duplicada','Reaproveite uma medida base: '+list(dup)+'.');
     const nmz=new Map();dx.forEach(m=>{const k=m.name.toLowerCase();if(!nmz.has(k))nmz.set(k,[]);nmz.get(k).push(m.t+'['+m.name+'] ('+m.src+')')});
     const dn3=[...nmz.values()].filter(v=>v.length>1);
-    if(dn3.length)add('Governança','w',dn3.length+' nome(s) de medida duplicado(s)','Medidas com o mesmo nome tornam as referências [Nome] ambíguas e podem esconder conflitos, por exemplo entre o modelo e o relatório: '+list(dn3.map(v=>v.join(' e ')))+'.')}
-  // Dados pessoais (LGPD) nos campos usados
+    if(dn3.length)add('Governança','w',dn3.length+' nome(s) de medida duplicado(s)','Medidas com o mesmo nome tornam as referências [Nome] ambíguas e podem esconder conflitos, por exemplo entre o modelo e o relatório: '+list(dn3.map(v=>v.join(' e ')))+'.');
+    // Novas regras DAX (heurísticas conservadoras, só quando afirmável)
+    const tabelas=new Set();if(ctx.model)A(ctx.model.tables).forEach(t=>tabelas.add(S(O(t).name,100)));
+    dx.forEach(m=>tabelas.add(m.t));
+    const calcTab=dx.filter(m=>rgChamadas(m.expr,'CALCULATE').some(args=>args.slice(1).some(a=>{const n=rgNomeTabelaArg(a);return n&&tabelas.has(n)})));
+    if(calcTab.length)add('Desempenho','i','CALCULATE com filtro de tabela inteira','Passar a tabela inteira como filtro do CALCULATE materializa a tabela e pode filtrar mais do que o pretendido; prefira filtro de coluna ou REMOVEFILTERS: '+list(calcTab.map(m=>m.name))+'.');
+    const iteradores=['SUMX','AVERAGEX','COUNTX','MINX','MAXX'];
+    const iterTab=dx.filter(m=>iteradores.some(fn=>rgChamadas(m.expr,fn).some(args=>{
+      const n=args.length>=2?rgNomeTabelaArg(args[0]):null;
+      if(!n||!tabelas.has(n))return false;
+      const expr2=(args[1]||'').trim();
+      // Conservador: só quando o 2º argumento é uma coluna/medida simples,
+      // caso em que a agregação direta (SUM/AVERAGE/...) faz o mesmo sem iterar.
+      return /^('(?:[^']|'')+'|[A-Za-z_À-ÿ][\wÀ-ÿ ]*)\[[^\]]+\]$/.test(expr2)||/^\[[^\]]+\]$/.test(expr2);
+    })));
+    if(iterTab.length)add('Desempenho','i','Iterador sobre tabela inteira sem filtro aparente','SUMX/AVERAGEX/COUNTX/MINX/MAXX sobre a tabela inteira iterando uma coluna simples custa mais que a agregação direta: '+list(iterTab.map(m=>m.name))+'.');
+    if(ctx.model&&A(ctx.model.tables).length>1){
+      const grafo=new Map();const liga=(a,b)=>{if(!grafo.has(a))grafo.set(a,new Set());grafo.get(a).add(b)};
+      A(ctx.model.relationships).forEach(r0=>{const r=O(r0),a=S(r.fromTable,100),b=S(r.toTable,100);if(a&&b){liga(a,b);liga(b,a)}});
+      const alcanca=(de,para)=>{const vistos=new Set([de]),fila=[de];while(fila.length){const x=fila.pop();if(x===para)return true;for(const y of grafo.get(x)||[])if(!vistos.has(y)){vistos.add(y);fila.push(y)}}return false};
+      const semRel=[];
+      dx.filter(m=>m.src==='modelo').forEach(m=>{
+        const refs=[...m.expr.matchAll(/(?:'((?:[^']|'')+)'|([A-Za-z_À-ÿ][\wÀ-ÿ ]*?))\[([^\]]+)\]/g)]
+          .map(x=>(x[1]?x[1].replace(/''/g,"'"):x[2].trim()));
+        const ruins=[...new Set(refs.filter(t=>t&&t!==m.t&&tabelas.has(t)&&!alcanca(m.t,t)))];
+        if(ruins.length)semRel.push(m.t+'['+m.name+'] → '+ruins.join(', '));
+      });
+      if(semRel.length)add('Governança','i','Medida referenciando coluna de tabela sem relacionamento com a tabela da medida','Sem caminho de relacionamento, o filtro não propaga entre as tabelas e o resultado pode ignorar segmentações: '+list(semRel)+'.');
+    }
+  }
   const sf=[...X.fields.keys()].filter(id=>/(^|[^a-z])(cpf|cnpj|rg|e-?mail|salario|salário|telefone|celular|senha|nascimento|endereco|endereço|cartao|cartão)([^a-z]|$)/i.test(id));
   if(sf.length)add('Governança','w',sf.length+' campo(s) com nome de dado pessoal nos visuais','Campos como CPF, e-mail ou salário exigem atenção à LGPD (mascaramento, RLS, acesso restrito): '+list(sf)+'.');
   if(dx.length){const mod=dx.filter(m=>m.src==='modelo');
@@ -1510,26 +1649,21 @@ async function analyze(file){
     const nd=mod.filter(m=>!m.desc);if(nd.length)add('Governança','i',nd.length+' medida(s) DAX sem descrição','Descrições alimentam a documentação e a dica de ferramenta do campo. Preencha ao menos as medidas principais: '+list(nd.map(m=>m.name))+'.');
     const dv=dx.filter(m=>/(\]|\))\s*\/\s*(\[|[A-Za-z]+\()/.test(m.expr)&&!/DIVIDE\s*\(/i.test(m.expr));if(dv.length)add('Governança','w','Divisão com "/" em vez de DIVIDE','O operador / gera erro ou infinito quando o denominador é zero; DIVIDE trata o caso. Medidas: '+list(dv.map(m=>m.name))+'.');
     const un=mod.filter(m=>!m.uso&&!m.by);if(un.length)add('Governança','i',un.length+' medida(s) sem uso neste arquivo','Não aparecem em visuais nem em outras medidas. Podem servir a outros relatórios ou ao Analisar no Excel; caso contrário, remova: '+list(un.map(m=>m.name))+'.')}
-  // Tema: paleta, fontes e contraste
-  const tn=names.filter(n=>/^Report\/StaticResources\/(SharedResources\/BaseThemes|RegisteredResources)\/[^\/]+\.json$/i.test(n)).sort((a,b)=>/Registered/.test(b)-/Registered/.test(a))[0];
-  if(tn){try{const u=await zip.read(tn,2*MB,budget),j=u?O(JSON.parse(td(u).replace(/^\uFEFF/,''))):{};
-    const hx=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'',lum=c=>{const v=[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255).map(x=>x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]},cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
-    const cols=A(j.dataColors).map(c=>hx(S(c,9))).filter(Boolean).slice(0,20),fg=hx(S(j.foreground,9)),bg=hx(S(j.background,9))||'#ffffff',bad=cols.filter(c=>cr(c,bg)<3);
-    X.th={name:S(j.name,80)||tn.split('/').pop(),cols,fg,bg,fonts:[...new Set(Object.values(O(j.textClasses)).map(t=>S(O(t).fontFace,60)).filter(Boolean))].slice(0,6),r:fg?cr(fg,bg):0,bad:bad.length};
-    if(/Registered/.test(tn)){const k=F.findIndex(f=>f.t==='Nenhum tema personalizado');if(k>=0)F.splice(k,1)}
-    if(bad.length)add('Acessibilidade','w',bad.length+' cor(es) da paleta com contraste baixo com o fundo','Cores com contraste inferior a 3:1 em relação ao fundo ficam difíceis de ver em barras, linhas e legendas. Revise: '+bad.join(', ')+'.');
-    if(fg&&X.th.r<4.5)add('Acessibilidade','w','Contraste de texto baixo no tema ('+X.th.r.toFixed(1)+':1)','O mínimo recomendado (WCAG AA) é 4,5:1 entre texto e fundo.')}catch(e){if(e instanceof LimitError)throw e}}
+  // Tema
+  if(ctx.theme){X.th=ctx.theme;
+    if(ctx.theme.badCols&&ctx.theme.badCols.length)add('Acessibilidade','w',ctx.theme.badCols.length+' cor(es) da paleta com contraste baixo com o fundo','Cores com contraste inferior a 3:1 em relação ao fundo ficam difíceis de ver em barras, linhas e legendas. Revise: '+ctx.theme.badCols.join(', ')+'.');
+    if(ctx.theme.fg&&ctx.theme.r<4.5)add('Acessibilidade','w','Contraste de texto baixo no tema ('+ctx.theme.r.toFixed(1)+':1)','O mínimo recomendado (WCAG AA) é 4,5:1 entre texto e fundo.')}
   // Power Query
-  const M=await readM(zip,budget);let nq=0;
+  let nq=0;const M=ctx.M;
   if(M){
-    const qs=M.split(/^shared\s+/m).slice(1,1+LIM.queries).map(b0=>{const b=b0.slice(0,1000000);return{nm:S(((b.match(/^(#"[^"]+"|[\w.]+)/)||[''])[0]).replace(/^#"|"$/g,''),120),b,st:(b.match(/^\s{4}(?:#"[^"]+"|[\w.]+)\s*=/gm)||[]).length}});
+    const qs=M.split(/^shared\s+/m).slice(1,1+lim.queries).map(b0=>{const b=b0.slice(0,1000000);return{nm:S(((b.match(/^(#"[^"]+"|[\w.]+)/)||[''])[0]).replace(/^#"|"$/g,''),120),b,st:(b.match(/^\s{4}(?:#"[^"]+"|[\w.]+)\s*=/gm)||[]).length}});
     nq=qs.length;const q=(re)=>qs.filter(x=>re.test(x.b)).map(x=>x.nm);
     const CN=[['Excel',/Excel\.(Workbook|CurrentWorkbook)/],['CSV/Texto',/Csv\.Document|Lines\.FromBinary/],['SQL Server',/Sql\.Databases?\(/],['Oracle',/Oracle\.Database/],['PostgreSQL',/PostgreSQL\.Database/],['MySQL',/MySQL\.Database/],['Snowflake',/Snowflake\./],['BigQuery',/GoogleBigQuery/],['SharePoint',/SharePoint\./],['Pasta',/Folder\.(Files|Contents)/],['Web/API',/Web\.(Contents|BrowserContents|Page)/],['OData',/OData\.Feed/],['ODBC/OLE DB',/Odbc\.|OleDb\./],['Azure Storage/Lake',/AzureStorage\.|AzureDataLake/],['Dataflows/Fabric',/Dataflows|Lakehouse|Fabric\./],['JSON/XML',/Json\.Document|Xml\.Tables/],['Analysis Services',/AnalysisServices\./]];
-    const names=new Set(qs.map(x=>x.nm));
+    const qnames=new Set(qs.map(x=>x.nm));
     qs.forEach(x=>{x.src=CN.filter(([,r])=>r.test(x.b)).map(([n])=>n);x.src.forEach(n=>X.con.set(n,(X.con.get(n)||0)+1));
       const tk=new Set((x.b.match(/#"[^"]+"|[A-Za-z_][\w.]*/g)||[]).map(t=>t.replace(/^#"|"$/g,'')));
       const own=new Set((x.b.match(/^\s{4}(?:#"[^"]+"|[\w.]+)(?=\s*=)/gm)||[]).map(t=>t.trim().replace(/^#"|"$/g,'')));
-      x.dep=[...tk].filter(t=>names.has(t)&&t!==x.nm&&!own.has(t));
+      x.dep=[...tk].filter(t=>qnames.has(t)&&t!==x.nm&&!own.has(t));
       (x.b.match(/\b[A-Z][A-Za-z]*\.[A-Z][A-Za-z]*(?=\()/g)||[]).forEach(f=>{if(X.fn.has(f)||X.fn.size<300)X.fn.set(f,(X.fn.get(f)||0)+1)})});
     qs.forEach(x=>x.by=qs.filter(y=>y.dep.includes(x.nm)).length);X.qm=qs;
     const sq=q(/Query\s*=\s*"[^"]{0,5000}"\s*&|Value\.NativeQuery\([^,]{0,200},\s*"[^"]{0,5000}"\s*&/);if(sq.length)add('Power Query','w','SQL montado por concatenação de texto','Concatenar valores no SQL abre espaço para injeção de SQL e quebra o folding. Use Value.NativeQuery com parâmetros: '+list(sq)+'.');
@@ -1544,9 +1678,129 @@ async function analyze(file){
     const st=q(/select\s+\*/i);if(st.length)add('Power Query','w','SELECT * em consulta nativa','Traga só as colunas necessárias. Isso reduz tamanho do modelo e tempo de atualização: '+list(st)+'.');
     const ct=qs.filter(x=>(x.b.match(/Changed Type/g)||[]).length>3).map(x=>x.nm);if(ct.length)add('Power Query','i','Várias etapas "Changed Type" na mesma consulta','Aplique os tipos uma vez, ao final. Elimine as etapas redundantes: '+list(ct)+'.');
     const dn2=qs.filter(x=>/^(Query|Table|Planilha|Sheet|Consulta|Tabela)\d*$/i.test(x.nm)).map(x=>x.nm);if(dn2.length)add('Power Query','i','Consultas com nome genérico','Dê nomes claros (dim_Cliente, fato_Vendas) para facilitar o entendimento do modelo: '+list(dn2)+'.');
-  }else if(hasModel)add('Power Query','i','Consultas do Power Query não lidas','Nenhum código M legível foi encontrado no arquivo (pode não haver consultas ou o formato é diferente).');
+  }else if(ctx.hasModel)add('Power Query','i','Consultas do Power Query não lidas','Nenhum código M legível foi encontrado no arquivo (pode não haver consultas ou o formato é diferente).');
+  return{achados:F,X,types,stats:{tot,nq,imp,meas}};
+}
 
-  render(file,pages,types,{tot,nq,hasModel,live,imp,meas,X});
+/* ---------- nota e explicação (mesma fórmula página/CLI) ---------- */
+function rgNota(achados,pen){
+  pen=pen||{c:12,w:6,i:2};
+  const tot=achados.reduce((a,f)=>a+(pen[f.s]||0),0);
+  const nota=Math.max(0,Math.round(100-tot));
+  const categorias=RG_CATS.map(c=>{
+    const fs=achados.filter(f=>f.c===c),v=fs.reduce((a,f)=>a+(pen[f.s]||0),0);
+    return{categoria:c,penalidades:v,nota:Math.max(0,Math.round(100-1.6*v)),achados:fs};
+  });
+  const contagens={c:achados.filter(f=>f.s==='c').length,w:achados.filter(f=>f.s==='w').length,i:achados.filter(f=>f.s==='i').length};
+  const maiores=[...achados].sort((a,b)=>(pen[b.s]||0)-(pen[a.s]||0)).slice(0,8);
+  return{nota,totalPenalidades:tot,pesos:{critico:pen.c,atencao:pen.w,sugestao:pen.i},contagens,categorias,maiores,
+    restoPenalidades:tot-maiores.reduce((a,f)=>a+(pen[f.s]||0),0),restoAchados:achados.length-maiores.length};
+}
+function rgExplicarNotaTexto(achados,pen,lang){
+  const e=rgNota(achados,pen),en=lang==='en';
+  const sev=en?{c:'Critical',w:'Warning',i:'Suggestion'}:{c:'Crítico',w:'Atenção',i:'Sugestão'};
+  const catEn={'Design do relatório':'Report design','Desempenho':'Performance','Power Query':'Power Query','Acessibilidade':'Accessibility','Governança':'Governance'};
+  const L=[];
+  L.push((en?'Why this score? ':'Por que esta nota? ')+e.nota+' = 100 − '+e.totalPenalidades+(en?' penalty points':' de penalidades'));
+  L.push(en
+    ?`The overall score starts at 100 and loses points per finding: critical −${e.pesos.critico}, warning −${e.pesos.atencao}, suggestion −${e.pesos.sugestao}. In this file: ${e.contagens.c} critical × ${e.pesos.critico} + ${e.contagens.w} warning(s) × ${e.pesos.atencao} + ${e.contagens.i} suggestion(s) × ${e.pesos.sugestao} = ${e.totalPenalidades} points, so 100 − ${e.totalPenalidades} = ${e.nota}.`
+    :`A nota geral começa em 100 e perde pontos por achado: crítico −${e.pesos.critico}, atenção −${e.pesos.atencao}, sugestão −${e.pesos.sugestao} (pesos ajustáveis em Configurações). Neste arquivo: ${e.contagens.c} crítico(s) × ${e.pesos.critico} + ${e.contagens.w} de atenção × ${e.pesos.atencao} + ${e.contagens.i} sugestão(ões) × ${e.pesos.sugestao} = ${e.totalPenalidades} pontos, logo 100 − ${e.totalPenalidades} = ${e.nota}.`);
+  L.push(en?'Each bar: 100 − 1.6 × category penalties.':'Cada barra: 100 − 1,6 × penalidades da categoria.');
+  for(const c of e.categorias){
+    L.push('- '+(en?catEn[c.categoria]:c.categoria)+': '+c.nota+' = 100 − '+(en?'1.6':'1,6')+' × '+c.penalidades+
+      (c.achados.length?' — '+c.achados.map(f=>'−'+(pen?pen[f.s]:{c:12,w:6,i:2}[f.s])+' '+f.t).join('; '):(en?' — no findings':' — nenhum achado')));
+  }
+  if(e.maiores.length){
+    L.push(en?'Largest deductions:':'Maiores descontos:');
+    for(const f of e.maiores)L.push('- −'+(pen?pen[f.s]:{c:12,w:6,i:2}[f.s])+' · '+sev[f.s]+' ('+(en?catEn[f.c]:f.c)+'): '+f.t);
+    if(e.restoPenalidades>0)L.push('- −'+e.restoPenalidades+(en?' · remaining ':' · demais ')+e.restoAchados+(en?' finding(s)':' achado(s)'));
+  }
+  L.push(en
+    ?'The bars measure each category on its own (100 − 1.6 × category penalties), which is why they sit higher than the overall score, which adds up penalties from every category. Fixing the largest deductions above is the shortest path to a higher score.'
+    :'As barras medem cada categoria isolada (100 − 1,6 × penalidades da categoria), por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias. Corrigir os maiores descontos acima é o caminho mais curto para subir a nota.');
+  return{explicacao:e,linhas:L};
+}
+/* Média de coluna de data: serial Excel -> ISO (só exibição). */
+function rgMediaData(c){
+  if(!c||!(c.minData||c.maxData)||typeof c.media!=='number'||!Number.isFinite(c.media))return null;
+  const d=new Date(Math.round((c.media-25569)*86400000));
+  return Number.isNaN(d.getTime())?null:d.toISOString().slice(0,10);
+}
+const rgNum2=v=>v===null||v===undefined?null:(typeof v==='number'&&Number.isFinite(v)?Math.round(v*100)/100:v);
+/* == regras-core:fim == */
+async function run(file){
+  if(busy)return;busy=true;
+  try{await analyze(file)}
+  catch(e){msg(e instanceof LimitError?'O arquivo excede os limites de segurança da análise (tamanho descompactado ou quantidade de itens). Ele não foi processado.':'Não foi possível analisar este arquivo (estrutura inesperada).')}
+  finally{busy=false}
+}
+async function analyze(file){
+  F.length=0;
+  if(!file||!/\.(pbix|pbit|zip)$/i.test(S(file.name,300))){msg('Selecione um arquivo .pbix, .pbit ou o .zip de um projeto PBIP.');return}
+  if(!(file.size>0)||file.size>LIM.file){msg('Arquivo vazio ou acima de '+fmt(LIM.file)+'.');return}
+  if(typeof DecompressionStream==='undefined'){msg('Este navegador não suporta a leitura necessária. Use uma versão recente do Chrome, Edge, Firefox ou Safari.');return}
+  msg('Analisando…');
+  let zip;try{zip=await openZip(file)}catch(e){if(e instanceof LimitError)throw e;msg('Não foi possível abrir o arquivo. Ele é um .pbix válido?');return}
+  {const al=new Map();zip.names.forEach(n=>{const m=n.match(/^(?:.*\/)?[^\/]*\.Report\/(.*)$/);if(m)al.set('Report/'+m[1],n)});
+   if(al.size){const z0=zip;zip={names:[...z0.names,...al.keys()],has:n=>z0.has(al.get(n)||n),usize:n=>z0.usize(al.get(n)||n),read:(n,mx,b)=>z0.read(al.get(n)||n,mx,b),head:(n,l)=>z0.head(al.get(n)||n,l),range:(n,o,l)=>z0.range(al.get(n)||n,o,l)}}}
+  const names=zip.names;
+  const budget={left:LIM.budget};
+  let pages=[],layoutSize=0,cfg={},cut=false,skipped=0,layout=null;
+  const L=await readLayout(zip,budget);
+  if(L){const r=rgPaginasLayout(L.j,LIM);pages=r.pages;cut=r.cut;layoutSize=L.size;cfg=pj(L.j.config);layout=L.j}
+  else if(names.some(n=>n.startsWith('Report/definition/'))){
+    const r=await rgPaginasPBIR(names,async n=>{const u=await zip.read(n,LIM.visualJson,budget);return u?O(JSON.parse(td(u))):null},LIM);
+    pages=r.pages;cut=r.cut;skipped=r.skipped}
+  const hasModel=zip.has('DataModel'),live=zip.has('Connections')&&!hasModel;
+  // Modelo: TMDL (PBIP), DataModelSchema (.pbit) ou DataModel comprimido (.pbix)
+  const dx=[];let model=null,vertipaq=null,dmInfo=null,dmFalha=null;
+  const dxs=e=>typeof e==='string'?e:A(e).map(l=>S(l,2000)).join('\n');
+  const tm=names.filter(n=>/(^|\/)definition\/(tables\/[^\/]+|relationships)\.tmdl$/i.test(n)).slice(0,600);
+  if(tm.length){const arqs=[];
+    for(const n of tm){const u=await zip.read(n,5*MB,budget);if(u)arqs.push({name:n,text:td(u)})}
+    const r=rgModeloTMDL(arqs);if(r){model=r.model;dx.push(...r.dx)}}
+  try{const u=zip.has('DataModelSchema')?await zip.read('DataModelSchema',LIM.layout,budget):null;
+    if(u){let j=null;for(const enc of['utf-16le','utf-8']){try{j=O(JSON.parse(new TextDecoder(enc).decode(u).replace(/^\uFEFF/,'')));break}catch(e){}}
+      if(j){model=O(j.model);rgMedidasModelo(model,dx)}}}
+  catch(e){if(e instanceof LimitError)throw e}
+  if(!model&&zip.has('DataModel')){const dmSize=zip.usize('DataModel')||0;
+    let lido=null,motivo='';
+    try{
+      const dm=await zip.read('DataModel',LIM.dm,budget);
+      if(!dm)throw new Error('DataModel ilegível no ZIP');
+      lido=await dmReadModel(dm);
+    }catch(e){motivo=e instanceof LimitError?'DataModel acima do limite de leitura ('+fmt(LIM.dm)+')':S(e&&e.message,160)}
+    if(lido){model=lido.model;dmInfo=lido.info;vertipaq=lido.vertipaq;rgMedidasModelo(model,dx)}
+    else{
+      let det=null;
+      try{const hb=await zip.head('DataModel',102);
+        if(hb&&hb.length>=8){let head='';for(let i=0;i+1<hb.length;i+=2)head+=String.fromCharCode(hb[i]|(hb[i+1]<<8));
+          if(head.startsWith('\uFEFFSTREAM_STORAGE_SIGNATURE'))det={f:'ABF sem compressão'};
+          else if(head.includes('multithreaded XPrs9'))det={f:'XPress9 multithread'};
+          else if(head.includes('XPress9 compression')){det={f:'XPress9',chunks:0,unc:0,completo:false};
+            let off=102;
+            while(off+8<=dmSize&&det.chunks<100000){const h=await zip.range('DataModel',off,8);if(!h||h.length<8)break;
+              const dv=new DataView(h.buffer,h.byteOffset,h.byteLength),u=dv.getUint32(0,true),c=dv.getUint32(4,true);
+              if(c===0||off+8+c>dmSize)break;det.unc+=u;off+=8+c;det.chunks++}
+            det.completo=off>=dmSize}}}
+      catch(e){det=null}
+      const rotulo='Modelo do DataModel não lido ('+fmt(dmSize)+(det?', '+det.f:'')+')';
+      const extra=det&&det.chunks?(det.completo?det.chunks+' chunk(s) XPress9, ~'+fmt(det.unc)+' descomprimido. '
+        :'Ao menos '+det.chunks+' chunk(s) XPress9 identificados. '):'';
+      dmFalha={titulo:rotulo,detalhe:extra+'A leitura do modelo falhou'+(motivo?': '+motivo:'')+'. DAX, relacionamentos e RLS não foram avaliados; use .pbit/PBIP ou Tabular Editor/BPA para essa parte.'}}}
+  A(cfg.modelExtensions).forEach(x=>A(O(x).entities).forEach(e=>A(O(e).measures).forEach(m0=>{const m=O(m0);
+    if(dx.length<5000)dx.push({t:S(O(e).name,100),name:S(m.name,150),expr:dxs(m.expression).slice(0,4000),fmt:S(m.formatString,100),dir:'',desc:'',src:'relatório'})})));
+  // Tema
+  let theme=null,themeRegistered=false;
+  const tn=names.filter(n=>/^Report\/StaticResources\/(SharedResources\/BaseThemes|RegisteredResources)\/[^\/]+\.json$/i.test(n)).sort((a,b)=>/Registered/.test(b)-/Registered/.test(a))[0];
+  if(tn){try{const u=await zip.read(tn,2*MB,budget),j=u?O(JSON.parse(td(u).replace(/^\uFEFF/,''))):{};
+    theme=rgTema(j,tn.split('/').pop());themeRegistered=/Registered/.test(tn)}catch(e){if(e instanceof LimitError)throw e}}
+  const M=await readM(zip,budget);
+  const r=rgAplicar({fileSize:file.size,layoutSize,live,names,usize:n=>zip.usize(n),pages,cfg:{vis:CF.vis,sl:CF.sl,st:CF.st},
+    cut,skipped,layout,layoutCfg:cfg,model,vertipaq,dx,hasModel,theme,themeRegistered,M,dmFalha,limites:LIM});
+  F.push(...r.achados.slice(0,LIM.findings));
+  const X=r.X;X.model=model?1:0;X.mj=model;X.vertipaq=vertipaq;X.dmInfo=dmInfo;
+  render(file,pages,r.types,{tot:r.stats.tot,nq:r.stats.nq,hasModel,live,imp:r.stats.imp,meas:r.stats.meas,X});
 }
 
 /* ---------- renderização (todo valor dinâmico passa por E() ou N()/R()) ---------- */
@@ -1598,7 +1852,7 @@ function render(file,pages,types,s){
     <div style="margin-top:12px;color:var(--mu)">As barras medem cada categoria isolada (100 − 1,6 × penalidades da categoria), por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias. Corrigir os maiores descontos acima é o caminho mais curto para subir a nota.</div>
     </div></details>`})()}</div>`;
   CATS.forEach(c=>{const fs=F.filter(f=>f.c===c).sort((a,b)=>'cwi'.indexOf(a.s)-'cwi'.indexOf(b.s));
-    h+=`<h2>${E(c)}</h2>`+(fs.length?fs.map(f=>`<div class="f ${E(f.s)}"><span class="tag">${E(sev[f.s])}</span><b>${E(f.t)}</b><p>${E(f.d)}</p></div>`).join(''):'<div class="ok">✓ Nenhum problema encontrado nesta categoria.</div>')});
+    h+=`<h2>${E(c)}</h2>`+(fs.length?fs.map(f=>`<div class="f ${E(f.s)}"><span class="tag">${E(sev[f.s])}</span><b>${E(f.t)}</b><p>${E(f.d)}</p>${f.fix?`<p class="fix"><b>Como corrigir:</b> ${E(f.fix)}</p>`:''}</div>`).join(''):'<div class="ok">✓ Nenhum problema encontrado nesta categoria.</div>')});
   const X=s.X,FL=X.FL,top=(m,n)=>[...m].sort((a,b)=>b[1]-a[1]).slice(0,n);
   const chips=a=>a.length?`<div class='chips'>${a.map(([t,n])=>`<span>${E(t)} · ${I(n)}</span>`).join('')}</div>`:'';
   const KN={slicer:'segmentações',card:'cartões/KPIs',tbl:'tabelas/matrizes',chart:'gráficos',map:'mapas',dec:'decorativos'};
@@ -1635,18 +1889,27 @@ function render(file,pages,types,s){
     h+=`<h2>Diagrama do modelo e linhagem</h2><div class='lg'>${X.dmInfo?`Modelo lido do DataModel (${E(X.dmInfo.formato)}): ${I(X.dmInfo.tables)} tabelas, ${I(X.dmInfo.measures)} medidas, ${I(X.dmInfo.relationships)} relacionamentos, ${I(X.dmInfo.roles)} papéis de RLS. `:''}Linhas vermelhas: filtro bidirecional. * = lado muitos, 1 = lado um.</div><div class='card'>${sv}</svg></div><div class='card tw' style='margin-top:0'><table><tr><th>Tabela</th><th>Fonte (consulta M)</th><th>Colunas</th><th>Medidas</th><th>Usos em visuais</th></tr>${A(X.mj.tables).slice(0,60).map(t0=>{const t=O(t0),n=S(t.name,100),q=qn.get(n);return`<tr><td>${E(n)}</td><td>${E(q?(q.src.join(', ')||'consulta M'):'-')}</td><td>${I(A(t.columns).length)}</td><td>${I(A(t.measures).length)}</td><td>${I(fu(n))}</td></tr>`}).join('')}</table></div>`}
   if(X.vertipaq){const vp=X.vertipaq;
     const num=v=>v===null||v===undefined?'-':(typeof v==='number'&&!Number.isInteger(v)?v.toFixed(2).replace('.',','):I(v));
+    const media=c=>rgMediaData(c)||num(c.media!==null&&c.media!==undefined?c.media:c.comprimentoMedio);
+    const linha=c=>`<tr><td>${E(c.nome)}${c.nota?` <span class='lg' title='${E(c.nota)}'>(parcial)</span>`:''}</td><td>${E(fmt(c.bytes))}</td><td>${I(c.segmentos)}</td><td>${num(c.distintos)}</td><td>${num(c.nulos)}</td><td>${E(c.minData||num(c.min))}</td><td>${E(c.maxData||num(c.max))}</td><td>${E(media(c))}</td><td>${num(c.bytesPorLinha)}</td></tr>`;
+    const cab='<tr><th>Coluna</th><th>Tamanho</th><th>Segmentos</th><th>Distintos</th><th>Nulos</th><th>Min</th><th>Max</th><th>Média</th><th>Bytes/linha</th></tr>';
     h+=`<h2>VertiPaq: tamanhos e estatísticas das colunas</h2><div class='lg'>DataModel descomprimido: ${E(fmt(vp.totalDescomprimido))} · arquivos internos: ${E(fmt(vp.bytesArquivosInternos))} (${I(vp.arquivosInternos)} arquivos) · tabelas do modelo: ${E(fmt(vp.bytesTabelasUsuario))} · metadados: ${E(fmt(vp.bytesMetadata))} · sistema/índices de hierarquia: ${E(fmt(vp.bytesSistemaEIndices))}. Só agregados: nenhum valor de linha é exibido.${vp.nota?' '+E(vp.nota):''}</div>`;
     for(const t of vp.tabelas.slice(0,20)){
-      h+=`<div class='card tw'><b>${E(t.nome)}</b> <span class='lg'>${E(fmt(t.bytes))} · ${I(t.linhas)} linhas</span><table><tr><th>Coluna</th><th>Tamanho</th><th>Segmentos</th><th>Distintos</th><th>Nulos</th><th>Min</th><th>Max</th><th>Média</th><th>Bytes/linha</th></tr>${t.colunas.slice(0,40).map(c=>`<tr><td>${E(c.nome)}${c.nota?` <span class='lg' title='${E(c.nota)}'>(parcial)</span>`:''}</td><td>${E(fmt(c.bytes))}</td><td>${I(c.segmentos)}</td><td>${num(c.distintos)}</td><td>${num(c.nulos)}</td><td>${E(c.minData||num(c.min))}</td><td>${E(c.maxData||num(c.max))}</td><td>${num(c.media!==null&&c.media!==undefined?c.media:c.comprimentoMedio)}</td><td>${num(c.bytesPorLinha)}</td></tr>`).join('')}</table></div>`;
+      const trunc=t.colunas.length>40;
+      h+=`<div class='card tw vp'><b>${E(t.nome)}</b> <span class='lg'>${E(fmt(t.bytes))} · ${I(t.linhas)} linhas</span><table>${cab}${t.colunas.slice(0,40).map(linha).join('')}</table>`
+        +(trunc?`<div class='lg' style='margin-top:6px'>Mostrando 40 de ${I(t.colunas.length)} colunas (as maiores primeiro). As demais estão na exportação completa abaixo.</div><details style='margin-top:6px'><summary style='cursor:pointer'>Ver todas as ${I(t.colunas.length)} colunas</summary><div class='tw'><table>${cab}${t.colunas.map(linha).join('')}</table></div></details>`:'')
+        +`</div>`;
     }
-    h+='<div class=\'lg\'>Média de coluna de texto = comprimento médio. (parcial) = alguma codificação não foi decodificada; passe o mouse para o motivo. Tamanhos incluem dicionário, segmentos e índice de hierarquia da coluna.</div>';
+    if(vp.tabelas.length>20)h+=`<div class='lg'>Mostrando 20 de ${I(vp.tabelas.length)} tabelas; as demais estão nas exportações (JSON/Markdown da CLI).</div>`;
+    h+='<div class=\'lg\'>Média de coluna de texto = comprimento médio. Média de coluna de data é exibida como data. (parcial) = alguma codificação não foi decodificada; passe o mouse para o motivo. Tamanhos incluem dicionário, segmentos e índice de hierarquia da coluna. No celular, Segmentos e Bytes/linha ficam ocultos para caber sem rolagem lateral.</div>';
   }
   let hs2=[];try{hs2=A(JSON.parse(localStorage.getItem('pbixhist')))}catch(e){}
   const hn=S(file.name,100);let he=hs2.find(x=>A(x)[0]===hn);if(!he){he=[hn,[]];hs2.push(he);if(hs2.length>30)hs2.shift()}
   he[1]=A(he[1]).map(x=>I(x)).concat(sc).slice(-10);try{localStorage.setItem('pbixhist',JSON.stringify(hs2))}catch(e){}
   if(he[1].length>1)h+=`<div class='lg' style='margin-top:8px'>Histórico local de notas de <b>${E(hn)}</b>: ${he[1].map(I).join(' → ')}</div>`;
-  const vmd=X.vertipaq?'\n\n## VertiPaq (tamanhos e estatísticas agregadas)\n'+X.vertipaq.tabelas.map(t=>'\n### '+t.nome+' — '+t.bytes+' bytes, '+t.linhas+' linhas\n| Coluna | Bytes | Distintos | Nulos | Min | Max | Média |\n|---|---:|---:|---:|---:|---:|---:|\n'+t.colunas.slice(0,40).map(c=>'| '+c.nome.replace(/\|/g,'\\|')+' | '+c.bytes+' | '+(c.distintos??'-')+' | '+(c.nulos??'-')+' | '+(c.minData??c.min??'-')+' | '+(c.maxData??c.max??'-')+' | '+(c.media??c.comprimentoMedio??'-')+' |').join('\n')).join('\n'):'';
-  const md='# Relatório: '+S(file.name,200)+'\nNota: '+sc+'/100 ('+lab+'; sugestão: '+vd[0]+') · '+pages.length+' páginas · '+s.tot+' visuais · '+s.nq+' consultas\n'+CATS.map(c=>{const fs=F.filter(f=>f.c===c);return '\n## '+c+'\n'+(fs.length?fs.map(f=>'- ['+sev[f.s]+'] '+f.t+': '+f.d).join('\n'):'- Sem problemas.')}).join('\n')+dmd+vmd;
+  const numMd=v=>v===null||v===undefined?'-':(typeof v==='number'&&!Number.isInteger(v)?String(Math.round(v*100)/100):v);
+  const vmd=X.vertipaq?'\n\n## VertiPaq (tamanhos e estatísticas agregadas)\n'+X.vertipaq.tabelas.map(t=>'\n### '+t.nome+' — '+t.bytes+' bytes, '+t.linhas+' linhas\n| Coluna | Bytes | Distintos | Nulos | Min | Max | Média |\n|---|---:|---:|---:|---:|---:|---:|\n'+t.colunas.map(c=>'| '+c.nome.replace(/\|/g,'\\|')+' | '+c.bytes+' | '+(c.distintos??'-')+' | '+(c.nulos??'-')+' | '+(c.minData??numMd(c.min))+' | '+(c.maxData??numMd(c.max))+' | '+(rgMediaData(c)??numMd(c.media??c.comprimentoMedio))+' |').join('\n')).join('\n'):'';
+  const porque='\n\n## Por que esta nota?\n'+rgExplicarNotaTexto(F,pen).linhas.slice(1).join('\n');
+  const md='# Relatório: '+S(file.name,200)+'\nNota: '+sc+'/100 ('+lab+'; sugestão: '+vd[0]+') · '+pages.length+' páginas · '+s.tot+' visuais · '+s.nq+' consultas\n'+porque+'\n'+CATS.map(c=>{const fs=F.filter(f=>f.c===c);return '\n## '+c+'\n'+(fs.length?fs.map(f=>'- ['+sev[f.s]+'] '+f.t+': '+f.d+(f.fix?' Como corrigir: '+f.fix:'')).join('\n'):'- Sem problemas.')}).join('\n')+dmd+vmd;
   h+=`<h2>Resumo em texto</h2><div class='lg'>Para documentação, e-mail ou para colar em uma IA como contexto.</div><textarea id='md' readonly style='width:100%;height:200px'></textarea><button id='cp' style='margin-top:6px'>Copiar</button> <button id='pr' style='margin-top:6px'>Imprimir / PDF</button>`;
   $('#out').innerHTML=h;renderLib(dx);buildNav();const ta=$('#md'),cb=$('#cp');ta.value=md;$('#pr').onclick=()=>window.print();cb.onclick=()=>{ta.select();try{document.execCommand('copy');cb.textContent='Copiado'}catch(e){}};
 }
@@ -1733,11 +1996,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fn]');if(!
   const f=DL.find(x=>x.n===b.dataset.fn);if(!f)return;LC='';$('#lq').value='';catBtns();libList();
   const d=document.getElementById('fn-'+fnKey(f));if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}});
 renderLib([]);(function(){var b=document.getElementById('themeBtn');if(!b)return;function cur(){return document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}b.textContent=cur()==='dark'?'Tema claro':'Tema escuro';b.onclick=function(){var t=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('pbix-theme',t)}catch(e){}b.textContent=t==='dark'?'Tema claro':'Tema escuro'};})();
-</script> <script> /* Itens rapidos: limpar, copiar resumo, JSON/CSV, filtro/busca, tempo/tamanho, aviso de arquivo grande, atalhos (desktop). Nao altera regras, pesos nem nota. */ (function(){ 'use strict'; var LARGE=50*1024*1024, pending=false, last=null; var css=document.createElement('style'); css.textContent=".qk-bar{margin:14px 0;padding:14px;border:1px solid var(--bd);border-radius:16px;background:var(--cd)}" +".qk-meta{font-size:.92rem;opacity:.85;margin:0 0 10px}" +".qk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}" +".qk-row+.qk-row{margin-top:10px}" +".qk-btn{border:1px solid #16283f;background:#16283f;color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}" +".qk-btn.alt{background:transparent;color:var(--tx);border-color:var(--bd)}" +".qk-btn:hover{border-color:#f5c518;box-shadow:0 0 0 2px rgba(245,197,24,.45)}" +".qk-btn[aria-pressed='true']{background:#f5c518;color:#16283f;border-color:#f5c518}" +".qk-search{flex:1 1 200px;border:1px solid var(--bd);border-radius:999px;padding:8px 16px;font:inherit;background:var(--bg);color:var(--tx)}" +".qk-count{font-size:.9rem;opacity:.8}" +".qk-hint{display:none;text-align:center;font-size:.88rem;opacity:.75;margin:8px 0 0}" +"@media (hover:hover) and (pointer:fine) and (min-width:900px){.qk-hint{display:block}}" +"@media print{.qk-bar,.qk-hint{display:none!important}}"; document.head.appendChild(css); function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')} function fmtTime(ms){return ms<1000?Math.max(1,Math.round(ms))+' ms':(ms/1000).toFixed(2).replace('.',',')+' s'} function findings(){var cat='',arr=[];out.querySelectorAll('h2,.f').forEach(function(el){  if(el.tagName==='H2'){cat=el.textContent.trim();return}  var sev=el.classList.contains('c')?'critico':el.classList.contains('w')?'aviso':'sugestao';  var b=el.querySelector('b'),p=el.querySelector('p');  arr.push({categoria:cat,severidade:sev,achado:b?b.textContent.trim():'',detalhe:p?p.textContent.trim():''});});return arr} function score(){var m=out.textContent.match(/(\d+)\s*\/\s*100/);return m?Number(m[1]):null} function counts(a){return{criticos:a.filter(function(x){return x.severidade==='critico'}).length,avisos:a.filter(function(x){return x.severidade==='aviso'}).length,sugestoes:a.filter(function(x){return x.severidade==='sugestao'}).length}} function summaryText(){var a=findings(),c=counts(a);  var top=a.filter(function(x){return x.severidade!=='sugestao'}).slice(0,8);  var lines=['Analisador de PBIX — resumo','Arquivo: '+last.name+' ('+fmt(last.size)+') · Tempo de análise: '+fmtTime(last.ms),'Nota: '+score()+'/100','Achados: '+c.criticos+' críticos, '+c.avisos+' avisos, '+c.sugestoes+' sugestões','','Principais achados:'];  if(!top.length)lines.push('- Nenhum achado crítico ou aviso.');  top.forEach(function(x){lines.push('- ['+(x.severidade==='critico'?'Crítico':'Aviso')+'] '+x.achado+' ('+x.categoria+')')});  return lines.join(String.fromCharCode(10))} function feedback(btn,msg){var old=btn.textContent;btn.textContent=msg;setTimeout(function(){btn.textContent=old},2200)} function copyText(t,btn){function done(){feedback(btn,'Copiado ✓')}  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();  function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){feedback(btn,'Não foi possível copiar')}ta.remove()}} function download(name,content,type){var blob=new Blob([content],{type:type});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)} function baseName(){return last.name.replace(/\.pbix$/i,'').replace(/[^\wÀ-ÿ-]+/g,'-')||'analisador-pbix'} function clearAll(){out.innerHTML='';fi.value='';F.length=0;last=null;  try{LASTSNAP=null}catch(e){}  try{renderLib([])}catch(e){}  try{buildNav()}catch(e){}  window.scrollTo({top:0,behavior:'smooth'});drop.setAttribute('tabindex','-1');drop.focus({preventScroll:true})} function enhance(){  if(!out.querySelector('.ring')||out.querySelector('.qk-bar'))return;  var bar=document.createElement('div');bar.className='qk-bar';  bar.innerHTML="<p class='qk-meta'>Arquivo: <b>"+E(last.name)+"</b> · Tamanho: <b>"+fmt(last.size)+"</b> · Tempo de análise: <b>"+fmtTime(last.ms)+"</b></p>"  +"<div class='qk-row'><button type='button' class='qk-btn' data-qk='clear'>↺ Limpar / recomeçar</button>"  +"<button type='button' class='qk-btn alt' data-qk='copy'>Copiar resumo</button>"  +"<button type='button' class='qk-btn alt' data-qk='json'>Baixar JSON</button>"  +"<button type='button' class='qk-btn alt' data-qk='csv'>Baixar CSV</button></div>"  +"<div class='qk-row' role='group' aria-label='Filtrar achados por severidade'>"  +"<button type='button' class='qk-btn alt' data-sev='todos' aria-pressed='true'>Todos</button>"  +"<button type='button' class='qk-btn alt' data-sev='critico' aria-pressed='false'>Só críticos</button>"  +"<button type='button' class='qk-btn alt' data-sev='aviso' aria-pressed='false'>Só avisos</button>"  +"<input class='qk-search' type='search' placeholder='Buscar nos achados (tabela, medida, regra…)' aria-label='Buscar nos achados'>"  +"<span class='qk-count' aria-live='polite'></span></div>";  var first=out.querySelector('.card');  if(first&&first.nextSibling)out.insertBefore(bar,first.nextSibling);else out.insertBefore(bar,out.firstChild);  var sev='todos',search=bar.querySelector('.qk-search'),count=bar.querySelector('.qk-count');  function apply(){var q=norm(search.value.trim()),shown=0,total=0;   out.querySelectorAll('.f').forEach(function(el){total++;    var s=el.classList.contains('c')?'critico':el.classList.contains('w')?'aviso':'sugestao';    var ok=(sev==='todos'||sev===s)&&(!q||norm(el.textContent).indexOf(q)>=0);    el.style.display=ok?'':'none';if(ok)shown++});   var kids=Array.prototype.slice.call(out.children);   kids.forEach(function(el,i){if(el.tagName!=='H2')return;var has=false,vis=false;    for(var j=i+1;j<kids.length&&kids[j].tagName!=='H2';j++){     if(kids[j].classList&&kids[j].classList.contains('f')){has=true;if(kids[j].style.display!=='none')vis=true}     if(kids[j].classList&&kids[j].classList.contains('ok'))kids[j].style.display=(sev==='todos'&&!q)?'':'none'}    if(has)el.style.display=vis?'':'none'});   count.textContent=shown+' de '+total+' achados'}  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;   if(b.dataset.sev){sev=b.dataset.sev;bar.querySelectorAll('[data-sev]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});apply();return}   var act=b.dataset.qk;   if(act==='clear')clearAll();   else if(act==='copy')copyText(summaryText(),b);   else if(act==='json'){var a=findings();download(baseName()+'-analise.json',JSON.stringify({arquivo:last.name,tamanhoBytes:last.size,tamanho:fmt(last.size),tempoAnaliseMs:Math.round(last.ms),nota:score(),contagens:counts(a),geradoEm:new Date().toISOString(),achados:a},null,2),'application/json');feedback(b,'JSON baixado ✓')}   else if(act==='csv'){var rows=[['categoria','severidade','achado','detalhe']].concat(findings().map(function(x){return[x.categoria,x.severidade,x.achado,x.detalhe]}));    download(baseName()+'-achados.csv',String.fromCharCode(65279)+rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(';')}).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8');feedback(b,'CSV baixado ✓')}});  search.addEventListener('input',apply);apply(); } function confirmLarge(file){return new Promise(function(resolve){  out.innerHTML="<div class='card'><h2>⚠️ Arquivo grande</h2><p><b>"+E(file.name)+"</b> tem <b>"+fmt(file.size)+"</b>. A análise roda no seu navegador e pode demorar ou deixar a aba lenta. Nada é enviado para servidor.</p><div class='qk-row'><button type='button' class='qk-btn' id='qk-go'>Continuar mesmo assim</button><button type='button' class='qk-btn alt' id='qk-no'>Cancelar</button></div></div>";  out.scrollIntoView({behavior:'smooth',block:'start'});  document.getElementById('qk-go').onclick=function(){resolve(true)};  document.getElementById('qk-no').onclick=function(){resolve(false)};})} var origRun=run; run=async function(file){  if(!file||pending)return;  if(file.size>LARGE){pending=true;var go=await confirmLarge(file);pending=false;   if(!go){out.innerHTML="<div class='card'>Análise cancelada. Escolha outro arquivo ou rode o exemplo.</div>";fi.value='';return}}  var t0=performance.now();  await origRun(file);  last={name:file.name,size:file.size,ms:performance.now()-t0};  enhance(); }; var hint=document.createElement('p');hint.className='qk-hint'; hint.textContent='Atalhos de teclado: O — abrir arquivo · E — rodar o exemplo'; drop.insertAdjacentElement('afterend',hint); document.addEventListener('keydown',function(e){  if(e.ctrlKey||e.metaKey||e.altKey)return;  if(!window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)').matches)return;  var t=e.target;  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;  var k=(e.key||'').toLowerCase();  if(k==='o'){e.preventDefault();fi.click()}  else if(k==='e'){e.preventDefault();demo()} }); })(); </script>
+</script> <script> /* Itens rapidos: limpar, copiar resumo, JSON/CSV, filtro/busca, tempo/tamanho, aviso de arquivo grande, atalhos (desktop). Nao altera regras, pesos nem nota. */ (function(){ 'use strict'; var LARGE=50*1024*1024, pending=false, last=null; var css=document.createElement('style'); css.textContent=".qk-bar{margin:14px 0;padding:14px;border:1px solid var(--bd);border-radius:16px;background:var(--cd)}" +".qk-meta{font-size:.92rem;opacity:.85;margin:0 0 10px}" +".qk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}" +".qk-row+.qk-row{margin-top:10px}" +".qk-btn{border:1px solid #16283f;background:#16283f;color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}" +".qk-btn.alt{background:transparent;color:var(--tx);border-color:var(--bd)}" +".qk-btn:hover{border-color:#f5c518;box-shadow:0 0 0 2px rgba(245,197,24,.45)}" +".qk-btn[aria-pressed='true']{background:#f5c518;color:#16283f;border-color:#f5c518}" +".qk-search{flex:1 1 200px;border:1px solid var(--bd);border-radius:999px;padding:8px 16px;font:inherit;background:var(--bg);color:var(--tx)}" +".qk-count{font-size:.9rem;opacity:.8}" +".qk-hint{display:none;text-align:center;font-size:.88rem;opacity:.75;margin:8px 0 0}" +"@media (hover:hover) and (pointer:fine) and (min-width:900px){.qk-hint{display:block}}" +"@media print{.qk-bar,.qk-hint{display:none!important}}"; document.head.appendChild(css); function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')} function fmtTime(ms){return ms<1000?Math.max(1,Math.round(ms))+' ms':(ms/1000).toFixed(2).replace('.',',')+' s'} function findings(){var cat='',arr=[];out.querySelectorAll('h2,.f').forEach(function(el){  if(el.tagName==='H2'){cat=el.textContent.trim();return}  var sev=el.classList.contains('c')?'critico':el.classList.contains('w')?'aviso':'sugestao';  var b=el.querySelector('b'),p=el.querySelector('p:not(.fix)'),fx=el.querySelector('.fix');  arr.push({categoria:cat,severidade:sev,achado:b?b.textContent.trim():'',detalhe:p?p.textContent.trim():'',comoCorrigir:fx?fx.textContent.replace(/^Como corrigir:\s*/,'').trim():''});});return arr} function score(){var m=out.textContent.match(/(\d+)\s*\/\s*100/);return m?Number(m[1]):null} function counts(a){return{criticos:a.filter(function(x){return x.severidade==='critico'}).length,avisos:a.filter(function(x){return x.severidade==='aviso'}).length,sugestoes:a.filter(function(x){return x.severidade==='sugestao'}).length}} function summaryText(){var a=findings(),c=counts(a);  var top=a.filter(function(x){return x.severidade!=='sugestao'}).slice(0,8);  var lines=['Analisador de PBIX — resumo','Arquivo: '+last.name+' ('+fmt(last.size)+') · Tempo de análise: '+fmtTime(last.ms),'Nota: '+score()+'/100','Achados: '+c.criticos+' críticos, '+c.avisos+' avisos, '+c.sugestoes+' sugestões','','Principais achados:'];  if(!top.length)lines.push('- Nenhum achado crítico ou aviso.');  top.forEach(function(x){lines.push('- ['+(x.severidade==='critico'?'Crítico':'Aviso')+'] '+x.achado+' ('+x.categoria+')'+(x.comoCorrigir?' Como corrigir: '+x.comoCorrigir:''))});  var pq=out.querySelector('details');if(pq)lines.push('','Por que esta nota?',pq.textContent.replace(/\s+/g,' ').trim());  return lines.join(String.fromCharCode(10))} function feedback(btn,msg){var old=btn.textContent;btn.textContent=msg;setTimeout(function(){btn.textContent=old},2200)} function copyText(t,btn){function done(){feedback(btn,'Copiado ✓')}  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();  function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){feedback(btn,'Não foi possível copiar')}ta.remove()}} function download(name,content,type){var blob=new Blob([content],{type:type});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)} function baseName(){return last.name.replace(/\.pbix$/i,'').replace(/[^\wÀ-ÿ-]+/g,'-')||'analisador-pbix'} function clearAll(){out.innerHTML='';fi.value='';F.length=0;last=null;  try{LASTSNAP=null}catch(e){}  try{renderLib([])}catch(e){}  try{buildNav()}catch(e){}  window.scrollTo({top:0,behavior:'smooth'});drop.setAttribute('tabindex','-1');drop.focus({preventScroll:true})} function enhance(){  if(!out.querySelector('.ring')||out.querySelector('.qk-bar'))return;  var bar=document.createElement('div');bar.className='qk-bar';  bar.innerHTML="<p class='qk-meta'>Arquivo: <b>"+E(last.name)+"</b> · Tamanho: <b>"+fmt(last.size)+"</b> · Tempo de análise: <b>"+fmtTime(last.ms)+"</b></p>"  +"<div class='qk-row'><button type='button' class='qk-btn' data-qk='clear'>↺ Limpar / recomeçar</button>"  +"<button type='button' class='qk-btn alt' data-qk='copy'>Copiar resumo</button>"  +"<button type='button' class='qk-btn alt' data-qk='json'>Baixar JSON</button>"  +"<button type='button' class='qk-btn alt' data-qk='csv'>Baixar CSV</button></div>"  +"<div class='qk-row' role='group' aria-label='Filtrar achados por severidade'>"  +"<button type='button' class='qk-btn alt' data-sev='todos' aria-pressed='true'>Todos</button>"  +"<button type='button' class='qk-btn alt' data-sev='critico' aria-pressed='false'>Só críticos</button>"  +"<button type='button' class='qk-btn alt' data-sev='aviso' aria-pressed='false'>Só avisos</button>"  +"<input class='qk-search' type='search' placeholder='Buscar nos achados (tabela, medida, regra…)' aria-label='Buscar nos achados'>"  +"<span class='qk-count' aria-live='polite'></span></div>";  var first=out.querySelector('.card');  if(first&&first.nextSibling)out.insertBefore(bar,first.nextSibling);else out.insertBefore(bar,out.firstChild);  var sev='todos',search=bar.querySelector('.qk-search'),count=bar.querySelector('.qk-count');  function apply(){var q=norm(search.value.trim()),shown=0,total=0;   out.querySelectorAll('.f').forEach(function(el){total++;    var s=el.classList.contains('c')?'critico':el.classList.contains('w')?'aviso':'sugestao';    var ok=(sev==='todos'||sev===s)&&(!q||norm(el.textContent).indexOf(q)>=0);    el.style.display=ok?'':'none';if(ok)shown++});   var kids=Array.prototype.slice.call(out.children);   kids.forEach(function(el,i){if(el.tagName!=='H2')return;var has=false,vis=false;    for(var j=i+1;j<kids.length&&kids[j].tagName!=='H2';j++){     if(kids[j].classList&&kids[j].classList.contains('f')){has=true;if(kids[j].style.display!=='none')vis=true}     if(kids[j].classList&&kids[j].classList.contains('ok'))kids[j].style.display=(sev==='todos'&&!q)?'':'none'}    if(has)el.style.display=vis?'':'none'});   count.textContent=shown+' de '+total+' achados'}  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;   if(b.dataset.sev){sev=b.dataset.sev;bar.querySelectorAll('[data-sev]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});apply();return}   var act=b.dataset.qk;   if(act==='clear')clearAll();   else if(act==='copy')copyText(summaryText(),b);   else if(act==='json'){var a=findings();download(baseName()+'-analise.json',JSON.stringify({arquivo:last.name,tamanhoBytes:last.size,tamanho:fmt(last.size),tempoAnaliseMs:Math.round(last.ms),nota:score(),versao:'1.2.0',porQueEstaNota:(function(){var d=out.querySelector('details');return d?d.textContent.replace(/\s+/g,' ').trim():''})(),contagens:counts(a),geradoEm:new Date().toISOString(),achados:a},null,2),'application/json');feedback(b,'JSON baixado ✓')}   else if(act==='csv'){var rows=[['categoria','severidade','achado','detalhe','como_corrigir']].concat(findings().map(function(x){return[x.categoria,x.severidade,x.achado,x.detalhe,x.comoCorrigir||'']}));    download(baseName()+'-achados.csv',String.fromCharCode(65279)+rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(';')}).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8');feedback(b,'CSV baixado ✓')}});  search.addEventListener('input',apply);apply(); } function confirmLarge(file){return new Promise(function(resolve){  out.innerHTML="<div class='card'><h2>⚠️ Arquivo grande</h2><p><b>"+E(file.name)+"</b> tem <b>"+fmt(file.size)+"</b>. A análise roda no seu navegador e pode demorar ou deixar a aba lenta. Nada é enviado para servidor.</p><div class='qk-row'><button type='button' class='qk-btn' id='qk-go'>Continuar mesmo assim</button><button type='button' class='qk-btn alt' id='qk-no'>Cancelar</button></div></div>";  out.scrollIntoView({behavior:'smooth',block:'start'});  document.getElementById('qk-go').onclick=function(){resolve(true)};  document.getElementById('qk-no').onclick=function(){resolve(false)};})} var origRun=run; run=async function(file){  if(!file||pending)return;  if(file.size>LARGE){pending=true;var go=await confirmLarge(file);pending=false;   if(!go){out.innerHTML="<div class='card'>Análise cancelada. Escolha outro arquivo ou rode o exemplo.</div>";fi.value='';return}}  var t0=performance.now();  await origRun(file);  last={name:file.name,size:file.size,ms:performance.now()-t0};  enhance(); }; var hint=document.createElement('p');hint.className='qk-hint'; hint.textContent='Atalhos de teclado: O — abrir arquivo · E — rodar o exemplo'; drop.insertAdjacentElement('afterend',hint); document.addEventListener('keydown',function(e){  if(e.ctrlKey||e.metaKey||e.altKey)return;  if(!window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)').matches)return;  var t=e.target;  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;  var k=(e.key||'').toLowerCase();  if(k==='o'){e.preventDefault();fi.click()}  else if(k==='e'){e.preventDefault();demo()} }); })(); </script>
 <script>/* Seção 5: exportar HTML/PDF, comparar versões, EN. */
 (function(){'use strict';
 var EN=new URLSearchParams(location.search).get('lang')==='en';
-var DICT={'Analisador de PBIX':'PBIX Analyzer','Enviar arquivo':'Upload file','Ver exemplo':'View example','Biblioteca de funções DAX':'DAX function library','Receitas DAX e M':'DAX and M recipes','Regras e histórico':'Rules and history','Tema':'Theme','Portfólio':'Portfolio','Arraste o .pbix aqui ou clique para escolher':'Drag the .pbix here or click to choose','Relatório, Power Query, desempenho, acessibilidade e governança':'Report, Power Query, performance, accessibility and governance','Receitas de DAX e Power Query':'DAX and Power Query recipes','Design do relatório':'Report design','Desempenho':'Performance','Acessibilidade':'Accessibility','Governança':'Governance','Limpar / recomeçar':'Clear / restart','Copiar resumo':'Copy summary','Baixar JSON':'Download JSON','Baixar CSV':'Download CSV','Todos':'All','Só críticos':'Critical only','Só avisos':'Warnings only','Exportar HTML':'Export HTML','Exportar PDF':'Export PDF','Exportar Markdown':'Export Markdown','VertiPaq: tamanhos e estatísticas das colunas':'VertiPaq: column sizes and statistics','Comparar versões':'Compare versions','Arquivo':'File','Tamanho':'Size','Tempo de análise':'Analysis time','Nota':'Score','achados':'findings','Crítico':'Critical','Aviso':'Warning','Sugestão':'Suggestion'};
+var DICT={'Analisador de PBIX':'PBIX Analyzer','Enviar arquivo':'Upload file','Ver exemplo':'View example','Biblioteca de funções DAX':'DAX function library','Receitas DAX e M':'DAX and M recipes','Regras e histórico':'Rules and history','Tema':'Theme','Portfólio':'Portfolio','Arraste o .pbix aqui ou clique para escolher':'Drag the .pbix here or click to choose','Relatório, Power Query, desempenho, acessibilidade e governança':'Report, Power Query, performance, accessibility and governance','Receitas de DAX e Power Query':'DAX and Power Query recipes','Design do relatório':'Report design','Desempenho':'Performance','Acessibilidade':'Accessibility','Governança':'Governance','Limpar / recomeçar':'Clear / restart','Copiar resumo':'Copy summary','Baixar JSON':'Download JSON','Baixar CSV':'Download CSV','Todos':'All','Só críticos':'Critical only','Só avisos':'Warnings only','Exportar HTML':'Export HTML','Exportar PDF':'Export PDF','Exportar Markdown':'Export Markdown','VertiPaq: tamanhos e estatísticas das colunas':'VertiPaq: column sizes and statistics','Comparar versões':'Compare versions','Arquivo':'File','Tamanho':'Size','Tempo de análise':'Analysis time','Nota':'Score','achados':'findings','Crítico':'Critical','Aviso':'Warning','Sugestão':'Suggestion','Por que esta nota?':'Why this score?','Nota geral':'Overall score','Barras por categoria':'Category bars','Maiores descontos':'Largest deductions','Como corrigir:':'How to fix:','nenhum achado':'no findings','de penalidades':'penalty points','DataModel descomprimido':'Decompressed DataModel','arquivos internos':'internal files','arquivos)':'files)','tabelas do modelo':'model tables','metadados':'metadata','sistema/índices de hierarquia':'system/hierarchy indexes','Só agregados: nenhum valor de linha é exibido':'Aggregates only: no row values are shown','linhas':'rows','Coluna':'Column','Tamanho':'Size','Segmentos':'Segments','Distintos':'Distinct','Nulos':'Nulls','Média':'Mean','Bytes/linha':'Bytes/row','(parcial)':'(partial)','Mostrando':'Showing','colunas (as maiores primeiro). As demais estão na exportação completa abaixo':'columns (largest first). The rest are in the full export below','Ver todas as':'View all','colunas':'columns','tabelas; as demais estão nas exportações (JSON/Markdown da CLI)':'tables; the rest are in the exports (CLI JSON/Markdown)','Média de coluna de texto = comprimento médio':'Text column mean = average length','Média de coluna de data é exibida como data':'Date column mean is shown as a date','alguma codificação não foi decodificada; passe o mouse para o motivo':'some encoding was not decoded; hover for the reason','Tamanhos incluem dicionário, segmentos e índice de hierarquia da coluna':'Sizes include the column dictionary, segments and hierarchy index','No celular, Segmentos e Bytes/linha ficam ocultos para caber sem rolagem lateral':'On mobile, Segments and Bytes/row are hidden to fit without sideways scrolling','A nota geral começa em 100 e perde pontos por achado':'The overall score starts at 100 and loses points per finding','crítico':'critical','atenção':'warning','sugestão':'suggestion','pesos ajustáveis em Configurações':'weights adjustable in Settings','Neste arquivo':'In this file','pontos, logo':'points, so','Cada barra':'Each bar','penalidades da categoria':'category penalties','demais':'remaining','achado(s)':'finding(s)','As barras medem cada categoria isolada':'The bars measure each category on its own','por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias':'which is why they sit higher than the overall score, which adds up penalties from every category','Corrigir os maiores descontos acima é o caminho mais curto para subir a nota':'Fixing the largest deductions above is the shortest path to a higher score','Resumo em texto':'Text summary','Imprimir / PDF':'Print / PDF','Copiar':'Copy','páginas':'pages','visuais':'visuals','consultas M':'M queries','medidas usadas':'measures used','agregações implícitas':'implicit aggregations','Nenhum problema encontrado nesta categoria':'No problems found in this category','Sugestão:':'Suggestion:'};
 function tr(root){if(!EN)return;document.documentElement.lang='en';document.title='PBIX Analyzer';
  var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);var n;
  while(n=w.nextNode()){var t=n.nodeValue;for(var k in DICT){if(t.indexOf(k)>=0)t=t.split(k).join(DICT[k])}n.nodeValue=t}
@@ -1757,11 +2020,11 @@ function mdEsc(v){return String(v==null?'':v).replace(/\|/g,'\\|').replace(/\s+/
 function buildMarkdown(){var out=document.getElementById('out'),cat='',arr=[];
  out.querySelectorAll('h2,.f').forEach(function(el){if(el.tagName==='H2'){cat=el.textContent.trim();return}
   var sev=el.classList.contains('c')?'critico':el.classList.contains('w')?'aviso':'sugestao';
-  var b=el.querySelector('b'),pp=el.querySelector('p');
-  arr.push({categoria:cat,severidade:sev,achado:b?b.textContent.trim():'',detalhe:pp?pp.textContent.trim():''})});
+  var b=el.querySelector('b'),pp=el.querySelector('p:not(.fix)');
+  var fx=el.querySelector('.fix');arr.push({categoria:cat,severidade:sev,achado:b?b.textContent.trim():'',detalhe:pp?pp.textContent.trim():'',fix:fx?fx.textContent.replace(/^Como corrigir:\s*/,'').trim():''})});
  var m=out.textContent.match(/(\d+)\s*\/\s*100/),meta=out.querySelector('.qk-meta b');
- var L=EN?{t:'PBIX analysis',f:'File',sc:'Score',sum:'Summary',by:'Findings by severity',sev:{critico:'Critical',aviso:'Warning',sugestao:'Suggestion'},none:'No findings at this severity.',cat:'Category',fi:'Finding',de:'Detail',gen:'Generated by PBIX Analyzer'}
- :{t:'Análise de PBIX',f:'Arquivo',sc:'Nota',sum:'Resumo',by:'Achados por severidade',sev:{critico:'Crítico',aviso:'Aviso',sugestao:'Sugestão'},none:'Nenhum achado nesta severidade.',cat:'Categoria',fi:'Achado',de:'Detalhe',gen:'Gerado pelo Analisador de PBIX'};
+ var L=EN?{t:'PBIX analysis',f:'File',sc:'Score',sum:'Summary',by:'Findings by severity',sev:{critico:'Critical',aviso:'Warning',sugestao:'Suggestion'},none:'No findings at this severity.',cat:'Category',fi:'Finding',de:'Detail',fix:'How to fix',why:'Why this score?',gen:'Generated by PBIX Analyzer'}
+ :{t:'Análise de PBIX',f:'Arquivo',sc:'Nota',sum:'Resumo',by:'Achados por severidade',sev:{critico:'Crítico',aviso:'Aviso',sugestao:'Sugestão'},none:'Nenhum achado nesta severidade.',cat:'Categoria',fi:'Achado',de:'Detalhe',fix:'Como corrigir',why:'Por que esta nota?',gen:'Gerado pelo Analisador de PBIX'};
  var counts={critico:0,aviso:0,sugestao:0};arr.forEach(function(f){counts[f.severidade]++});
  var o=['# '+L.t,'','## '+L.sum,'','- **'+L.f+':** '+mdEsc(meta?meta.textContent.trim():'—'),
   '- **'+L.sc+':** '+(m?m[1]+'/100':'—'),
@@ -1770,8 +2033,8 @@ function buildMarkdown(){var out=document.getElementById('out'),cat='',arr=[];
  ['critico','aviso','sugestao'].forEach(function(sev){o.push('### '+L.sev[sev]+' ('+counts[sev]+')','');
   var rows=arr.filter(function(f){return f.severidade===sev});
   if(!rows.length){o.push('_'+L.none+'_','');return}
-  o.push('| '+L.cat+' | '+L.fi+' | '+L.de+' |','|---|---|---|');
-  rows.forEach(function(f){o.push('| '+mdEsc(f.categoria)+' | '+mdEsc(f.achado)+' | '+mdEsc(f.detalhe)+' |')});o.push('')});
+  o.push('| '+L.cat+' | '+L.fi+' | '+L.de+' | '+L.fix+' |','|---|---|---|---|');
+  rows.forEach(function(f){o.push('| '+mdEsc(f.categoria)+' | '+mdEsc(f.achado)+' | '+mdEsc(f.detalhe)+' | '+mdEsc(f.fix||'')+' |')});o.push('')});
  o.push('---','_'+L.gen+'._','');return o.join('\n')}
 window.PBIXMarkdown=buildMarkdown;
 function enhance2(){var out=document.getElementById('out');if(!out||!out.querySelector('.qk-bar')||out.querySelector('.s5-bar'))return;
