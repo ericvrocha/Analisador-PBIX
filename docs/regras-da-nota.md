@@ -1,6 +1,6 @@
 # Regras da nota (0–100)
 
-Como o Analisador de PBIX calcula a nota, conforme o código atual de `analisador-pbix.html`. A nota é uma triagem de boas práticas: ela não garante que os números do relatório estejam corretos.
+Como o Analisador de PBIX calcula a nota, conforme o código atual de `src/analisador-pbix.html`. A nota é uma triagem de boas práticas: ela não garante que os números do relatório estejam corretos.
 
 ## Categorias
 
@@ -60,6 +60,26 @@ Quando o `.pbix` traz DataModel legível, quatro achados de Desempenho usam os t
 | Tabela dominando o tamanho do modelo | Sugestão (−2) | ≥ 70% das tabelas do modelo e total ≥ 10 MB |
 | Coluna de altíssima cardinalidade | Sugestão (−2) | distintos/linhas > 0,9, ≥ 10 mil linhas e ≥ 1 MB |
 | Coluna majoritariamente nula | Sugestão (−2) | nulos/linhas > 0,5, ≥ 10 mil linhas e ≥ 1 MB |
+
+## Regras DAX e de relacionamentos
+
+Achados de modelo e de DAX com os pesos padrão acima (sem mudança de pesos nem da fórmula):
+
+| Achado | Severidade | Quando dispara |
+|---|---|---|
+| Relacionamento bidirecional | Atenção (−6) | relacionamento com filtro nos dois sentidos (regra já existente) |
+| Relacionamento muitos-para-muitos | Atenção (−6) | cardinalidade muitos-para-muitos declarada (regra já existente) |
+| `CALCULATE` com filtro de tabela inteira | Sugestão (−2) | argumento de filtro do `CALCULATE` é a tabela inteira, em vez de coluna(s) específica(s) |
+| Iterador sobre tabela inteira | Sugestão (−2) | `SUMX`, `AVERAGEX`, `COUNTX`, `MINX` ou `MAXX` percorrendo a tabela inteira sem filtro aparente; heurística conservadora, pensada para não acusar iterador já filtrado |
+| Medida referenciando coluna de tabela sem relacionamento | Sugestão (−2) | a medida usa coluna de outra tabela e não há relacionamento entre ela e a tabela da medida; só dispara quando isso é afirmável a partir do modelo lido |
+
+## CLI: mesma nota, cobertura declarada
+
+A CLI (`cli/analisador.mjs`) aplica as mesmas regras da página, com os mesmos pesos padrão e a mesma fórmula. Como nem todo arquivo expõe tudo (por exemplo, um `.pbix` cujo DataModel não pôde ser lido), a CLI declara a cobertura da análise — o que foi lido e o que ficou de fora. A nota da CLI só é comparável à da página quando a cobertura é a mesma; com cobertura menor, faltam achados por falta de acesso, não por qualidade.
+
+## "Como corrigir" e exportações
+
+Cada achado traz uma orientação de "como corrigir" junto do problema apontado. As exportações incluem essa orientação por achado e a seção "Por que esta nota?", com a mesma conta exibida na tela (fórmula, penalidades por severidade e por categoria e maiores descontos). Exportar não muda a nota: é a mesma análise, no formato escolhido.
 
 ## Limitação conhecida
 
