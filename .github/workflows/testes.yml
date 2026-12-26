@@ -12,13 +12,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Testes de leitura do DataModel (vetores sintéticos)
+        run: |
+          python3 tests/gerar_vetores_datamodel.py /tmp/vetores-datamodel
+          node tests/teste_datamodel.mjs /tmp/vetores-datamodel
+      - name: Testes VertiPaq (vetor sintético)
+        run: |
+          python3 tests/gerar_vetores_vertipaq.py /tmp/vetores-vertipaq
+          node tests/teste_vertipaq.mjs /tmp/vetores-vertipaq
+      - name: Testes do núcleo de regras (página + CLI)
+        run: node tests/teste_regras.mjs
       - name: Instalar Playwright e Chromium
         run: |
           pip install playwright
           playwright install --with-deps chromium
-      - name: Gerar arquivos sintéticos e executar os testes
-        working-directory: repositorio_analisador_pbix/analisador-pbix/tests
+      - name: Gerar arquivos sintéticos e executar os testes no navegador
+        working-directory: tests
         run: |
           mkdir -p files
-          python gerar_arquivos_de_teste.py
-          python executar_testes.py
+          python3 gerar_arquivos_de_teste.py
+          python3 executar_testes.py
