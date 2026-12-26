@@ -48,6 +48,17 @@ O veredito exibido é “Corrigir antes de publicar”, “Publicar com ressalva
 
 Os demais critérios (quais verificações existem em cada categoria e a severidade de cada uma) estão no código-fonte, nas chamadas que registram os achados; este documento não lista um a um para não divergir do código. Pesos e limites podem ser alterados na ferramenta e ficam salvos no navegador de quem usa — portanto, notas de pessoas com configurações diferentes não são diretamente comparáveis.
 
+## Achados VertiPaq (tamanhos e estatísticas)
+
+Quando o `.pbix` traz DataModel legível, quatro achados de Desempenho usam os tamanhos e estatísticas agregadas decodificados (só agregados, sem valores de linha), com os pesos padrão acima:
+
+| Achado | Severidade | Limiar |
+|---|---|---|
+| Coluna pesada sem uso detectável | Atenção (−6) | sem uso em visuais/medidas/relacionamentos e ≥ máx(1 MB, 5% das tabelas do modelo) |
+| Tabela dominando o tamanho do modelo | Sugestão (−2) | ≥ 70% das tabelas do modelo e total ≥ 10 MB |
+| Coluna de altíssima cardinalidade | Sugestão (−2) | distintos/linhas > 0,9, ≥ 10 mil linhas e ≥ 1 MB |
+| Coluna majoritariamente nula | Sugestão (−2) | nulos/linhas > 0,5, ≥ 10 mil linhas e ≥ 1 MB |
+
 ## Limitação conhecida
 
-Num `.pbix` comum, o modelo de dados (DataModel: DAX, relacionamentos, tipos) é comprimido e não é lido; a análise completa do modelo ocorre com `.pbit` ou projeto PBIP. Sem o modelo, categorias podem ficar sem achados por falta de acesso, e não por qualidade.
+Num `.pbix` comum, o modelo de dados (DataModel) é comprimido; ele é descomprimido e lido no navegador (metadados, tamanhos VertiPaq e estatísticas agregadas). Se a leitura falhar ou passar dos tetos de segurança, a ferramenta avisa e as categorias podem ficar sem achados do modelo por falta de acesso, e não por qualidade.
