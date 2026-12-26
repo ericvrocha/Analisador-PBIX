@@ -2,7 +2,7 @@
 
 ## Não lançado
 - Exportar análise em Markdown (PT/EN).
-- DataModel: detecção do formato (ABF sem compressão, XPress9, XPress9 multithread) com contagem de chunks e tamanho descomprimido estimado no aviso; a leitura completa continua exigindo decodificador XPress9 + parser ABF.
+- DataModel do `.pbix` lido de verdade (página e CLI): XPress9 single-thread e multithread descomprimido no navegador com o decodificador MIT da Microsoft compilado para WASM embutido (CSP libera só `wasm-unsafe-eval`), parser do contêiner ABF (incl. arquivos internos em Xpress8) e leitor SQLite mínimo do `metadata.sqlitedb`. Tabelas, colunas, medidas DAX, relacionamentos e RLS alimentam as mesmas regras do `.pbit`/PBIP; valores das tabelas continuam fora. Falha de leitura degrada para o aviso com formato e motivo. Testes sintéticos de ponta a ponta em `tests/gerar_vetores_datamodel.py` + `tests/teste_datamodel.mjs`.
 
 ## v1.1.0 — 25/12/2026
 - Exportar HTML/PDF; comparar duas versões (JSON antes/depois).

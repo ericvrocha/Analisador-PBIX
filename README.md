@@ -9,6 +9,8 @@ A nota e a sugestão são uma triagem de boas práticas. Elas não garantem que 
 ## Estrutura
 
 - `src/analisador-pbix.html`: a ferramenta, em um único arquivo. Abra no navegador e arraste o arquivo a analisar.
+- `src/datamodel-core.js` + `src/xpress9-dec.wasm`: núcleo de leitura do DataModel (fonte do código injetado na página e na CLI por `tools/inline-datamodel.py`; WASM reconstruível com `tools/build-xpress9-wasm.sh`).
+- `third-party/xpress9/`: código MIT da Microsoft vendorizado (decodificador; encoder só para gerar vetores de teste).
 - `tests/gerar_arquivos_de_teste.py`: gera os arquivos sintéticos de teste (defeitos plantados, bem construídos e casos-limite).
 - `tests/executar_testes.py`: envia cada arquivo de teste à ferramenta, em um navegador (Playwright/Chromium), e grava os achados.
 - `tests/resultados_rodada2.json` e `tests/resultados_rodada3.json`: resultados registrados nas rodadas de teste.
@@ -22,6 +24,13 @@ cd tests
 mkdir -p files
 python3 gerar_arquivos_de_teste.py
 python3 executar_testes.py
+```
+
+Leitura do DataModel (vetores sintéticos de ponta a ponta, sem arquivo real):
+
+```bash
+python3 tests/gerar_vetores_datamodel.py /tmp/vetores-datamodel
+node tests/teste_datamodel.mjs /tmp/vetores-datamodel
 ```
 
 ## Dados
@@ -39,6 +48,6 @@ Todos os arquivos de teste são sintéticos, gerados por programa. Não há dado
 - **Comparar duas versões**: selecione dois JSON exportados (antes/depois) e veja nota, achados novos e resolvidos.
 - **English**: abra com `?lang=en` (alternância PT/EN na navegação). [README in English](README.en.md)
 - Novas regras: RLS (papéis sem filtro / campos pessoais sem RLS), atualização incremental, cardinalidade (sem declaração, um-para-um, muitos-para-muitos) e medidas sem pasta de exibição.
-- `DataModel` de `.pbix`: a ferramenta detecta o formato (ABF sem compressão, XPress9 ou XPress9 multithread) e, no XPress9, conta os chunks e estima o tamanho descomprimido. A leitura completa (DAX, relacionamentos, RLS) continua fora do navegador — exige decodificador XPress9 e parser do contêiner ABF; use `.pbit`/PBIP ou Tabular Editor/BPA para essa parte.
+- **Modelo do `.pbix` lido de verdade**: o `DataModel` comprimido (XPress9 single-thread e multithread, ABF sem compressão e ABF antigo com arquivos internos em Xpress8) é descomprimido no próprio navegador — decodificador XPress9 da Microsoft (MIT) compilado para WebAssembly e embutido na página — e o `metadata.sqlitedb` alimenta as mesmas regras de modelo do `.pbit`/PBIP: tabelas, colunas, medidas DAX, relacionamentos e papéis de RLS. Os valores das tabelas não são lidos. Se a leitura falhar (arquivo corrompido ou acima dos limites de segurança), a ferramenta avisa o formato detectado e o motivo, e o restante da análise segue. Ver [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 - **CLI** (Node ≥ 18, sem dependências): `node cli/analisador.mjs arquivo.pbit --json` ou `--md`.
 - Histórico: [CHANGELOG.md](CHANGELOG.md)
