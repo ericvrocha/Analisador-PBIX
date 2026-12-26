@@ -16,7 +16,9 @@
    para o aviso de formato (a análise do resto do arquivo continua). */
 const DMB=1048576;
 const DM_LIM={chunk:64*DMB,total:2048*DMB,chunks:200000,xml:64*DMB,
-  metadata:256*DMB,keep:256*DMB,rows:200000,sqlitePages:2000000,cell:64*DMB};
+  metadata:256*DMB,keep:256*DMB,rows:200000,sqlitePages:2000000,cell:64*DMB,
+  vpBytes:384*DMB,vpFile:256*DMB,vpValues:80000000,vpDict:20000000,
+  vpDistinct:4000000,vpChars:200000000,vpCols:5000};
 const DM_X9_B64='__X9_B64__';
 let dmEnginePromise=null;
 function dmEngine(){
@@ -225,7 +227,7 @@ function dmXpress8(bytes){
 async function dmExtractMetadata(dm){
   const kind=dmSignature(dm);
   if(!kind)throw new Error('assinatura do DataModel não reconhecida');
-  let header,vdEntries,totalUnc=dm.length,nChunks=0,readRange;
+  let header,vdEntries,totalUnc=dm.length,nChunks=0,readRange,groups=null;
   if(kind==='abf'){
     header=dmParseAbfHeader(dm.subarray(0,4096));
     if(header.vdOff+header.vdSize>dm.length)throw new Error('VirtualDirectory fora do ABF');
@@ -236,7 +238,8 @@ async function dmExtractMetadata(dm){
       return dm.subarray(off,off+len).slice();
     };
   }else{
-    const {groups,totalUnc:tu,nChunks:nc}=dmParseContainer(dm,kind);
+    const parsed=dmParseContainer(dm,kind);groups=parsed.groups;
+    const tu=parsed.totalUnc,nc=parsed.nChunks;
     totalUnc=tu;nChunks=nc;
     if(totalUnc<=DM_LIM.keep){           // cabe: uma passagem, stream inteiro
       const abf=new Uint8Array(totalUnc);
@@ -282,8 +285,29 @@ async function dmExtractMetadata(dm){
   if(header.applyCompression)sqlite=dmXpress8(sqlite);
   if(sqlite.length<100||dmXmlText(sqlite.subarray(0,15))!=='SQLite format 3')
     throw new Error('metadata.sqlitedb não é um SQLite válido');
+  const readFiles=async list=>{           // [{key,off,size}] -> Map key->bytes
+    const out=new Map();let total=0;
+    for(const f of list){total+=f.size;
+      if(f.size>DM_LIM.vpFile||total>DM_LIM.vpBytes)
+        throw new Error('arquivos internos do ABF acima do limite VertiPaq')}
+    if(kind==='abf'||totalUnc<=DM_LIM.keep){
+      for(const f of list)out.set(f.key,await readRange(f.off,f.size));
+    }else{                                // uma passagem só, retendo os trechos
+      const ranges=list.map(f=>({name:f.key,off:f.off,len:f.size}));
+      const kept=await dmDecompressRanges(dm,groups,ranges);
+      for(const f of list)out.set(f.key,kept.get(f.key));
+    }
+    for(const [key,bytes] of out){
+      let b=bytes;
+      if(header.errorCode)b=b.subarray(0,Math.max(0,b.length-4));
+      if(header.applyCompression)b=dmXpress8(b);
+      out.set(key,b);
+    }
+    return out;
+  };
   return{sqlite,info:{formato:kind,chunks:nChunks,totalUnc,
-    applyCompression:header.applyCompression,errorCode:header.errorCode}};
+    applyCompression:header.applyCompression,errorCode:header.errorCode},
+    abf:{header,vdEntries,logged,byStorage,readFiles}};
 }
 /* ---------- SQLite mínimo (só leitura das tabelas do catálogo) ---------- */
 function dmSqlite(bytes,wanted){
@@ -480,8 +504,526 @@ function dmBuildModel(sqlite){
     counts:{tables:tables.length,measures:nMeasures,
       relationships:relationships.length,roles:roles.length}};
 }
+/* ---------- VertiPaq: tamanhos, dicionários e valores (só agregados) ----------
+   Fase 1: arquivos internos do ABF mapeados pelo catálogo de storage
+   (StorageFile/StorageFolder/ColumnStorage/...) -> tamanho por tabela e
+   coluna, segmentos, linhas e cardinalidade do catálogo.
+   Fase 2: dicionários decodificados (hash numérico/texto com Huffman,
+   value encoding) -> distintos, min/max, comprimentos.
+   Fase 3: segmentos .idf decodificados (RLE + bit-packing, 123-style)
+   -> nulos, distintos, min/max e média ponderada por linha.
+   PRIVACIDADE: só agregados saem daqui; valores crus de linhas e textos
+   do dicionário nunca são devolvidos (texto: só comprimentos).
+   Codificação não suportada ou acima dos tetos degrada aquela coluna
+   para as estatísticas anteriores, com o motivo registrado em `nota`. */
+const dmI64=(b,o)=>{const lo=dmU32(b,o),hi=dmU32(b,o+4)|0;return hi*4294967296+lo};
+const dmF64=(b,o)=>new DataView(b.buffer,b.byteOffset+o,8).getFloat64(0,true);
+const DM_VP_WIDTH={0xaba37:1,0xaba38:2,0xaba39:3,0xaba3a:4,0xaba3b:5,0xaba3c:6,
+  0xaba3d:7,0xaba3e:8,0xaba3f:9,0xaba40:10,0xaba42:12,0xaba46:16,0xaba4b:21,
+  0xaba56:32};
+function dmParseIdfMeta(b){
+  const tag=(o,t)=>{for(let i=0;i<6;i++)if(b[o+i]!==t.charCodeAt(i))return false;return true};
+  if(b.length<20||!tag(0,'<1:CP\0'))throw new Error('idfmeta sem cabeçalho CP');
+  const nSeg=dmU64(b,6);
+  if(!nSeg||nSeg>100000)throw new Error('idfmeta com segmentos demais');
+  let pos=14;const segs=[];
+  for(let s=0;s<nSeg;s++){
+    if(pos+26>b.length||!tag(pos,'<1:CS\0'))throw new Error('idfmeta truncado (CS)');
+    pos+=6;
+    const records=dmU64(b,pos),flag=dmU64(b,pos+8),cls=dmU32(b,pos+16);pos+=20;
+    let sub=null;
+    if(cls===0xaba5a){                       // híbrido RLE + bit-packing
+      if(pos+33>b.length)throw new Error('idfmeta truncado (híbrido)');
+      sub=dmU32(b,pos);pos+=4+8+8+8+4+1;
+    }else{                                   // largura fixa
+      if(pos+8>b.length)throw new Error('idfmeta truncado (fixo)');
+      pos+=8;
+    }
+    if(pos+59>b.length||!tag(pos,'<1:SS\0'))throw new Error('idfmeta truncado (SS)');
+    pos+=6;
+    const minId=dmU32(b,pos+8),maxId=dmU32(b,pos+12),origMin=dmU32(b,pos+16);
+    const rows=dmU64(b,pos+28),hasNulls=b[pos+36]!==0;
+    pos+=53;
+    if(!tag(pos,'SS:1>\0'))throw new Error('idfmeta sem fecho SS');
+    pos+=6;
+    const hasBp=b[pos++]!==0;let countBp=0;
+    if(hasBp){
+      if(pos+28>b.length||!tag(pos,'<1:CS\0'))throw new Error('idfmeta truncado (bitpack)');
+      pos+=6;countBp=dmU64(b,pos);pos+=8+8+1;
+      if(!tag(pos,'CS:1>\0'))throw new Error('idfmeta sem fecho CS do bitpack');
+      pos+=6;
+    }
+    if(pos+6>b.length||!tag(pos,'CS:1>\0'))throw new Error('idfmeta sem fecho CS');
+    pos+=6;
+    segs.push({records,flag,cls,sub,minId,maxId,origMin,rows,hasNulls,countBp});
+  }
+  if(pos+6>b.length||!tag(pos,'CP:1>\0'))throw new Error('idfmeta sem fecho CP');
+  return segs;
+}
+/* Decodifica os data_ids de um .idf agregando por id (sem guardar linhas).
+   agg: {rows,nulls,ids:Set|null,minId,maxId,sumId} — ids vira null se o
+   conjunto passar do teto (distintos degradam, o resto continua). */
+function dmDecodeIdf(b,segs,baseId,budget,agg){
+  let pos=0;
+  const add=(id,count)=>{
+    if(!count)return;
+    agg.rows+=count;budget.values-=count;
+    if(budget.values<0)throw new Error('valores demais para decodificar (teto VertiPaq)');
+    if(id===2){agg.nulls+=count;return}      // data_id 2 = nulo reservado
+    if(id<agg.minId)agg.minId=id;
+    if(id>agg.maxId)agg.maxId=id;
+    agg.sumId+=id*count;
+    if(agg.ids){agg.ids.add(id);
+      if(agg.ids.size>DM_LIM.vpDistinct)agg.ids=null}
+    if(agg.porId){agg.porId.set(id,(agg.porId.get(id)||0)+count);
+      if(agg.porId.size>DM_LIM.vpDistinct)agg.porId=null}
+  };
+  for(const seg of segs){
+    if(pos+8>b.length)throw new Error('idf truncado (primário)');
+    const prim=dmU64(b,pos);pos+=8;
+    if(prim>100000000||pos+8*prim+8>b.length)throw new Error('idf com primário fora do arquivo');
+    const entries=[];
+    for(let i=0;i<prim;i++)entries.push([dmU32(b,pos+8*i),dmU32(b,pos+8*i+4)]);
+    pos+=8*prim;
+    const subN=dmU64(b,pos);pos+=8;
+    if(subN>100000000||pos+8*subN>b.length)throw new Error('idf com subsegmento fora do arquivo');
+    const subOff=pos;pos+=8*subN;
+    if(seg.cls!==0xaba5a)
+      throw new Error('segmento de largura fixa (classe 0x'+seg.cls.toString(16)+') não decodificado');
+    if(seg.sub===0xaba5b){                   // 123-style: ids sequenciais
+      const rows=seg.rows||seg.records;
+      if(rows>DM_LIM.vpValues)throw new Error('segmento 123 acima do teto');
+      budget.values-=rows;
+      if(budget.values<0)throw new Error('valores demais para decodificar (teto VertiPaq)');
+      agg.rows+=rows;
+      if(rows){agg.minId=Math.min(agg.minId,seg.minId);
+        agg.maxId=Math.max(agg.maxId,seg.minId+rows-1);
+        agg.sumId+=rows*seg.minId+rows*(rows-1)/2;
+        if(agg.ids){if(rows>DM_LIM.vpDistinct)agg.ids=null;
+          else for(let i=0;i<rows;i++)agg.ids.add(seg.minId+i)}
+        agg.sequencial=true}
+      continue;
+    }
+    const width=DM_VP_WIDTH[seg.sub];
+    if(!width)throw new Error('subclasse de compressão desconhecida 0x'+
+      (seg.sub>>>0).toString(16));
+    const per=Math.floor(64/width),mask=width===32?0xffffffff:(1<<width)-1;
+    if(seg.countBp>per*subN)throw new Error('bit-packing além do subsegmento');
+    let bpOff=0,segRows=0;
+    const packedAt=i=>{
+      const word=Math.floor(i/per),shift=(i%per)*width;
+      const lo=dmU32(b,subOff+8*word),hi=dmU32(b,subOff+8*word+4);
+      let v;
+      if(shift+width<=32)v=(lo>>>shift)&mask;
+      else if(shift>=32)v=(hi>>>(shift-32))&mask;
+      else v=((lo>>>shift)|(hi<<(32-shift)))>>>0&mask;
+      return (seg.hasNulls?baseId:seg.minId)+v;
+    };
+    for(const [dv,rep] of entries){
+      if(!rep)continue;
+      if((dv+bpOff)>>>0===0xffffffff){       // marcador: valores do subsegmento
+        if(bpOff+rep>seg.countBp)throw new Error('marcador bit-packing além do declarado');
+        for(let i=0;i<rep;i++)add(packedAt(bpOff+i),1);
+        bpOff+=rep;segRows+=rep;
+      }else{add(dv,rep);segRows+=rep}
+    }
+    if(bpOff!==seg.countBp)throw new Error('bit-packing consumido difere do idfmeta');
+    if(seg.rows&&segRows!==seg.rows)
+      throw new Error('linhas do segmento ('+segRows+') diferem do idfmeta ('+seg.rows+')');
+  }
+  if(pos!==b.length)throw new Error('idf com bytes sobrando após os segmentos');
+}
+/* Dicionário numérico (hash): header 28B + count u64 + elemSize u32 + valores.
+   Devolve agregados e, se couber no orçamento, o vetor p/ média ponderada. */
+function dmDictNumeric(b,budget){
+  if(b.length<40)throw new Error('dicionário numérico truncado');
+  const tipo=dmU32(b,0)|0,count=dmU64(b,28),elem=dmU32(b,36);
+  if(tipo!==0&&tipo!==1)throw new Error('tipo de dicionário numérico desconhecido');
+  if(elem!==4&&elem!==8)throw new Error('elemento de dicionário inválido');
+  if(count>DM_LIM.vpDict||40+count*elem>b.length)
+    throw new Error('dicionário numérico além do arquivo/teto');
+  budget.dict-=count;
+  if(budget.dict<0)throw new Error('dicionários demais para decodificar (teto VertiPaq)');
+  const valores=count<=2000000?new Float64Array(count):null;
+  let min=Infinity,max=-Infinity;
+  for(let i=0;i<count;i++){
+    const o=40+i*elem;
+    const v=tipo===1?(elem===8?dmF64(b,o):new DataView(b.buffer,b.byteOffset+o,4).getFloat32(0,true))
+      :(elem===8?dmI64(b,o):dmU32(b,o)|0);
+    if(valores)valores[i]=v;
+    if(v<min)min=v;if(v>max)max=v;
+  }
+  return{count,min:count?min:null,max:count?max:null,valores};
+}
+/* Huffman canônico da página comprimida (MS-XLDM 2.7.4): encodeArray de
+   128 bytes, nibble baixo = símbolo par; bits MSB-first; bytes do buffer
+   trocados em pares adjacentes. */
+function dmHuffmanLengths(ea){
+  const lens=new Uint8Array(256);
+  for(let i=0;i<128;i++){lens[2*i]=ea[i]&15;lens[2*i+1]=ea[i]>>4}
+  return lens;
+}
+function dmHuffmanDecode(buf,startBit,endBit,lens,maxSymbols){
+  const order=[];
+  for(let s=0;s<256;s++)if(lens[s])order.push([lens[s],s]);
+  order.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const rev=new Map();let code=0,prev=0;
+  for(const [l,s] of order){code<<=(l-prev);rev.set(l+':'+code,s);code++;prev=l}
+  const byteAt=i=>{const j=i^1;return j<buf.length?buf[j]:0};  // swap de pares
+  const out=[];let pos=startBit;
+  while(pos<endBit&&out.length<maxSymbols){
+    let c=0,found=-1;
+    for(let l=1;l<=15;l++){
+      if(pos>=endBit)break;
+      c=(c<<1)|((byteAt(pos>>3)>>(7-(pos&7)))&1);pos++;
+      const s=rev.get(l+':'+c);
+      if(s!==undefined){found=s;break}
+    }
+    if(found<0)throw new Error('código Huffman inválido no dicionário');
+    out.push(found);
+  }
+  return out;
+}
+/* Dicionário de texto: páginas (comprimidas Huffman ou cruas UTF-16LE) +
+   vetor de handles no fim. Devolve só comprimentos (por id e agregados). */
+function dmDictString(b,budget){
+  if(b.length<53)throw new Error('dicionário de texto truncado');
+  const count=dmU64(b,28),longest=dmU64(b,37),pageCount=dmU64(b,45);
+  if(count>DM_LIM.vpDict||pageCount>100000||longest>10000000)
+    throw new Error('dicionário de texto acima do teto');
+  budget.dict-=count;
+  if(budget.dict<0)throw new Error('dicionários demais para decodificar (teto VertiPaq)');
+  const handlesStart=b.length-12-8*count;
+  if(handlesStart<53||dmU64(b,handlesStart)!==count||dmU32(b,handlesStart+8)!==8)
+    throw new Error('vetor de handles do dicionário não fecha');
+  const handles=[];
+  for(let i=0;i<count;i++)
+    handles.push([dmU32(b,handlesStart+12+8*i),dmU32(b,handlesStart+16+8*i)]);
+  const comprimentos=count<=5000000?new Uint32Array(count):null;
+  let pos=53,seen=0,paginasComprimidas=0,minLen=Infinity,maxLen=0,sumLen=0;
+  const reg=(idx,len)=>{
+    if(comprimentos&&idx<count)comprimentos[idx]=len;
+    if(len<minLen)minLen=len;if(len>maxLen)maxLen=len;sumLen+=len;seen++;
+    budget.chars-=len;
+    if(budget.chars<0)throw new Error('texto demais para decodificar (teto VertiPaq)');
+  };
+  for(let p=0;p<pageCount;p++){
+    if(pos+30>handlesStart)throw new Error('página de dicionário truncada');
+    const startIndex=dmU64(b,pos+9),strCount=dmU64(b,pos+17);
+    const compressed=b[pos+25]!==0;
+    if(dmU32(b,pos+26)!==0xaabbccdd)throw new Error('página sem marca de início');
+    pos+=30;
+    if(startIndex+strCount>count)throw new Error('página além dos handles');
+    if(!compressed){
+      if(pos+24>handlesStart)throw new Error('página crua truncada');
+      const used=dmU64(b,pos+8),alloc=dmU64(b,pos+16);pos+=24;
+      if(alloc>DM_LIM.vpFile||pos+alloc+4>handlesStart+4)
+        throw new Error('buffer de página crua fora do arquivo');
+      let chars=0,idx=startIndex;
+      const end=pos+Math.min(alloc,used*2);
+      for(let o=pos;o+1<end;o+=2){
+        if(b[o]===0&&b[o+1]===0){reg(idx++,chars);chars=0}
+        else chars++;
+      }
+      if(idx!==startIndex+strCount)
+        throw new Error('strings da página crua não fecham com o cabeçalho');
+      pos+=alloc;
+      if(dmU32(b,pos)!==0xabcdabcd)throw new Error('página crua sem marca de fim');
+      pos+=4;
+    }else{
+      paginasComprimidas++;
+      if(pos+16>handlesStart)throw new Error('página comprimida truncada');
+      const totalBits=dmU32(b,pos),charset=dmU32(b,pos+4),alloc=dmU64(b,pos+8);
+      pos+=16;
+      const single=charset===0x000aba91;
+      if(!single&&charset!==0x000aba92)
+        throw new Error('charset Huffman desconhecido 0x'+charset.toString(16));
+      if(single)pos+=1;                      // characterSetUsed
+      if(pos+4+128+8>handlesStart)throw new Error('cabeçalho Huffman truncado');
+      pos+=4;                                // uiDecodeBits
+      const lens=dmHuffmanLengths(b.subarray(pos,pos+128));pos+=128;
+      const bufSize=dmU64(b,pos);pos+=8;
+      const bufStart=pos;
+      // O fim do buffer nem sempre é alloc/ui64BufferSize: localiza a marca
+      // de fim validando o que vem depois (próxima página ou handles).
+      let endMark=-1;
+      const from=bufStart+Math.min(alloc,bufSize,Math.ceil(totalBits/8));
+      for(let o=Math.max(bufStart,from-8);o+4<=handlesStart;o++){
+        if(dmU32(b,o)!==0xabcdabcd)continue;
+        const next=o+4;
+        if(next===handlesStart){endMark=o;break}
+        if(p+1<pageCount&&next+30<=handlesStart&&
+           dmU64(b,next+9)===startIndex+strCount&&
+           dmU32(b,next+26)===0xaabbccdd){endMark=o;break}
+      }
+      if(endMark<0)throw new Error('página comprimida sem marca de fim');
+      const buf=b.subarray(bufStart,endMark);
+      const pageHandles=[];
+      for(let i=0;i<strCount;i++){
+        const h=handles[startIndex+i];
+        if(h[1]!==p)throw new Error('handle aponta para outra página');
+        pageHandles.push([h[0],startIndex+i]);
+      }
+      pageHandles.sort((a,c)=>a[0]-c[0]);
+      for(let i=0;i<pageHandles.length;i++){
+        const [off,idx]=pageHandles[i];
+        const nextOff=i+1<pageHandles.length?pageHandles[i+1][0]
+          :(totalBits>off?totalBits:buf.length*8);
+        if(nextOff<off||off>buf.length*8)
+          throw new Error('offset de handle fora da página');
+        const syms=dmHuffmanDecode(buf,off,nextOff,lens,
+          (longest+1)*(single?1:2));
+        reg(idx,single?syms.length:Math.floor(syms.length/2));
+      }
+      pos=endMark+4;
+    }
+  }
+  if(seen!==count)throw new Error('strings decodificadas diferem do cabeçalho');
+  return{count,paginas:pageCount,paginasComprimidas,comprimentos,
+    minLen:count?minLen:null,maxLen:count?maxLen:null,
+    mediaLen:count?sumLen/count:null};
+}
+const dmSerialDate=v=>{                      // serial OLE/Excel -> ISO (UTC)
+  if(!isFinite(v))return null;
+  const ms=Math.round((v-25569)*86400000);
+  const d=new Date(ms);
+  return isNaN(d)?null:d.toISOString().slice(0,10);
+};
+/* Monta o VertiPaq a partir do catálogo de storage + arquivos do ABF.
+   Devolve null se o catálogo não tiver storage (ex.: vetores sintéticos
+   antigos); erros por coluna degradam só aquela coluna. */
+async function dmVertiPaq(sqlite,abf,info){
+  const wanted=new Set(['Table','Column','ColumnStorage','DictionaryStorage',
+    'StorageFile','StorageFolder','ColumnPartitionStorage','SegmentStorage',
+    'AttributeHierarchy','AttributeHierarchyStorage']);
+  const cat=dmSqlite(sqlite,wanted);
+  const rows=n=>cat.get(n)||[];
+  if(!rows('ColumnStorage').length||!rows('StorageFile').length)return null;
+  const byId=(list)=>new Map(list.map(r=>[r.ID,r]));
+  const colStorage=byId(rows('ColumnStorage')),
+    dictStorage=byId(rows('DictionaryStorage')),
+    storageFile=byId(rows('StorageFile')),
+    storageFolder=byId(rows('StorageFolder'));
+  const fileEntry=new Map();                 // caminho lógico -> entrada VD
+  for(const f of abf.logged){
+    const e=abf.byStorage.get(f.storage);
+    if(e)fileEntry.set(f.path.replace(/\//g,'\\').toLowerCase(),e);
+  }
+  const entryOf=storageFileId=>{
+    const sf=storageFile.get(storageFileId);
+    if(!sf||!dmStr(sf.FileName))return null;
+    const folder=storageFolder.get(sf.StorageFolderID);
+    const path=((folder&&dmStr(folder.Path))?folder.Path+'\\':'')+sf.FileName;
+    const key=path.replace(/\//g,'\\').toLowerCase();
+    if(fileEntry.has(key))return fileEntry.get(key);
+    for(const [k,e] of fileEntry)          // log traz caminho absoluto
+      if(k.endsWith('\\'+key)){fileEntry.set(key,e);return e}
+    return null;
+  };
+  const sizeOf=id=>{const e=entryOf(id);return e?e.size:0};
+  const partsByColStorage=new Map();
+  for(const cp of rows('ColumnPartitionStorage')){
+    if(!partsByColStorage.has(cp.ColumnStorageID))
+      partsByColStorage.set(cp.ColumnStorageID,[]);
+    partsByColStorage.get(cp.ColumnStorageID).push(cp);
+  }
+  const segStorage=byId(rows('SegmentStorage'));
+  const hidxByColumn=new Map();
+  const ahStorage=byId(rows('AttributeHierarchyStorage'));
+  for(const ah of rows('AttributeHierarchy')){
+    const st=ahStorage.get(ah.AttributeHierarchyStorageID);
+    if(st&&st.StorageFileID)hidxByColumn.set(ah.ColumnID,st.StorageFileID);
+  }
+  const tablesById=new Map(),tables=[];
+  for(const t of rows('Table')){
+    if((t.SystemFlags|0)&1)continue;
+    const name=dmStr(t.Name);if(!name)continue;
+    const table={nome:name,oculta:!!t.IsHidden,bytes:0,linhas:0,colunas:[]};
+    tablesById.set(t.ID,table);tables.push(table);
+  }
+  const budget={values:DM_LIM.vpValues,dict:DM_LIM.vpDict,chars:DM_LIM.vpChars};
+  const toRead=[];                           // arquivos a ler numa passagem
+  const jobs=[];
+  let nCols=0;
+  for(const c of rows('Column')){
+    const table=tablesById.get(c.TableID);
+    const name=dmStr(c.ExplicitName)||dmStr(c.InferredName);
+    if(!table||!name)continue;
+    if(++nCols>DM_LIM.vpCols)break;
+    const cs=colStorage.get(c.ColumnStorageID);
+    const dt=c.ExplicitDataType&&c.ExplicitDataType!==1?c.ExplicitDataType:c.InferredDataType;
+    const col={nome:name,tipo:DM_DATATYPE[dt]||'',
+      rowNumber:c.Type===3,bytes:0,bytesDicionario:0,bytesSegmentos:0,
+      bytesIndice:0,segmentos:0,linhas:null,distintos:null,nulos:null,
+      min:null,max:null,media:null,comprimentoMedio:null,
+      codificacao:null,nota:null};
+    table.colunas.push(col);
+    if(!cs){col.nota='sem storage no catálogo';continue}
+    const ds=dictStorage.get(cs.DictionaryStorageID);
+    const parts=partsByColStorage.get(cs.ID)||[];
+    col.linhas=typeof cs.Statistics_RowCount==='number'?cs.Statistics_RowCount:null;
+    col.distintos=typeof cs.Statistics_DistinctStates==='number'
+      ?cs.Statistics_DistinctStates:null;
+    if(ds&&ds.Type===1&&ds.StorageFileID){
+      col.bytesDicionario=sizeOf(ds.StorageFileID);
+      col.codificacao='hash';
+      const e=entryOf(ds.StorageFileID);
+      if(e)toRead.push({key:'dict:'+c.ID,off:e.off,size:e.size});
+    }else if(ds&&ds.Type===2)col.codificacao='value';
+    else col.codificacao='sem dicionário';
+    for(const cp of parts){
+      col.bytesSegmentos+=sizeOf(cp.StorageFileID);
+      const ss=segStorage.get(cp.SegmentStorageID);
+      if(ss){col.segmentos+=ss.SegmentCount||0;
+        col.bytesSegmentos+=sizeOf(ss.StorageFileID);
+        const em=entryOf(ss.StorageFileID),ei=entryOf(cp.StorageFileID);
+        if(em&&ei){
+          toRead.push({key:'meta:'+cp.ID,off:em.off,size:em.size});
+          toRead.push({key:'idf:'+cp.ID,off:ei.off,size:ei.size});
+        }
+      }
+    }
+    const hidx=hidxByColumn.get(c.ID);
+    if(hidx)col.bytesIndice=sizeOf(hidx);
+    col.bytes=col.bytesDicionario+col.bytesSegmentos+col.bytesIndice;
+    table.bytes+=col.bytes;
+    if(col.linhas!==null)table.linhas=Math.max(table.linhas,col.linhas);
+    jobs.push({c,cs,ds,col,parts,dt});
+  }
+  let files=new Map(),leituraNota=null;
+  try{files=await abf.readFiles(toRead)}
+  catch(e){leituraNota='arquivos internos não lidos: '+String(e&&e.message||e).slice(0,140)}
+  for(const {c,cs,ds,col,parts,dt} of jobs){
+    try{
+      let dict=null;
+      if(col.codificacao==='hash'&&files.has('dict:'+c.ID)){
+        const b=files.get('dict:'+c.ID);
+        const tipo=dmU32(b,0)|0;
+        if(tipo===2){dict=dmDictString(b,budget);col.dicionario={
+          distintos:dict.count,paginas:dict.paginas,
+          paginasComprimidas:dict.paginasComprimidas,
+          comprimentoMin:dict.minLen,comprimentoMax:dict.maxLen,
+          comprimentoMedio:dict.mediaLen}}
+        else{dict=dmDictNumeric(b,budget);col.dicionario={
+          distintos:dict.count,min:dict.min,max:dict.max}}
+        if(dict.count!==null&&col.distintos!==null&&
+           Math.abs(dict.count-col.distintos)>1&&col.distintos>dict.count)
+          col.nota='distintos do catálogo incluem o estado nulo';
+      }
+      // Fase 3: segmentos
+      const baseId=typeof cs.Statistics_OriginalMinSegmentDataID==='number'
+        ?cs.Statistics_OriginalMinSegmentDataID:2;
+      const agg={rows:0,nulls:0,ids:new Set(),porId:new Map(),
+        minId:Infinity,maxId:-Infinity,sumId:0,sequencial:false};
+      let decoded=false,segNota=null;
+      for(const cp of parts){
+        const metaB=files.get('meta:'+cp.ID),idfB=files.get('idf:'+cp.ID);
+        if(!metaB||!idfB){segNota='segmento fora do ABF';continue}
+        try{dmDecodeIdf(idfB,dmParseIdfMeta(metaB),baseId,budget,agg);decoded=true}
+        catch(e){segNota=String(e&&e.message||e).slice(0,140)}
+      }
+      if(decoded&&agg.rows){
+        col.linhas=agg.rows;
+        col.nulos=agg.nulls;
+        if(agg.ids)col.distintos=agg.ids.size;
+        else if(col.distintos!==null&&agg.nulls)col.distintos=Math.max(0,col.distintos-1);
+        const valorDeId=id=>{
+          if(col.codificacao==='value'&&ds){
+            if(!(ds.Magnitude>=1))return null;   // magnitude <1: ambíguo, degrada
+            return (id+ds.BaseId)/ds.Magnitude;
+          }
+          if(dict&&dict.valores){
+            const v=dict.valores[id-3];
+            return v===undefined?null:v;
+          }
+          return null;
+        };
+        const numerico=['int64','double','decimal','boolean','dateTime'].includes(col.tipo);
+        if(numerico&&agg.minId!==Infinity){
+          const naoNulos=agg.rows-agg.nulls;
+          if(col.codificacao==='value'&&ds){
+            if(ds.Magnitude>=1){           // linear: extremos vêm dos ids
+              col.min=(agg.minId+ds.BaseId)/ds.Magnitude;
+              col.max=(agg.maxId+ds.BaseId)/ds.Magnitude;
+              if(naoNulos>0)col.media=(agg.sumId/naoNulos+ds.BaseId)/ds.Magnitude;
+            }else col.nota='value encoding com magnitude < 1: min/max/média não exibidos';
+          }else if(dict&&dict.valores&&agg.porId){
+            // dicionário não é ordenado: extremos e média pelos ids presentes
+            let soma=0,ok=true;
+            for(const [id,n] of agg.porId){
+              const v=dict.valores[id-3];
+              if(v===undefined){ok=false;break}
+              soma+=v*n;
+              if(col.min===null||v<col.min)col.min=v;
+              if(col.max===null||v>col.max)col.max=v;
+            }
+            if(ok&&naoNulos>0)col.media=soma/naoNulos;
+            else{col.min=dict.min;col.max=dict.max}
+          }else if(dict&&dict.min!==undefined){
+            col.min=dict.min;col.max=dict.max;
+          }
+          if(col.tipo==='dateTime'&&col.min!==null){
+            col.minData=dmSerialDate(col.min);col.maxData=dmSerialDate(col.max);
+          }
+        }
+        if(col.tipo==='string'&&dict&&dict.comprimentos&&agg.porId){
+          let soma=0,n=0;
+          for(const [id,cnt] of agg.porId){
+            const len=dict.comprimentos[id-3];
+            if(len===undefined)continue;
+            soma+=len*cnt;n+=cnt;
+          }
+          if(n)col.comprimentoMedio=soma/n;
+        }
+        if(segNota)col.nota=(col.nota?col.nota+'; ':'')+'parte dos segmentos: '+segNota;
+      }else if(segNota&&parts.length){
+        col.nota=(col.nota?col.nota+'; ':'')+'valores não decodificados: '+segNota;
+        // fase 2 ainda vale: min/max do dicionário/value encoding
+        if(dict&&dict.min!==undefined&&dict.min!==null){
+          col.min=dict.min;col.max=dict.max;
+          if(col.tipo==='dateTime'){
+            col.minData=dmSerialDate(col.min);col.maxData=dmSerialDate(col.max);
+          }
+        }else if(col.codificacao==='value'&&ds&&ds.Magnitude>=1&&
+                 typeof cs.Statistics_MinDataID==='number'){
+          col.min=(cs.Statistics_MinDataID+ds.BaseId)/ds.Magnitude;
+          col.max=(cs.Statistics_MaxDataID+ds.BaseId)/ds.Magnitude;
+        }
+      }
+      if(col.linhas)col.bytesPorLinha=col.bytes/col.linhas;
+      const bruto=col.linhas?(col.tipo==='string'
+        ?col.linhas*((col.comprimentoMedio||(dict&&dict.mediaLen)||0)*2+2)
+        :col.linhas*8):0;
+      if(bruto>0)col.taxaCompressao=col.bytes/bruto;
+    }catch(e){
+      col.nota=(col.nota?col.nota+'; ':'')+
+        'estatísticas degradadas: '+String(e&&e.message||e).slice(0,140);
+    }
+  }
+  tables.sort((a,b)=>b.bytes-a.bytes);
+  for(const t of tables)t.colunas.sort((a,b)=>b.bytes-a.bytes);
+  const bytesTabelas=tables.reduce((a,t)=>a+t.bytes,0);
+  const bytesArquivos=abf.logged.reduce((a,f)=>a+((abf.byStorage.get(f.storage)||{}).size||0),0);
+  const metaEntry=abf.logged.find(f=>/(^|[\\/])metadata\.sqlitedb$/i.test(f.path));
+  const bytesMetadata=metaEntry?(abf.byStorage.get(metaEntry.storage)||{}).size||0:0;
+  return{
+    totalDescomprimido:info.totalUnc,
+    bytesArquivosInternos:bytesArquivos,
+    bytesTabelasUsuario:bytesTabelas,
+    bytesMetadata,
+    bytesSistemaEIndices:Math.max(0,bytesArquivos-bytesTabelas-bytesMetadata),
+    arquivosInternos:abf.logged.length,
+    tabelas:tables,
+    nota:leituraNota,
+  };
+}
 async function dmReadModel(dm){
-  const {sqlite,info}=await dmExtractMetadata(dm);
+  const {sqlite,info,abf}=await dmExtractMetadata(dm);
   const {model,counts}=dmBuildModel(sqlite);
-  return{model,info:{...info,...counts}};
+  let vertipaq=null,vertipaqNota=null;
+  try{vertipaq=await dmVertiPaq(sqlite,abf,info)}
+  catch(e){vertipaqNota=String(e&&e.message||e).slice(0,160)}
+  return{model,vertipaq,info:{...info,...counts,
+    ...(vertipaq?{vertipaqBytes:vertipaq.bytesTabelasUsuario}:{}),
+    ...(vertipaqNota?{vertipaqNota}:{})}};
 }
