@@ -9,7 +9,7 @@ const dir = process.argv[2] || '/tmp/vetores-vertipaq';
 const cli = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'cli', 'analisador.mjs');
 let falhas = 0;
 const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FALHA') + ' ' + msg); if (!cond) falhas++; };
-const perto = (a, b) => a !== null && a !== undefined && Math.abs(a - b) < 1e-9;
+const perto = (a, b) => a !== null && a !== undefined && Math.abs(a - b) < 1e-3 // JSON da CLI arredonda a 4 casas (v1.2.0);
 
 const out = JSON.parse(execFileSync('node', [cli, path.join(dir, 'vertipaq.pbix')], { encoding: 'utf8' }));
 const vp = out.vertipaq;
