@@ -4,17 +4,17 @@ Resultado de rodar o botão **“Ver exemplo”** da [demonstração](https://er
 
 ## Resumo
 
-- **Nota geral: 28/100** — Precisa de atenção
+- **Nota geral: 20/100** — Precisa de atenção (100 − 80 de penalidades; ver “Por que esta nota?” na ferramenta)
 - **Veredito:** Corrigir antes de publicar
-- Achados: 13 (1 crítico, 9 de atenção, 3 sugestões)
-- Arquivo: `exemplo.pbix` (sintético, gerado pela ferramenta)
+- Achados: 15 (1 crítico, 11 de atenção, 3 sugestões)
+- Arquivo: `exemplo.pbit` (sintético, gerado pela ferramenta)
 
-| Categoria | Nota | Achados |
-|---|---|---|
-| Design do relatório | 65 | 3 de atenção, 2 sugestões |
-| Desempenho | 81 | 2 de atenção |
-| Power Query | 71 | 3 de atenção |
-| Acessibilidade | 90 | 1 de atenção |
-| Governança | 78 | 1 crítico, 1 sugestão |
+| Categoria | Nota | Penalidades |
+|---|---:|---:|
+| Design do relatório | 65 | 22 |
+| Desempenho | 81 | 12 |
+| Power Query | 71 | 18 |
+| Acessibilidade | 90 | 6 |
+| Governança | 65 | 22 |
 
-A tela de resultado da demonstração mostra cada achado com título, explicação, recomendação e a ilustração “antes e depois” do layout. Na ferramenta, o botão “Copiar resumo (Markdown)” gera este resumo automaticamente para qualquer arquivo analisado.
+A tela de resultado da demonstração mostra cada achado com título, explicação, “Como corrigir” e a ilustração “antes e depois” do layout. As exportações (Markdown, HTML/PDF, JSON/CSV) levam a explicação da nota e o “Como corrigir” de cada achado.
