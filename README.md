@@ -39,6 +39,6 @@ Todos os arquivos de teste são sintéticos, gerados por programa. Não há dado
 - **Comparar duas versões**: selecione dois JSON exportados (antes/depois) e veja nota, achados novos e resolvidos.
 - **English**: abra com `?lang=en` (alternância PT/EN na navegação). [README in English](README.en.md)
 - Novas regras: RLS (papéis sem filtro / campos pessoais sem RLS), atualização incremental, cardinalidade (sem declaração, um-para-um, muitos-para-muitos) e medidas sem pasta de exibição.
-- `DataModel` comprimido de `.pbix` continua ilegível no navegador: a ferramenta avisa e indica `.pbit`/PBIP ou Tabular Editor/BPA.
+- `DataModel` de `.pbix`: a ferramenta detecta o formato (ABF sem compressão, XPress9 ou XPress9 multithread) e, no XPress9, conta os chunks e estima o tamanho descomprimido. A leitura completa (DAX, relacionamentos, RLS) continua fora do navegador — exige decodificador XPress9 e parser do contêiner ABF; use `.pbit`/PBIP ou Tabular Editor/BPA para essa parte.
 - **CLI** (Node ≥ 18, sem dependências): `node cli/analisador.mjs arquivo.pbit --json` ou `--md`.
 - Histórico: [CHANGELOG.md](CHANGELOG.md)

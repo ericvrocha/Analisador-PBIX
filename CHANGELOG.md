@@ -2,6 +2,7 @@
 
 ## Não lançado
 - Exportar análise em Markdown (PT/EN).
+- DataModel: detecção do formato (ABF sem compressão, XPress9, XPress9 multithread) com contagem de chunks e tamanho descomprimido estimado no aviso; a leitura completa continua exigindo decodificador XPress9 + parser ABF.
 
 ## v1.1.0 — 25/12/2026
 - Exportar HTML/PDF; comparar duas versões (JSON antes/depois).

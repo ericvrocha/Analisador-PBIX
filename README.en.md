@@ -12,7 +12,7 @@ The score is a best-practice triage. It does not guarantee that the report numbe
 - Export the analysis as **HTML**, **PDF** (print) or **Markdown**, plus JSON/CSV.
 - **Compare two versions**: pick two exported JSON files (before/after) to see score change, new and resolved findings.
 - Rules for RLS roles, incremental refresh, relationship cardinality and measures without display folders.
-- Compressed `DataModel` in `.pbix` cannot be read in the browser; the tool warns and suggests `.pbit`/PBIP or Tabular Editor/BPA.
+- `DataModel` in `.pbix`: the tool detects the format (uncompressed ABF, XPress9, or multithreaded XPress9) and, for XPress9, counts chunks and estimates the uncompressed size. Full reading (DAX, relationships, RLS) still happens outside the browser — it requires an XPress9 decoder and an ABF container parser; use `.pbit`/PBIP or Tabular Editor/BPA for that part.
 - **CLI** (Node ≥ 18, no dependencies): `node cli/analisador.mjs file.pbit --json` or `--md`.
 
 ## Structure
