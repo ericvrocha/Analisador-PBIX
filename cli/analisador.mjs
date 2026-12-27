@@ -1448,7 +1448,7 @@ function rgNota(achados,pen){
   const nota=Math.max(0,Math.round(100-tot));
   const categorias=RG_CATS.map(c=>{
     const fs=achados.filter(f=>f.c===c),v=fs.reduce((a,f)=>a+(pen[f.s]||0),0);
-    return{categoria:c,penalidades:v,nota:Math.max(0,Math.round(100-1.6*v)),achados:fs};
+    return{categoria:c,penalidades:v,nota:Math.max(0,Math.round(100-3*v)),achados:fs};
   });
   const contagens={c:achados.filter(f=>f.s==='c').length,w:achados.filter(f=>f.s==='w').length,i:achados.filter(f=>f.s==='i').length};
   const maiores=[...achados].sort((a,b)=>(pen[b.s]||0)-(pen[a.s]||0)).slice(0,8);
@@ -1464,9 +1464,9 @@ function rgExplicarNotaTexto(achados,pen,lang){
   L.push(en
     ?`The overall score starts at 100 and loses points per finding: critical −${e.pesos.critico}, warning −${e.pesos.atencao}, suggestion −${e.pesos.sugestao}. In this file: ${e.contagens.c} critical × ${e.pesos.critico} + ${e.contagens.w} warning(s) × ${e.pesos.atencao} + ${e.contagens.i} suggestion(s) × ${e.pesos.sugestao} = ${e.totalPenalidades} points, so 100 − ${e.totalPenalidades} = ${e.nota}.`
     :`A nota geral começa em 100 e perde pontos por achado: crítico −${e.pesos.critico}, atenção −${e.pesos.atencao}, sugestão −${e.pesos.sugestao} (pesos ajustáveis em Configurações). Neste arquivo: ${e.contagens.c} crítico(s) × ${e.pesos.critico} + ${e.contagens.w} de atenção × ${e.pesos.atencao} + ${e.contagens.i} sugestão(ões) × ${e.pesos.sugestao} = ${e.totalPenalidades} pontos, logo 100 − ${e.totalPenalidades} = ${e.nota}.`);
-  L.push(en?'Each bar: 100 − 1.6 × category penalties.':'Cada barra: 100 − 1,6 × penalidades da categoria.');
+  L.push(en?'Each bar: 100 − 3 × category penalties.':'Cada barra: 100 − 3 × penalidades da categoria.');
   for(const c of e.categorias){
-    L.push('- '+(en?catEn[c.categoria]:c.categoria)+': '+c.nota+' = 100 − '+(en?'1.6':'1,6')+' × '+c.penalidades+
+    L.push('- '+(en?catEn[c.categoria]:c.categoria)+': '+c.nota+' = 100 − '+'3'+' × '+c.penalidades+
       (c.achados.length?' — '+c.achados.map(f=>'−'+(pen?pen[f.s]:{c:12,w:6,i:2}[f.s])+' '+f.t).join('; '):(en?' — no findings':' — nenhum achado')));
   }
   if(e.maiores.length){
@@ -1475,8 +1475,8 @@ function rgExplicarNotaTexto(achados,pen,lang){
     if(e.restoPenalidades>0)L.push('- −'+e.restoPenalidades+(en?' · remaining ':' · demais ')+e.restoAchados+(en?' finding(s)':' achado(s)'));
   }
   L.push(en
-    ?'The bars measure each category on its own (100 − 1.6 × category penalties), which is why they sit higher than the overall score, which adds up penalties from every category. Fixing the largest deductions above is the shortest path to a higher score.'
-    :'As barras medem cada categoria isolada (100 − 1,6 × penalidades da categoria), por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias. Corrigir os maiores descontos acima é o caminho mais curto para subir a nota.');
+    ?'The bars measure each category on its own (100 − 3 × category penalties), which is why they sit higher than the overall score, which adds up penalties from every category. Fixing the largest deductions above is the shortest path to a higher score.'
+    :'As barras medem cada categoria isolada (100 − 3 × penalidades da categoria), por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias. Corrigir os maiores descontos acima é o caminho mais curto para subir a nota.');
   return{explicacao:e,linhas:L};
 }
 /* Média de coluna de data: serial Excel -> ISO (só exibição). */
