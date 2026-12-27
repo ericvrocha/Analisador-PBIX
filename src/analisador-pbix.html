@@ -1698,7 +1698,7 @@ function rgNota(achados,pen){
   const nota=Math.max(0,Math.round(100-tot));
   const categorias=RG_CATS.map(c=>{
     const fs=achados.filter(f=>f.c===c),v=fs.reduce((a,f)=>a+(pen[f.s]||0),0);
-    return{categoria:c,penalidades:v,nota:Math.max(0,Math.round(100-1.6*v)),achados:fs};
+    return{categoria:c,penalidades:v,nota:Math.max(0,Math.round(100-3*v)),achados:fs};
   });
   const contagens={c:achados.filter(f=>f.s==='c').length,w:achados.filter(f=>f.s==='w').length,i:achados.filter(f=>f.s==='i').length};
   const maiores=[...achados].sort((a,b)=>(pen[b.s]||0)-(pen[a.s]||0)).slice(0,8);
@@ -1714,9 +1714,9 @@ function rgExplicarNotaTexto(achados,pen,lang){
   L.push(en
     ?`The overall score starts at 100 and loses points per finding: critical −${e.pesos.critico}, warning −${e.pesos.atencao}, suggestion −${e.pesos.sugestao}. In this file: ${e.contagens.c} critical × ${e.pesos.critico} + ${e.contagens.w} warning(s) × ${e.pesos.atencao} + ${e.contagens.i} suggestion(s) × ${e.pesos.sugestao} = ${e.totalPenalidades} points, so 100 − ${e.totalPenalidades} = ${e.nota}.`
     :`A nota geral começa em 100 e perde pontos por achado: crítico −${e.pesos.critico}, atenção −${e.pesos.atencao}, sugestão −${e.pesos.sugestao} (pesos ajustáveis em Configurações). Neste arquivo: ${e.contagens.c} crítico(s) × ${e.pesos.critico} + ${e.contagens.w} de atenção × ${e.pesos.atencao} + ${e.contagens.i} sugestão(ões) × ${e.pesos.sugestao} = ${e.totalPenalidades} pontos, logo 100 − ${e.totalPenalidades} = ${e.nota}.`);
-  L.push(en?'Each bar: 100 − 1.6 × category penalties.':'Cada barra: 100 − 1,6 × penalidades da categoria.');
+  L.push(en?'Each bar: 100 − 3 × category penalties.':'Cada barra: 100 − 3 × penalidades da categoria.');
   for(const c of e.categorias){
-    L.push('- '+(en?catEn[c.categoria]:c.categoria)+': '+c.nota+' = 100 − '+(en?'1.6':'1,6')+' × '+c.penalidades+
+    L.push('- '+(en?catEn[c.categoria]:c.categoria)+': '+c.nota+' = 100 − '+'3'+' × '+c.penalidades+
       (c.achados.length?' — '+c.achados.map(f=>'−'+(pen?pen[f.s]:{c:12,w:6,i:2}[f.s])+' '+f.t).join('; '):(en?' — no findings':' — nenhum achado')));
   }
   if(e.maiores.length){
@@ -1725,8 +1725,8 @@ function rgExplicarNotaTexto(achados,pen,lang){
     if(e.restoPenalidades>0)L.push('- −'+e.restoPenalidades+(en?' · remaining ':' · demais ')+e.restoAchados+(en?' finding(s)':' achado(s)'));
   }
   L.push(en
-    ?'The bars measure each category on its own (100 − 1.6 × category penalties), which is why they sit higher than the overall score, which adds up penalties from every category. Fixing the largest deductions above is the shortest path to a higher score.'
-    :'As barras medem cada categoria isolada (100 − 1,6 × penalidades da categoria), por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias. Corrigir os maiores descontos acima é o caminho mais curto para subir a nota.');
+    ?'The bars measure each category on its own (100 − 3 × category penalties), which is why they sit higher than the overall score, which adds up penalties from every category. Fixing the largest deductions above is the shortest path to a higher score.'
+    :'As barras medem cada categoria isolada (100 − 3 × penalidades da categoria), por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias. Corrigir os maiores descontos acima é o caminho mais curto para subir a nota.');
   return{explicacao:e,linhas:L};
 }
 /* Média de coluna de data: serial Excel -> ISO (só exibição). */
@@ -1834,7 +1834,7 @@ function todo(p,b){const t=[];
   return '<ol class="todo">'+t.map(x=>'<li>'+E(x)+'</li>').join('')+'</ol>'}
 function render(file,pages,types,s){
   const pen={c:CF.pc,w:CF.pw,i:CF.pi},cs={};CATS.forEach(c=>cs[c]=100);let sc=100;
-  F.forEach(f=>{sc-=pen[f.s];cs[f.c]-=pen[f.s]*1.6});sc=Math.max(0,Math.round(sc));
+  F.forEach(f=>{sc-=pen[f.s];cs[f.c]-=pen[f.s]*3});sc=Math.max(0,Math.round(sc));
   const lab=sc>=85?'Excelente':sc>=70?'Bom':sc>=50?'Regular':'Precisa de atenção',k=sc>=70?'var(--ok)':sc>=50?'var(--w)':'var(--c)';
   const sev={c:'Crítico',w:'Atenção',i:'Sugestão'};
   const nc=F.filter(f=>f.s==='c').length,nw=F.filter(f=>f.s==='w').length,
@@ -1854,11 +1854,11 @@ function render(file,pages,types,s){
     <div style="font-weight:600;margin-bottom:2px">Nota geral</div>
     <div style="padding-left:14px">A nota geral começa em 100 e perde pontos por achado: crítico −${I(pen.c)}, atenção −${I(pen.w)}, sugestão −${I(pen.i)} (pesos ajustáveis em Configurações). Neste arquivo: ${I(nc)} crítico(s) × ${I(pen.c)} + ${I(nw)} de atenção × ${I(pen.w)} + ${I(ni)} sugestão(ões) × ${I(pen.i)} = <b>${I(tot)} pontos</b>, logo 100 − ${I(tot)} = <b>${I(sc)}</b>.</div>
     <div style="font-weight:600;margin:12px 0 2px">Barras por categoria</div>
-    <div style="padding-left:14px;color:var(--mu)">Cada barra: 100 − 1,6 × penalidades da categoria.</div>
-    ${CATS.map(c=>{const fs=F.filter(f=>f.c===c),v=fs.reduce((a,f)=>a+pen[f.s],0),nota=Math.max(0,Math.round(100-1.6*v));
-      return `<div style="padding-left:14px;margin-top:8px"><b>${E(c)}: ${I(nota)}</b> <span style="color:var(--mu)">= 100 − 1,6 × ${I(v)}</span>${fs.length?`<ul style="margin:2px 0 0;padding-left:22px">${fs.map(f=>`<li>−${I(pen[f.s])} · ${E(f.t)}</li>`).join('')}</ul>`:'<div style="padding-left:22px;color:var(--mu)">nenhum achado</div>'}</div>`}).join('')}
+    <div style="padding-left:14px;color:var(--mu)">Cada barra: 100 − 3 × penalidades da categoria.</div>
+    ${CATS.map(c=>{const fs=F.filter(f=>f.c===c),v=fs.reduce((a,f)=>a+pen[f.s],0),nota=Math.max(0,Math.round(100-3*v));
+      return `<div style="padding-left:14px;margin-top:8px"><b>${E(c)}: ${I(nota)}</b> <span style="color:var(--mu)">= 100 − 3 × ${I(v)}</span>${fs.length?`<ul style="margin:2px 0 0;padding-left:22px">${fs.map(f=>`<li>−${I(pen[f.s])} · ${E(f.t)}</li>`).join('')}</ul>`:'<div style="padding-left:22px;color:var(--mu)">nenhum achado</div>'}</div>`}).join('')}
     ${topF.length?`<div style="font-weight:600;margin:12px 0 2px">Maiores descontos</div><ul style="margin:2px 0 0;padding-left:36px">${topF.map(f=>`<li>−${I(pen[f.s])} · ${E(sev[f.s])} (${E(f.c)}): ${E(f.t)}</li>`).join('')}${resto>0?`<li>−${I(resto)} · demais ${I(F.length-topF.length)} achado(s)</li>`:''}</ul>`:''}
-    <div style="margin-top:12px;color:var(--mu)">As barras medem cada categoria isolada (100 − 1,6 × penalidades da categoria), por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias. Corrigir os maiores descontos acima é o caminho mais curto para subir a nota.</div>
+    <div style="margin-top:12px;color:var(--mu)">As barras medem cada categoria isolada (100 − 3 × penalidades da categoria), por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias. Corrigir os maiores descontos acima é o caminho mais curto para subir a nota.</div>
     </div></details>`})()}</div>`;
   CATS.forEach(c=>{const fs=F.filter(f=>f.c===c).sort((a,b)=>'cwi'.indexOf(a.s)-'cwi'.indexOf(b.s));
     h+=`<h2>${E(c)}</h2>`+(fs.length?fs.map(f=>`<div class="f ${E(f.s)}"><span class="tag">${E(sev[f.s])}</span><b>${E(f.t)}</b><p>${E(f.d)}</p>${f.fix?`<p class="fix"><b>Como corrigir:</b> ${E(f.fix)}</p>`:''}</div>`).join(''):'<div class="ok">✓ Nenhum problema encontrado nesta categoria.</div>')});
