@@ -70,3 +70,8 @@ Todos os arquivos de teste são sintéticos, gerados por programa. Não há dado
 - **Modelo do `.pbix` lido de verdade**: o `DataModel` comprimido (XPress9 single-thread e multithread, ABF sem compressão e ABF antigo com arquivos internos em Xpress8) é descomprimido no próprio navegador — decodificador XPress9 da Microsoft (MIT) compilado para WebAssembly e embutido na página — e o `metadata.sqlitedb` alimenta as mesmas regras de modelo do `.pbit`/PBIP: tabelas, colunas, medidas DAX, relacionamentos e papéis de RLS. Além dos metadados, são lidos os **tamanhos VertiPaq** (por tabela e coluna, incluindo dicionário, segmentos e índice de hierarquia) e **estatísticas agregadas** das colunas — distintos, nulos, min/max, média e comprimento médio de texto — decodificando dicionários (hash numérico/texto com Huffman, value encoding) e segmentos (RLE + bit-packing, 123-style) no próprio navegador. **Nenhum valor cru de linha é exibido ou exportado**; de texto, só comprimentos. Codificações não suportadas (ex.: segmento de largura fixa, value encoding com magnitude < 1) degradam só aquela coluna, com o motivo indicado, e tetos de segurança limitam valores/dicionários decodificados em modelos grandes. Se a leitura falhar (arquivo corrompido ou acima dos limites de segurança), a ferramenta avisa o formato detectado e o motivo, e o restante da análise segue. Ver [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 - **CLI** (Node ≥ 18, sem dependências): `node cli/analisador.mjs arquivo.pbit --json` ou `--md`.
 - Histórico: [CHANGELOG.md](CHANGELOG.md)
+
+## Agent skill
+
+Prefer an AI agent to run the audit for you? Get the Power BI Report Audit skill: https://skillhq.dev/skills/ericvrocha/power-bi-audit
+
