@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.3.2 — 29/12/2026
+- Menu alinhado: marca em linha própria, links/Tema/idioma na mesma altura e no mesmo eixo dos botões, respiro uniforme entre os itens da barra lateral e, no celular, menu aberto em duas colunas com botões centralizados. Só CSS do cabeçalho; sem mudança de funcionalidade, regras ou nota do exemplo.
+
 ## v1.3.1 — 29/12/2026
 - Visual alinhado ao portfólio: mesma paleta (fundo, painéis, amarelo #e8bd2a com hover), botões no mesmo padrão (raio 9px, altura mínima 47px, primário amarelo e secundário fantasma), tipografia, sombras e tema escuro como padrão (claro quando o sistema prefere claro; escolha salva no navegador vence). Sem mudança de funcionalidade, regras ou nota do exemplo.
 
