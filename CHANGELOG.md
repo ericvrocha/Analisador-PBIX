@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.3.4 — 29/12/2026
+- Correção no celular: o seletor PT|EN não aparecia com o menu fechado, porque a regra mobile que esconde os botões do menu também atingia os botões de idioma. Agora PT|EN fica sempre visível e tocável no topo, ao lado do Tema, como no portfólio. Só CSS; sem mudança de funcionalidade, regras ou nota do exemplo.
+
 ## v1.3.3 — 29/12/2026
 - Seletor de idioma igual ao do portfólio: controle segmentado PT|EN no menu (antes do botão Tema), com estado ativo (aria-pressed) e troca via ?lang=pt/en preservando os demais parâmetros. Antes era um link único "EN"/"PT" sem estado. Sem mudança de regras, traduções ou nota do exemplo.
 
