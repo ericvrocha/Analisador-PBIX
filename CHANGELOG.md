@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.3.3 — 29/12/2026
+- Seletor de idioma igual ao do portfólio: controle segmentado PT|EN no menu (antes do botão Tema), com estado ativo (aria-pressed) e troca via ?lang=pt/en preservando os demais parâmetros. Antes era um link único "EN"/"PT" sem estado. Sem mudança de regras, traduções ou nota do exemplo.
+
 ## v1.3.2 — 29/12/2026
 - Menu alinhado: marca em linha própria, links/Tema/idioma na mesma altura e no mesmo eixo dos botões, respiro uniforme entre os itens da barra lateral e, no celular, menu aberto em duas colunas com botões centralizados. Só CSS do cabeçalho; sem mudança de funcionalidade, regras ou nota do exemplo.
 
