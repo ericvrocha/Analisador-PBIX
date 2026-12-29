@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.4.2 — 29/12/2026
+- Correção do transbordo residual do topo no desktop (1920px): com o Menu oculto acima de 1280px (v1.4.1), quem esticava era o botão de tema (~1250px), empurrando A−/A+, compartilhar e GitHub pra fora, com rolagem horizontal. Causa raiz: regras genéricas legadas da antiga barra lateral (`#nav button{width:100%;display:flex;...}` e variantes de flex/padding/margin em várias larguras) venciam por especificidade as regras dos controles novos (tema/compartilhar 44×44, PT|EN, A−/A+, Menu). Em vez de exceção por botão, as regras genéricas foram removidas/neutralizadas na raiz — inclusive as que escondiam A−/A+ e compartilhar no celular, escondiam o Menu entre 761–1280px e quebravam o flex das duas linhas do celular. Agora cada controle do topo fica no tamanho natural do portfólio, sem rolagem horizontal no desktop e com o celular em duas linhas como na v1.4.0. Só CSS; sem mudança de regras ou nota do exemplo (20/100, 15 achados).
+
 ## v1.4.1 — 29/12/2026
 - Correção do transbordo do topo no desktop: uma regra legada (`#nav button{display:flex;width:100%}`) vencia o `.menu-btn{display:none}` por especificidade, então o botão Menu aparecia muito largo acima de 1280px e empurrava PT|EN, tema, A−/A+, compartilhar e GitHub pra fora da tela, com rolagem horizontal. Agora acima do breakpoint o Menu fica oculto (como no portfólio) e os itens em linha cabem sem rolagem horizontal (respiros do topo levemente menores a partir de 1281px); abaixo de 1280px o menu em lista vertical e o celular em duas linhas seguem como na v1.4.0. Só CSS; sem mudança de regras ou nota do exemplo (20/100, 15 achados).
 
