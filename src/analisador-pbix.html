@@ -62,8 +62,8 @@ details.lf{border:1px solid var(--bd);background:var(--cd);border-radius:10px;ma
 @media(max-width:760px){table{display:block;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}table::-webkit-scrollbar{display:none}td,th{white-space:nowrap}}
 
 /* ===== Estilo alinhado ao portfólio (ericvrocha.github.io/portfolio) ===== */
-:root{color-scheme:dark;--bg:#10151d;--bg2:#141b25;--cd:#171f2a;--panel2:#1a2431;--tx:#eceff3;--mu:#9aa7b8;--bd:rgba(190,205,225,.13);--line2:rgba(190,205,225,.26);--y:#e8bd2a;--yhov:#f0c93e;--yink:#211a03;--ytext:#e8bd2a;--hover:rgba(190,205,225,.07);--chip:rgba(190,205,225,.05);--code-bg:#0c1118;--shadow:0 18px 44px rgba(0,0,0,.32);--c:#e07a63;--w:#e8bd2a;--i:#7aa7d9;--ok:#3fbfa9}
-:root[data-theme="light"]{color-scheme:light;--bg:#f4f6f8;--bg2:#e9edf2;--cd:#ffffff;--panel2:#eef2f6;--tx:#141c26;--mu:#54657a;--bd:rgba(20,35,55,.14);--line2:rgba(20,35,55,.28);--y:#e8bd2a;--yhov:#dcae1c;--yink:#211a03;--ytext:#7a5f00;--hover:rgba(20,35,55,.06);--chip:rgba(20,35,55,.04);--code-bg:#eef2f6;--shadow:0 18px 44px rgba(20,35,55,.14);--c:#b34a32;--w:#7a5f00;--i:#2f5f94;--ok:#0d7a66}
+:root{color-scheme:dark;--bg:#10151d;--bg2:#141b25;--cd:#171f2a;--panel2:#1a2431;--tx:#eceff3;--mu:#9aa7b8;--bd:rgba(190,205,225,.13);--line2:rgba(190,205,225,.26);--y:#e8bd2a;--yhov:#f0c93e;--yink:#211a03;--ytext:#e8bd2a;--hover:rgba(190,205,225,.07);--inset:rgba(0,0,0,.28);--chip:rgba(190,205,225,.05);--code-bg:#0c1118;--shadow:0 18px 44px rgba(0,0,0,.32);--c:#e07a63;--w:#e8bd2a;--i:#7aa7d9;--ok:#3fbfa9}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f6f8;--bg2:#e9edf2;--cd:#ffffff;--panel2:#eef2f6;--tx:#141c26;--mu:#54657a;--bd:rgba(20,35,55,.14);--line2:rgba(20,35,55,.28);--y:#e8bd2a;--yhov:#dcae1c;--yink:#211a03;--ytext:#7a5f00;--hover:rgba(20,35,55,.06);--inset:rgba(20,35,55,.08);--chip:rgba(20,35,55,.04);--code-bg:#eef2f6;--shadow:0 18px 44px rgba(20,35,55,.14);--c:#b34a32;--w:#7a5f00;--i:#2f5f94;--ok:#0d7a66}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;transition:background-color .2s ease,color .2s ease}
 ::selection{background:var(--y);color:var(--yink)}
 :focus-visible{outline:3px solid var(--ytext);outline-offset:2px;border-radius:4px}
@@ -96,9 +96,28 @@ button{font-family:inherit}
 input,select{accent-color:var(--y)}
 .bar i u{background:var(--y)}
 a{color:inherit}
-</style></head><body><nav id="nav" aria-label="Navegação"><div class="nt"><a class="brand" href="https://ericvrocha.github.io/portfolio/"><span class="bars-logo" aria-hidden="true"><i></i><i></i><i></i></span>Eric Rocha</a> <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a> <button id="themeBtn" type="button" style="width:auto" aria-label="Alternar tema claro/escuro">Tema</button></div><button type="button" id="n0">Enviar arquivo</button><button type="button" id="n3">Ver exemplo</button><button type="button" id="menuBtn" aria-expanded="false">Menu</button><div id="navd"></div><div class="ng">Documentação</div><button type="button" id="n2">Biblioteca de funções DAX</button><button type="button" id="n4">Receitas DAX e M</button><button type="button" id="n5">Regras e histórico</button></nav><main>
+
+/* ===== v1.3.2: menu alinhado (mesmo eixo, alturas e respiros) ===== */
+#nav .nt{flex-wrap:wrap;column-gap:16px;row-gap:6px;margin:0 0 14px;line-height:1}
+#nav .nt .brand{flex:1 1 100%;min-height:28px}
+#nav .nt>a:not(.brand){display:inline-flex;align-items:center;min-height:40px}
+#nav #themeBtn{flex:none;margin-left:auto}
+#nav .ng{margin:16px 0 6px}
+#nav button{align-items:center;margin:0 0 8px}
+@media(min-width:761px) and (max-width:899px){#nav{gap:8px}#nav .nt{flex-wrap:nowrap;margin:0}#nav .nt .brand{flex:none}#nav #themeBtn{margin-left:0}#nav button{margin:0}}
+@media(max-width:760px){#nav{gap:8px;padding:10px 12px}#nav .nt{flex:1 1 100%;justify-content:flex-start;margin:0}#nav button{margin:0}#nav.open button:not(#menuBtn):not(#themeBtn){flex:1 1 calc(50% - 4px);justify-content:center;text-align:center}}
+/* ===== v1.3.3: seletor PT|EN igual ao portfolio (segmentado, aria-pressed) ===== */
+#nav .lang{display:flex;background:var(--inset);border:1px solid var(--bd);border-radius:9px;padding:3px;flex:none;margin-left:auto}
+#nav .lang button{appearance:none;border:0;background:transparent;color:var(--mu);font-family:inherit;font-size:.82rem;font-weight:700;padding:8px 12px;border-radius:6px;cursor:pointer;min-height:32px;min-width:44px;margin:0}
+#nav .lang button:hover{background:transparent;color:var(--tx)}
+#nav .lang button[aria-pressed="true"]{background:var(--tx);color:var(--bg)}
+#nav #themeBtn{margin-left:0}
+@media(min-width:761px) and (max-width:899px){#nav .lang{margin-left:0}}
+@media(max-width:760px){#nav.open .lang button{flex:none}}
+@media(max-width:430px){#nav .lang button{padding:8px 10px}}
+</style></head><body><nav id="nav" aria-label="Navegação"><div class="nt"><a class="brand" href="https://ericvrocha.github.io/portfolio/"><span class="bars-logo" aria-hidden="true"><i></i><i></i><i></i></span>Eric Rocha</a> <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a> <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div> <button id="themeBtn" type="button" style="width:auto" aria-label="Alternar tema claro/escuro">Tema</button></div><button type="button" id="n0">Enviar arquivo</button><button type="button" id="n3">Ver exemplo</button><button type="button" id="menuBtn" aria-expanded="false">Menu</button><div id="navd"></div><div class="ng">Documentação</div><button type="button" id="n2">Biblioteca de funções DAX</button><button type="button" id="n4">Receitas DAX e M</button><button type="button" id="n5">Regras e histórico</button></nav><main>
 <h1>Analisador de <span>PBIX</span></h1><p class="byline">por Eric Rocha · <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> · <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a></p>
-<p class="sub">v1.3.1 · Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
+<p class="sub">v1.3.3 · Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
 <div id="drop"><b>Arraste o .pbix aqui ou clique para escolher</b><small>Relatório, Power Query, desempenho, acessibilidade e governança</small></div>
 <input id="fi" type="file" accept=".pbix,.pbit,.zip" hidden>
 <p style="text-align:center;margin:12px 0"><button type="button" id="demoCall">Não tem um arquivo? Teste com o exemplo</button></p>
@@ -2166,8 +2185,7 @@ function tr(root){if(!EN)return;document.documentElement.lang='en';document.titl
  var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);var n;
  while(n=w.nextNode()){var t=n.nodeValue;for(var k in DICT){if(t.indexOf(k)>=0)t=t.split(k).join(DICT[k])}n.nodeValue=t}
  document.querySelectorAll('[placeholder]').forEach(function(e){for(var k in DICT)e.placeholder=e.placeholder.split(k).join(DICT[k])});}
-var nav=document.querySelector('#nav .nt');
-if(nav){var a=document.createElement('a');a.href='?lang='+(EN?'pt':'en');a.textContent=EN?'PT':'EN';a.setAttribute('aria-label',EN?'Português':'English');nav.appendChild(a)}
+document.querySelectorAll('#nav .lang button').forEach(function(b){var cur=EN?'en':'pt';b.setAttribute('aria-pressed',b.getAttribute('data-lang')===cur?'true':'false');b.addEventListener('click',function(){var next=b.getAttribute('data-lang');if(next===cur)return;var u=new URL(location.href);u.searchParams.set('lang',next);location.href=u.toString()})});
 function dl(name,content,type){var b=new Blob([content],{type:type});var x=document.createElement('a');x.href=URL.createObjectURL(b);x.download=name;document.body.appendChild(x);x.click();setTimeout(function(){URL.revokeObjectURL(x.href);x.remove()},600)}
 function findingsOf(j){return (j&&j.achados)||[]}
 function key(f){return [f.categoria,f.severidade,f.achado].join('|')}
