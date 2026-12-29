@@ -126,9 +126,17 @@ html{scrollbar-gutter:stable}
 #demoCall{width:min(100%,560px)}
 @media(max-width:760px){#nav .nt{column-gap:8px}#nav .lang{width:88px}#themeBtn{min-width:104px;padding:8px 10px}}
 @media(max-width:380px){#nav .nt{column-gap:6px}#nav .nt>a:not(.brand){font-size:12.5px}#themeBtn{min-width:98px;font-size:12.5px}}
+/* ===== v1.3.7: 4 alinhamentos ao portfolio (texto de apoio, codigo, toque PT|EN, topo translucido) ===== */
+:root{--mu2:#bcc6d2;--code-ink:#c3cedd;--nav-bg:rgba(16,21,29,.94)}
+:root[data-theme="light"]{--mu2:#3d4a5a;--code-ink:#26313f;--nav-bg:rgba(244,246,248,.94)}
+.sub,.byline,#drop small,.f p,.lg,.todo,.note,.wf h3{color:var(--mu2)}
+#nav .lang button{color:var(--mu2);min-height:44px}
+#nav .nt>a:not(.brand),#themeBtn{min-height:44px}
+.lf pre{border:1px solid var(--bd);border-radius:10px;padding:15px 17px;color:var(--code-ink);line-height:1.62}
+@media(max-width:899px){#nav{background:var(--nav-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}}
 </style></head><body><nav id="nav" aria-label="Navegação"><div class="nt"><a class="brand" href="https://ericvrocha.github.io/portfolio/"><span class="bars-logo" aria-hidden="true"><i></i><i></i><i></i></span>Eric Rocha</a> <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a> <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div> <button id="themeBtn" type="button" style="width:auto" aria-label="Alternar tema claro/escuro">Tema</button></div><button type="button" id="n0">Enviar arquivo</button><button type="button" id="n3">Ver exemplo</button><button type="button" id="menuBtn" aria-expanded="false">Menu</button><div id="navd"></div><div class="ng">Documentação</div><button type="button" id="n2">Biblioteca de funções DAX</button><button type="button" id="n4">Receitas DAX e M</button><button type="button" id="n5">Regras e histórico</button></nav><script>(function(){try{var y=sessionStorage.getItem('pbix-scroll');if(y===null)return;var o=sessionStorage.getItem('pbix-nav-open');sessionStorage.removeItem('pbix-scroll');sessionStorage.removeItem('pbix-nav-open');if(o==='1'){document.getElementById('nav').classList.add('open');var m=document.getElementById('menuBtn');if(m)m.setAttribute('aria-expanded','true')}if('scrollRestoration' in history)history.scrollRestoration='manual';var go=function(){window.scrollTo(0,parseInt(y,10)||0)};requestAnimationFrame(go);window.addEventListener('load',go)}catch(e){}})();</script><main>
 <h1>Analisador de <span>PBIX</span></h1><p class="byline">por Eric Rocha · <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> · <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a></p>
-<p class="sub">v1.3.6 · Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
+<p class="sub">v1.3.7 · Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
 <div id="drop"><b>Arraste o .pbix aqui ou clique para escolher</b><small>Relatório, Power Query, desempenho, acessibilidade e governança</small></div>
 <input id="fi" type="file" accept=".pbix,.pbit,.zip" hidden>
 <p style="text-align:center;margin:12px 0"><button type="button" id="demoCall">Não tem um arquivo? Teste com o exemplo</button></p>
