@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.3.5 — 29/12/2026
+- Layout estável ao trocar PT/EN: seletor de idioma e botão Tema com largura fixa (o texto muda de tamanho entre idiomas e deslocava o topo/menu), barra de rolagem com espaço reservado e posição da página + estado do menu preservados na troca de idioma. Sem mudança de regras, textos, traduções ou nota do exemplo.
+
 ## v1.3.4 — 29/12/2026
 - Correção no celular: o seletor PT|EN não aparecia com o menu fechado, porque a regra mobile que esconde os botões do menu também atingia os botões de idioma. Agora PT|EN fica sempre visível e tocável no topo, ao lado do Tema, como no portfólio. Só CSS; sem mudança de funcionalidade, regras ou nota do exemplo.
 
