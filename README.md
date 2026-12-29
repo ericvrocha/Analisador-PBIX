@@ -3,7 +3,7 @@
 
 ![Demonstração: arrastar o arquivo e receber a nota argumentada](docs/demo.gif)
 
-**[▶ Testar agora](https://ericvrocha.github.io/Analisador-PBIX/)** — demonstração online, com exemplo de dados sintéticos. O arquivo analisado nunca sai do seu computador: todo o processamento acontece localmente, no navegador. Licença: [MIT](LICENSE). Versão atual: **v1.2.0** (26/12/2026).  [![Testes](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml/badge.svg)](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml)  **Exemplo completo:** abra a [demonstração](https://ericvrocha.github.io/Analisador-PBIX/), clique em “Ver exemplo” (arquivo sintético gerado no navegador, sem dados reais) e veja a [saída em Markdown](exemplo/saida-do-exemplo.md). **Como a nota é calculada:** [regras e pesos da nota 0–100](docs/regras-da-nota.md).
+**[▶ Testar agora](https://ericvrocha.github.io/Analisador-PBIX/)** — demonstração online, com exemplo de dados sintéticos. O arquivo analisado nunca sai do seu computador: todo o processamento acontece localmente, no navegador. Licença: [MIT](LICENSE). Versão atual: **v1.3.0** (29/12/2026).  [![Testes](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml/badge.svg)](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml)  **Exemplo completo:** abra a [demonstração](https://ericvrocha.github.io/Analisador-PBIX/), clique em “Ver exemplo” (arquivo sintético gerado no navegador, sem dados reais) e veja a [saída em Markdown](exemplo/saida-do-exemplo.md). **Como a nota é calculada:** [regras e pesos da nota 0–100](docs/regras-da-nota.md).
 
 Ferramenta que analisa, no navegador e sem enviar o arquivo a nenhum serviço, relatórios do Power BI (`.pbix`, `.pbit` e projetos PBIP em `.zip`) e aponta problemas de layout, Power Query, modelo de dados, acessibilidade e governança. Produz uma nota de 0 a 100 e uma sugestão de decisão (corrigir antes de publicar, publicar com ressalvas ou apto à revisão final).
 
@@ -52,6 +52,15 @@ Todos os arquivos de teste são sintéticos, gerados por programa. Não há dado
 
 
 ![Analisador de PBIX](docs/screenshot.png)
+
+## Novidades (29/12/2026) — v1.3.0
+
+- **Correção pronta em cada achado** (PT e EN), com botão para copiar a correção.
+- **Colunas e medidas não usadas**: fora de visuais, DAX, relacionamentos e RLS detectáveis, com economia estimada pelos agregados VertiPaq; sem modelo/tamanho, "não detectável neste arquivo".
+- **Mapa de relacionamentos detalhado**: bidirecional em vermelho, muitos-para-muitos em laranja, inativo tracejado, tabela de relacionamentos e rolagem no celular.
+- **Histórico com evolução por arquivo** (só neste navegador), com limpar histórico.
+- **Comparar dois arquivos** .pbix/.pbit direto (antes/depois: nota, achados novos, resolvidos e persistentes), além da comparação por JSON.
+- **Lote de arquivos**: selecione vários, análise sequencial, ranking por nota e exportação do resumo em CSV/Markdown.
 
 ## Novidades (26/12/2026) — v1.2.0
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.3.0 — 29/12/2026
+- Correção pronta em cada achado em PT e EN, com botão "Copiar correção".
+- Seção de colunas e medidas não usadas (visuais/DAX/relacionamentos/RLS), economia estimada via agregados VertiPaq e "não detectável neste arquivo" quando falta modelo ou tamanho.
+- Mapa de relacionamentos detalhado: bidirecional vermelho, muitos-para-muitos laranja, inativo tracejado, tabela de relacionamentos, rolagem no celular.
+- Histórico local com evolução da nota por arquivo e limpar histórico.
+- Comparar dois arquivos .pbix/.pbit direto (nota, novos, resolvidos, persistentes).
+- Lote de arquivos sequencial com ranking por nota e exportação CSV/Markdown do resumo.
+
 ## v1.2.0 — 26/12/2026
 - **CLI convergente com a página**: a CLI aplica as mesmas regras da página e declara a cobertura da análise (o que foi lido e o que ficou de fora), para a nota da CLI ser comparável à da página só quando a cobertura é a mesma. Números da CLI saem formatados.
 - **Novas regras DAX/relacionamentos** (sugestões, −2 cada): `CALCULATE` com filtro de tabela inteira; iteradores (`SUMX`, `AVERAGEX`, `COUNTX`, `MINX`, `MAXX`) sobre tabela inteira sem filtro aparente (heurística conservadora); medida referenciando coluna de tabela sem relacionamento com a tabela da medida (só quando isso é afirmável a partir do modelo lido). As regras de relacionamento bidirecional e muitos-para-muitos (atenção, −6) já existiam e seguem como estavam.

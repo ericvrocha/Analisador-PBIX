@@ -3,7 +3,7 @@
 
 ![Demo: drag the file in and get the argued score](docs/demo.gif)
 
-**[▶ Try it now](https://ericvrocha.github.io/Analisador-PBIX/?lang=en)** — online demo with synthetic data. The analyzed file never leaves your computer: all processing happens locally in the browser. License: [MIT](LICENSE). Current version: **v1.2.0** (Dec 26, 2026).
+**[▶ Try it now](https://ericvrocha.github.io/Analisador-PBIX/?lang=en)** — online demo with synthetic data. The analyzed file never leaves your computer: all processing happens locally in the browser. License: [MIT](LICENSE). Current version: **v1.3.0** (Dec 29, 2026).
 
 A tool that analyzes Power BI reports (`.pbix`, `.pbit`, PBIP projects in `.zip`) in the browser, without uploading the file anywhere, and flags layout, Power Query, data model, accessibility and governance issues. It produces a 0–100 score and a suggested decision (fix before publishing, publish with caveats, or ready for final review).
 
@@ -11,6 +11,12 @@ The score is a best-practice triage. It does not guarantee that the report numbe
 
 ## Features
 
+- **Ready-to-apply fix on every finding** (PT and EN), with a copy-fix button.
+- **Unused columns and measures**: outside visuals, DAX, relationships and detectable RLS, with estimated savings from VertiPaq aggregates; no model/size means "not detectable in this file".
+- **Detailed relationship map**: bidirectional in red, many-to-many in orange, inactive dashed, relationship table, mobile scrolling.
+- **History with per-file trend** (this browser only), with clear-history.
+- **Compare two .pbix/.pbit files** directly (before/after: score, new, resolved and persistent findings), besides JSON comparison.
+- **Batch analysis**: pick several files, sequential analysis, ranking by score, CSV/Markdown summary export.
 - Findings by category and severity, with search and filters; copy summary; download JSON/CSV.
 - Export the analysis as **HTML**, **PDF** (print) or **Markdown**, plus JSON/CSV.
 - **Compare two versions**: pick two exported JSON files (before/after) to see score change, new and resolved findings.
