@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.3.7 — 29/12/2026
+- Quatro alinhamentos visuais ao portfólio, só CSS: textos de apoio no nível intermediário de texto secundário do portfólio (#bcc6d2 no escuro, #3d4a5a no claro; legendas e metadados seguem no tom apagado); bloco de código no padrão do portfólio (raio 10px, padding 15px 17px, borda e cor de texto própria); botões PT|EN com 44px de altura de toque (larguras fixas mantidas, layout estável na troca de idioma; links do topo e botão Tema acompanham os 44px para o menu seguir alinhado); topo translúcido no celular/tablet (fundo 94% opaco com blur, como o portfólio). Sem mudança de funcionalidade, regras, textos ou nota do exemplo.
+
 ## v1.3.6 — 29/12/2026
 - Correção do rótulo do botão de tema em inglês: aparecia misturado ("Theme claro"/"Theme escuro"), porque o dicionário traduzia só "Tema" e o clique recolocava o texto em português. Agora o botão monta o rótulo no idioma da página ("Tema claro"/"Tema escuro" em PT, "Light theme"/"Dark theme" em EN), com aria-label/title no padrão do portfólio ("Mudar para modo claro/escuro" / "Switch to light/dark mode"). Na mesma varredura: "Documentação" e "Navegação" ganharam tradução e a tradução passa a cobrir aria-label/title. Largura fixa do botão mantida; sem mudança de regras ou nota do exemplo.
 
