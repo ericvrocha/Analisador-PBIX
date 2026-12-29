@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.3.8 — 29/12/2026
+- Quatro ajustes no menu do celular (comparação clique a clique com o portfólio): o botão vira "✕ Fechar" ao abrir ("✕ Close" em EN, aria-expanded acompanhando) e volta a "☰ Menu" ao fechar; abertura/fechamento com animação curta de altura e fade dos itens, desligada para quem prefere movimento reduzido (prefers-reduced-motion); fechar com Esc (devolvendo o foco ao botão Menu) e com clique fora do menu; clicar no botão Tema não fecha mais o menu. De quebra, "Enviar arquivo" do menu agora abre o seletor de arquivo direto (antes só rolava ao topo). PT|EN sempre visível, grade de duas colunas, topo translúcido e scrollspy mantidos; sem mudança de regras ou nota do exemplo.
+
 ## v1.3.7 — 29/12/2026
 - Quatro alinhamentos visuais ao portfólio, só CSS: textos de apoio no nível intermediário de texto secundário do portfólio (#bcc6d2 no escuro, #3d4a5a no claro; legendas e metadados seguem no tom apagado); bloco de código no padrão do portfólio (raio 10px, padding 15px 17px, borda e cor de texto própria); botões PT|EN com 44px de altura de toque (larguras fixas mantidas, layout estável na troca de idioma; links do topo e botão Tema acompanham os 44px para o menu seguir alinhado); topo translúcido no celular/tablet (fundo 94% opaco com blur, como o portfólio). Sem mudança de funcionalidade, regras, textos ou nota do exemplo.
 
