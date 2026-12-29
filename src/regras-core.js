@@ -90,6 +90,116 @@ function rgFix(t){
   return 'Abra o item no Power BI Desktop, revise a configuração indicada no achado e reanalise o arquivo para confirmar a correção.';
 }
 
+
+/* "How to fix" (EN): same finding types, concise English guidance. */
+function rgFixEn(t){
+  const regras=[
+    [/Arquivo grande/,'In Power BI Desktop: View > Performance analyzer and Modeling > Manage relationships; delete unused columns/tables (right-click field > Delete), split date and time, and consider aggregations or incremental refresh.'],
+    [/Layout muito pesado/,'Split into smaller pages (right-click page tab > Duplicate, delete half the visuals on each) or separate reports over the same semantic model.'],
+    [/Conexão ativa/,'Publish and endorse the semantic model (model settings > Endorsement); create report-level measures only when report-specific.'],
+    [/imagem\(ns\) grande/,'Resize/compress the image outside Power BI to the visual pixel width and reinsert via Insert > Image, or host it and use a URL.'],
+    [/tema personalizado/,'View > Themes > Browse for themes and import a brand JSON; then Format visual > Reset to default on hand-formatted visuals.'],
+    [/indicadores \(bookmarks\)/,'View > Bookmarks: delete unused ones and replace show/hide groups with field parameters (Modeling > New parameter > Fields).'],
+    [/medida\(s\) criada\(s\) no nível do relatório/,'Recreate the measure in the model (Modeling > New measure), switch visual usage, then delete the report-level one.'],
+    [/limites de segurança/,'Reduce pages/visuals or analyze in parts; check in Power BI Desktop for oversized pages or visuals to split.'],
+    [/visuais sobrepostos/,'Select both visuals (Ctrl+click), Format > Align > Distribute; check order in View > Selection pane.'],
+    [/fora da área da tela/,'Select the visual and in Format visual > General > Properties set horizontal/vertical position and size inside the page.'],
+    [/Tabela com \d+ colunas/,'Remove fields from the Columns well down to 5-7; move the rest to a drillthrough page or tooltip.'],
+    [/mais de 20 visuais|13 a 20 visuais/,'Move detail to drillthrough pages and group metrics in a multi-row card; keep only what answers the main question.'],
+    [/segmentações/,'Move filters to the Filters pane (View > Filters) or sync slicers across pages (View > Sync slicers).'],
+    [/tabelas\/matrizes na mesma página/,'Put each large table/matrix on its own page or apply a Top N filter to limit returned rows.'],
+    [/^\d+ páginas/,'Group pages by subject with a page navigator (Insert > Buttons > Page navigator) or split into smaller reports.'],
+    [/nome padrão/,'Right-click the page tab > Rename, using the question the page answers (e.g. "Sales by region").'],
+    [/sem campos/,'Select the empty visual and delete it; if intentional, drag fields into the Visualizations wells.'],
+    [/agregações implícitas/,'Modeling > New measure per metric (e.g. Total = SUM(Table[Value])), drag the measure in and remove the implicitly summed column.'],
+    [/visual\(is\) personalizado/,'Test the visual in the service and exports; if a native equivalent exists, replace it with the standard visual.'],
+    [/texto alternativo/,'Select the visual > Format visual > General > Alt text and describe the chart conclusion in one sentence.'],
+    [/Layout do relatório não encontrado/,'Open in Power BI Desktop and save as .pbix/.pbit; if model-only, analyze a connected report or use Tabular Editor.'],
+    [/hierarquia automática de data/,'File > Options > Data Load: uncheck "Auto date/time"; create a Calendar table and mark it via Table tools > Mark as date table.'],
+    [/tamanhos diferentes/,'Format page > Page information > Type: standardize (e.g. 16:9, 1280x720) on every page.'],
+    [/filtro\(s\) oculto/,'In the Filters pane, click the eye to show the filter to readers or document the restriction in a text box.'],
+    [/DataModel não lido|Modelo do DataModel/,'Save a copy as .pbit (File > Export > Power BI template) and analyze that, or open the model in Tabular Editor/BPA.'],
+    [/papel\(is\) de RLS sem permissão/,'Modeling > Manage roles: select the role, check the table and write the DAX filter (e.g. [Region] = USERPRINCIPALNAME()); test via Modeling > View as.'],
+    [/papel\(is\) de RLS no modelo/,'Modeling > View as: test each role with a sample user and check members in the service.'],
+    [/Campos pessoais sem RLS/,'Modeling > Manage roles and create per-user/group filter roles; hide columns with OLS in Tabular Editor.'],
+    [/atualização incremental/,'Right-click table > Incremental refresh: set archive/refresh ranges and create RangeStart/RangeEnd date-time parameters filtering the date column in Power Query.'],
+    [/cardinalidade explícita/,'Modeling > Manage relationships > Edit: confirm cardinality (one/many) and filter direction per relationship.'],
+    [/um-para-um/,'Consider merging the tables in Power Query (Home > Merge queries) or document why they stay separate.'],
+    [/bidirecional/,'Modeling > Manage relationships > Edit: filter direction = Single; use CROSSFILTER(TableA[Key], TableB[Key], Both) inside the measure where reverse flow is needed.'],
+    [/muitos-para-muitos/,'Create a dimension table with unique keys (Power Query: remove duplicates) and relate both tables one-to-many to it.'],
+    [/sem relacionamento/,'Modeling > Manage relationships > New: relate the table by its key; if it is a parameter/measures table, document it.'],
+    [/tabela de datas marcada/,'Select the Calendar table > Table tools > Mark as date table and pick the date column.'],
+    [/automática\(s\) de data\/hora/,'File > Options > Data Load: uncheck "Auto date/time" and use a single Calendar table related to the facts.'],
+    [/coluna\(s\) não usadas/,'Check filters/RLS/other reports; once confirmed unused, delete the column (right-click field > Delete) or hide it from report view.'],
+    [/domina o tamanho|altíssima cardinalidade|majoritariamente nula|pesada\(s\) sem uso/,'In the flagged table: delete unused columns, split date from time, replace repeated text with codes plus a dimension, filter history in Power Query.'],
+    [/identificador somáveis/,'Select the column > Column tools > Summarize: Do not summarize.'],
+    [/IF aninhado/,'Rewrite with SWITCH(TRUE(), condition1, value1, condition2, value2, default) in the measure formula bar.'],
+    [/FILTER\(ALL\(\)\)/,'Replace FILTER(ALL(Table), ...) with REMOVEFILTERS(Table) or KEEPFILTERS inside CALCULATE.'],
+    [/SUMX\(FILTER\(\)\)/,'Replace SUMX(FILTER(Table, condition), Table[Value]) with CALCULATE(SUM(Table[Value]), condition) for simple filters.'],
+    [/CALCULATE com filtro de tabela inteira/,'Replace the whole-table argument with a column filter (Table[Column] = value), REMOVEFILTERS(Table), or FILTER with an explicit condition.'],
+    [/Iterador sobre tabela inteira/,'Replace SUMX(Table, Table[Column]) with SUM(Table[Column]) (same for AVERAGE/COUNT/MIN/MAX) or restrict the table with FILTER/VALUES first.'],
+    [/sem relacionamento com a tabela da medida/,'Create the relationship in Modeling > Manage relationships, move the measure, or use TREATAS/USERELATIONSHIP explicitly and document it.'],
+    [/longas sem VAR/,'Break the expression into named VARs (VAR vBase = ... RETURN ...) and reuse instead of repeating subexpressions.'],
+    [/expressão duplicada/,'Keep one base measure and reference [Base Measure] from the others; delete copies after switching usage.'],
+    [/nome\(s\) de medida duplicado/,'Rename one measure (right-click > Rename) and fix [Name] references pointing to it.'],
+    [/dado pessoal/,'Remove/mask the field in Power Query (replace values), restrict with RLS/OLS and check the legal basis before publishing.'],
+    [/sem pasta de exibição/,'Select the measures (Ctrl+click) > Properties > Display folder: set the folder (use \\ for subfolders).'],
+    [/sem descrição/,'Select the measure > Properties > Description: write what it calculates and the business rule in one sentence.'],
+    [/Divisão com/,'Replace [A] / [B] with DIVIDE([A], [B]) (or DIVIDE([A], [B], 0) if zero is the desired fallback).'],
+    [/medida\(s\) sem uso/,'Check other reports/Analyze in Excel; if unused, delete the measure (right-click > Delete from model).'],
+    [/contraste/,'View > Themes > Customize current theme: adjust data/text colors to contrast >= 4.5:1 (text) and >= 3:1 (graphics) over the background.'],
+    [/SQL montado por concatenação/,'In Power Query use Value.NativeQuery(source, "select ... where x = @p", [p = value], [EnableFolding = true]) instead of concatenating text.'],
+    [/Datas fixas no código M/,'Replace #date(2024,1,1) with a parameter (Home > Manage parameters) or Date.From(DateTime.LocalNow()).'],
+    [/Table\.Sort/,'Remove the sort step in Power Query and sort in the visual instead.'],
+    [/^\d+ consultas/,'Organize queries into groups (staging, dimensions, facts) and uncheck "Enable load" on intermediate ones.'],
+    [/mais de 25 etapas|etapas/,'Consolidate repeated steps (types once at the end) and split into a referenced staging query.'],
+    [/Caminhos de arquivo fixos/,'Replace the path with a parameter (Manage parameters) or move the source to SharePoint/OneDrive.'],
+    [/credenciais escritas/,'Delete the secret from the M code, rotate the exposed credential and use data source credential management.'],
+    [/Table\.Buffer/,'Remove Table.Buffer/List.Buffer and check query folding returns (right-click step > View native query).'],
+    [/SQL nativas|SELECT \*/,'List only needed columns in the SELECT or create a database view and connect to it, preserving folding.'],
+    [/Changed Type/,'Delete intermediate "Changed Type" steps and apply types once, in the last query step.'],
+    [/nome genérico/,'Right-click the query > Rename to dim_Customer, fact_Sales etc., following its model role.'],
+    [/Power Query não lidas/,'Open Transform data and check for queries; save as .pbit so the M code is readable.'],
+  ];
+  for(const [re,fix] of regras)if(re.test(t))return fix;
+  return 'Open the item in Power BI Desktop, review the flagged setting and re-analyze the file to confirm the fix.';
+}
+
+/* Colunas/medidas sem uso detectável: fora de visuais, DAX, relacionamentos e RLS.
+   Tamanho estimado só com agregados VertiPaq; sem eles, bytes=null. */
+function rgNaoUsados(model,dx,fields,vertipaq){
+  const A=rgA,O=rgO,S=rgS;
+  if(!model||!A(O(model).tables).length)return{detectavel:false,colunas:[],medidas:[],totalBytes:null};
+  const usados=new Set(),bare=new Set();
+  const addRef=(t,c)=>{if(t&&c)usados.add(t+'.'+c)};
+  if(fields instanceof Map)fields.forEach((v,k)=>usados.add(k));
+  else if(fields&&typeof fields==='object')Object.keys(fields).forEach(k=>usados.add(k));
+  const scan=expr=>{const e=S(expr,20000);let m;
+    const re=/(?:'((?:[^']|'')+)'|([A-Za-z_À-ÿ][\wÀ-ÿ ]*?))\[([^\]\n]{1,100})\]/g;
+    while((m=re.exec(e)))addRef((m[1]||m[2]||'').trim().replace(/''/g,"'"),m[3].trim());
+    const re2=/\[([^\]\n]{1,100})\]/g;while((m=re2.exec(e)))bare.add(m[1].trim())};
+  A(dx).forEach(m=>scan(O(m).expr));
+  A(O(model).tables).forEach(t0=>{const t=O(t0);
+    A(t.columns).forEach(c0=>{const c=O(c0);if(c.expression)scan(c.expression)});
+    A(t.measures).forEach(m0=>{const m=O(m0);if(m.expression)scan(typeof m.expression==='string'?m.expression:A(m.expression).join('\n'))})});
+  A(O(model).relationships).forEach(r0=>{const r=O(r0);addRef(S(r.fromTable,100),S(r.fromColumn,100));addRef(S(r.toTable,100),S(r.toColumn,100))});
+  A(O(model).roles).forEach(r0=>A(O(r0).tablePermissions).forEach(p0=>scan(O(p0).filterExpression)));
+  const tam=new Map();
+  if(vertipaq)A(vertipaq.tabelas).forEach(t=>A(O(t).colunas).forEach(c=>tam.set(O(t).nome+'.'+O(c).nome,O(c).bytes)));
+  const colunas=[];
+  A(O(model).tables).forEach(t0=>{const t=O(t0),tn=S(t.name,100);
+    A(t.columns).forEach(c0=>{const c=O(c0),cn=S(c.name,100);
+      if(!cn||/^RowNumber/i.test(cn))return;
+      if(usados.has(tn+'.'+cn)||bare.has(cn))return;
+      const b=tam.has(tn+'.'+cn)?tam.get(tn+'.'+cn):null;
+      colunas.push({tabela:tn,coluna:cn,bytes:(typeof b==='number'&&isFinite(b))?b:null})})});
+  colunas.sort((a,b)=>(b.bytes||0)-(a.bytes||0));
+  const medidas=A(dx).filter(m0=>{const m=O(m0);return !(m.uso>0)&&!(m.by>0)&&!usados.has(S(m.t,100)+'.'+S(m.name,150))})
+    .map(m0=>{const m=O(m0);return{tabela:S(m.t,100),medida:S(m.name,150)}});
+  const comTam=colunas.filter(c=>c.bytes!==null);
+  return{detectavel:true,colunas,medidas,totalBytes:comTam.length?comTam.reduce((a,c)=>a+c.bytes,0):null,semTamanho:colunas.length-comTam.length};
+}
+
 /* ---------- preparação compartilhada (layout, PBIR, TMDL, tema) ---------- */
 function rgNormSel(x){x=rgO(x);const n=rgS(x.Name,200);
   const c=rgO(x.Column||x.Measure||rgO(rgO(x.Aggregation).Expression).Column),e=rgO(rgO(c.Expression).SourceRef);
@@ -184,7 +294,7 @@ function rgAplicar(ctx){
   const lim=ctx.limites||{pages:500,vis:3000,ovVis:600,keep:200,types:200,queries:2000,findings:300,images:2000};
   const CF=ctx.cfg||{vis:20,sl:6,st:25};
   const pages=ctx.pages||[],cfg=O(ctx.layoutCfg),names=ctx.names||[];
-  const F=[];const add=(c,s,t,d)=>{if(F.length<lim.findings)F.push({c,s,t,d,fix:rgFix(t)})};
+  const F=[];const add=(c,s,t,d)=>{if(F.length<lim.findings)F.push({c,s,t,d,fix:rgFix(t),fixEn:rgFixEn(t)})};
   const X={fields:new Map(),kc:new Map(),FL:{rep:0,pg:0,vis:0,hid:0,top:0,rel:0},con:new Map(),fn:new Map(),qm:[]};
   // Estrutura / governança
   if(ctx.fileSize>100*1048576)add('Desempenho','w','Arquivo grande ('+fmt(ctx.fileSize)+')','Arquivos acima de 100 MB demoram para abrir e publicar. Remova colunas e tabelas não usadas, reduza a cardinalidade (ex.: separe data e hora), use agregações ou importação incremental.');
