@@ -57,7 +57,7 @@ details.lf{border:1px solid var(--bd);background:var(--cd);border-radius:10px;ma
 
 #nav a{color:var(--tx);text-decoration:none;font-weight:600}
 @media(max-width:760px){#nav{flex-wrap:wrap;overflow-x:visible}#nav button{flex:1 1 0;text-align:center}.nt{flex:1 1 100%;justify-content:space-between}}
-@media(max-width:760px){#navd{display:none!important}#nav .ng{display:none}#nav:not(.open) button:not(#menuBtn):not(#themeBtn){display:none}#menuBtn{flex:1 1 100%}}
+@media(max-width:760px){#navd{display:none!important}#nav .ng{display:none}#nav:not(.open) button:not(#menuBtn):not(#themeBtn):not([data-lang]){display:none}#menuBtn{flex:1 1 100%}}
 @media(min-width:761px){#menuBtn{display:none}}
 @media(max-width:760px){table{display:block;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}table::-webkit-scrollbar{display:none}td,th{white-space:nowrap}}
 
@@ -115,9 +115,11 @@ a{color:inherit}
 @media(min-width:761px) and (max-width:899px){#nav .lang{margin-left:0}}
 @media(max-width:760px){#nav.open .lang button{flex:none}}
 @media(max-width:430px){#nav .lang button{padding:8px 10px}}
+/* ===== v1.3.4: PT|EN sempre visivel no celular (fora da regra que esconde botoes com menu fechado) ===== */
+@media(max-width:760px){#nav .nt{column-gap:10px}#nav .lang{flex:none}#nav .lang button{min-width:40px}}
 </style></head><body><nav id="nav" aria-label="Navegação"><div class="nt"><a class="brand" href="https://ericvrocha.github.io/portfolio/"><span class="bars-logo" aria-hidden="true"><i></i><i></i><i></i></span>Eric Rocha</a> <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a> <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div> <button id="themeBtn" type="button" style="width:auto" aria-label="Alternar tema claro/escuro">Tema</button></div><button type="button" id="n0">Enviar arquivo</button><button type="button" id="n3">Ver exemplo</button><button type="button" id="menuBtn" aria-expanded="false">Menu</button><div id="navd"></div><div class="ng">Documentação</div><button type="button" id="n2">Biblioteca de funções DAX</button><button type="button" id="n4">Receitas DAX e M</button><button type="button" id="n5">Regras e histórico</button></nav><main>
 <h1>Analisador de <span>PBIX</span></h1><p class="byline">por Eric Rocha · <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> · <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a></p>
-<p class="sub">v1.3.3 · Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
+<p class="sub">v1.3.4 · Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
 <div id="drop"><b>Arraste o .pbix aqui ou clique para escolher</b><small>Relatório, Power Query, desempenho, acessibilidade e governança</small></div>
 <input id="fi" type="file" accept=".pbix,.pbit,.zip" hidden>
 <p style="text-align:center;margin:12px 0"><button type="button" id="demoCall">Não tem um arquivo? Teste com o exemplo</button></p>
