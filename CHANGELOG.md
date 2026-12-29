@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.3.1 — 29/12/2026
+- Visual alinhado ao portfólio: mesma paleta (fundo, painéis, amarelo #e8bd2a com hover), botões no mesmo padrão (raio 9px, altura mínima 47px, primário amarelo e secundário fantasma), tipografia, sombras e tema escuro como padrão (claro quando o sistema prefere claro; escolha salva no navegador vence). Sem mudança de funcionalidade, regras ou nota do exemplo.
+
 ## v1.3.0 — 29/12/2026
 - Correção pronta em cada achado em PT e EN, com botão "Copiar correção".
 - Seção de colunas e medidas não usadas (visuais/DAX/relacionamentos/RLS), economia estimada via agregados VertiPaq e "não detectável neste arquivo" quando falta modelo ou tamanho.
