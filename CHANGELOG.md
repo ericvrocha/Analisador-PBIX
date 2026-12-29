@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.3.6 — 29/12/2026
+- Correção do rótulo do botão de tema em inglês: aparecia misturado ("Theme claro"/"Theme escuro"), porque o dicionário traduzia só "Tema" e o clique recolocava o texto em português. Agora o botão monta o rótulo no idioma da página ("Tema claro"/"Tema escuro" em PT, "Light theme"/"Dark theme" em EN), com aria-label/title no padrão do portfólio ("Mudar para modo claro/escuro" / "Switch to light/dark mode"). Na mesma varredura: "Documentação" e "Navegação" ganharam tradução e a tradução passa a cobrir aria-label/title. Largura fixa do botão mantida; sem mudança de regras ou nota do exemplo.
+
 ## v1.3.5 — 29/12/2026
 - Layout estável ao trocar PT/EN: seletor de idioma e botão Tema com largura fixa (o texto muda de tamanho entre idiomas e deslocava o topo/menu), barra de rolagem com espaço reservado e posição da página + estado do menu preservados na troca de idioma. Sem mudança de regras, textos, traduções ou nota do exemplo.
 
