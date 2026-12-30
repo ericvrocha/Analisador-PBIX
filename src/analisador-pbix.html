@@ -2372,6 +2372,70 @@ renderLib([]);(function(){var b=document.getElementById('themeBtn');if(!b)return
 (function(){'use strict';
 var EN=new URLSearchParams(location.search).get('lang')==='en';
 var DICT={'Analisador de PBIX':'PBIX Analyzer','Enviar arquivo':'Upload file','Ver exemplo':'View example','Não tem um arquivo? Teste com o exemplo':'No file handy? Try the example','Histórico de análises (só neste navegador)':'Analysis history (this browser only)','Limpar histórico':'Clear history','Biblioteca de funções DAX':'DAX function library','Receitas DAX e M':'DAX and M recipes','Regras e histórico':'Rules and history','Tema claro':'Light theme','Tema escuro':'Dark theme','Documentação':'Documentation','Fechar':'Close','Navegação':'Navigation','Tema':'Theme','Portfólio':'Portfolio','Arraste o .pbix aqui ou clique para escolher':'Drag the .pbix here or click to choose','Relatório, Power Query, desempenho, acessibilidade e governança':'Report, Power Query, performance, accessibility and governance','Receitas de DAX e Power Query':'DAX and Power Query recipes','Design do relatório':'Report design','Desempenho':'Performance','Acessibilidade':'Accessibility','Governança':'Governance','Limpar / recomeçar':'Clear / restart','Copiar resumo':'Copy summary','Baixar JSON':'Download JSON','Baixar CSV':'Download CSV','Todos':'All','Só críticos':'Critical only','Só avisos':'Warnings only','Exportar HTML':'Export HTML','Exportar PDF':'Export PDF','Exportar Markdown':'Export Markdown','VertiPaq: tamanhos e estatísticas das colunas':'VertiPaq: column sizes and statistics','Comparar versões':'Compare versions','Arquivo':'File','Tamanho':'Size','Tempo de análise':'Analysis time','Nota':'Score','achados':'findings','Crítico':'Critical','Aviso':'Warning','Sugestão':'Suggestion','Por que esta nota?':'Why this score?','Nota geral':'Overall score','Barras por categoria':'Category bars','Maiores descontos':'Largest deductions','Como corrigir:':'How to fix:','nenhum achado':'no findings','de penalidades':'penalty points','DataModel descomprimido':'Decompressed DataModel','arquivos internos':'internal files','arquivos)':'files)','tabelas do modelo':'model tables','metadados':'metadata','sistema/índices de hierarquia':'system/hierarchy indexes','Só agregados: nenhum valor de linha é exibido':'Aggregates only: no row values are shown','linhas':'rows','Coluna':'Column','Tamanho':'Size','Segmentos':'Segments','Distintos':'Distinct','Nulos':'Nulls','Média':'Mean','Bytes/linha':'Bytes/row','(parcial)':'(partial)','Mostrando':'Showing','colunas (as maiores primeiro). As demais estão na exportação completa abaixo':'columns (largest first). The rest are in the full export below','Ver todas as':'View all','colunas':'columns','tabelas; as demais estão nas exportações (JSON/Markdown da CLI)':'tables; the rest are in the exports (CLI JSON/Markdown)','Média de coluna de texto = comprimento médio':'Text column mean = average length','Média de coluna de data é exibida como data':'Date column mean is shown as a date','alguma codificação não foi decodificada; passe o mouse para o motivo':'some encoding was not decoded; hover for the reason','Tamanhos incluem dicionário, segmentos e índice de hierarquia da coluna':'Sizes include the column dictionary, segments and hierarchy index','No celular, Segmentos e Bytes/linha ficam ocultos para caber sem rolagem lateral':'On mobile, Segments and Bytes/row are hidden to fit without sideways scrolling','A nota geral começa em 100 e perde pontos por achado':'The overall score starts at 100 and loses points per finding','crítico':'critical','atenção':'warning','sugestão':'suggestion','pesos ajustáveis em Configurações':'weights adjustable in Settings','Neste arquivo':'In this file','pontos, logo':'points, so','Cada barra':'Each bar','penalidades da categoria':'category penalties','demais':'remaining','achado(s)':'finding(s)','As barras medem cada categoria isolada':'The bars measure each category on its own','por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias':'which is why they sit higher than the overall score, which adds up penalties from every category','Corrigir os maiores descontos acima é o caminho mais curto para subir a nota':'Fixing the largest deductions above is the shortest path to a higher score','Resumo em texto':'Text summary','Imprimir / PDF':'Print / PDF','Copiar':'Copy','páginas':'pages','visuais':'visuals','consultas M':'M queries','medidas usadas':'measures used','agregações implícitas':'implicit aggregations','Nenhum problema encontrado nesta categoria':'No problems found in this category','Sugestão:':'Suggestion:','Colunas e medidas não usadas':'Unused columns and measures','Não detectável neste arquivo':'Not detectable in this file','Coluna sem uso':'Unused column','Medida sem uso':'Unused measure','Tamanho estimado':'Estimated size','Nenhuma coluna sem uso detectável':'No detectable unused columns','Nenhuma medida sem uso detectável':'No detectable unused measures','Diagrama do modelo e linhagem':'Model diagram and lineage','Relacionamento':'Relationship','Cardinalidade':'Cardinality','Filtro':'Filter','Ativo':'Active','bidirecional':'bidirectional','única':'single','muitos-para-muitos':'many-to-many','Comparar dois arquivos':'Compare two files','Analisar vários arquivos':'Analyze multiple files','Ranking do lote':'Batch ranking','Exportar resumo do lote':'Export batch summary','Novos':'New','Resolvidos':'Resolved','Persistentes':'Persistent','Evolução por arquivo':'Trend by file','Copiar correção':'Copy fix','Compartilhar esta página':'Share this page','Diminuir a fonte':'Decrease font size','Aumentar a fonte':'Increase font size','Tamanho da fonte':'Font size','Abrir menu':'Open menu','Fechar menu':'Close menu','Seções do resultado':'Result sections','Eric Rocha — Portfólio':'Eric Rocha — Portfolio'};
+Object.assign(DICT, {
+  'por Eric Rocha': 'by Eric Rocha',
+  'Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.':
+    'Upload a .pbix (or .pbit) file and get a quality score with improvement tips. Everything runs in your browser: the file never leaves your computer.',
+  'O modelo de dados do .pbix (DataModel) é lido aqui mesmo: o XPress9 é descomprimido no navegador (WebAssembly embutido, nada é enviado) e tabelas, colunas, medidas DAX, relacionamentos e papéis de RLS entram na análise. Também são lidos os tamanhos VertiPaq e estatísticas agregadas das colunas (distintos, nulos, min/max, média) — nunca valores crus de linhas; nada sai do navegador. Para o Best Practice Analyzer completo, use o Tabular Editor.':
+    'The .pbix data model (DataModel) is read right here: XPress9 is decompressed in the browser (embedded WebAssembly, nothing is uploaded) and tables, columns, DAX measures, relationships and RLS roles enter the analysis. VertiPaq sizes and aggregate column statistics (distinct, nulls, min/max, mean) are also read — never raw row values; nothing leaves the browser. For the full Best Practice Analyzer, use Tabular Editor.',
+  'Regras da nota': 'Scoring rules',
+  'Saída do exemplo': 'Example output',
+  'Mudar para modo claro': 'Switch to light mode',
+  'Mudar para modo escuro': 'Switch to dark mode',
+  'Abrir menu': 'Open menu',
+  'Fechar menu': 'Close menu',
+  /* Receitas */
+  'Modelos prontos para adaptar. DAX usa ponto e vírgula (configuração em português); M usa vírgula.':
+    'Ready-to-adapt templates. DAX uses semicolons (Portuguese locale); M uses commas.',
+  'Acumulado no ano (YTD)': 'Year to date (YTD)',
+  'Mesmo período do ano anterior': 'Same period last year',
+  'Variação % contra o ano anterior': '% change vs. last year',
+  '% do total': '% of total',
+  'Média móvel de 3 meses': '3-month moving average',
+  'Curva ABC (% acumulado)': 'ABC curve (cumulative %)',
+  'Ranking dinâmico': 'Dynamic ranking',
+  'Tabela Calendário': 'Calendar table',
+  'Parâmetro de caminho': 'Path parameter',
+  'Remover duplicatas e vazios': 'Remove duplicates and blanks',
+  'Despivotar colunas de meses': 'Unpivot month columns',
+  'Combinar CSVs de uma pasta': 'Combine CSVs from a folder',
+  'Mesclar consultas (left join)': 'Merge queries (left join)',
+  'Copiado': 'Copied',
+  /* Configurações */
+  'Ajuste os limites e os pesos da nota. Ficam salvos neste navegador e valem a partir da próxima análise. O histórico de notas por arquivo (apenas nome e nota) também fica só aqui.':
+    'Adjust the limits and score weights. They are saved in this browser and apply from the next analysis. The per-file score history (name and score only) also stays here.',
+  'Máx. visuais por página': 'Max visuals per page',
+  'Máx. segmentações por página': 'Max slicers per page',
+  'Máx. etapas por consulta M': 'Max steps per M query',
+  'Peso: crítico': 'Weight: critical',
+  'Peso: atenção': 'Weight: warning',
+  'Peso: sugestão': 'Weight: suggestion',
+  'Restaurar padrão': 'Restore defaults',
+  /* Navegação de seções */
+  'Visão geral': 'Overview',
+  'Nota e resumo': 'Score and summary',
+  'Diagnóstico': 'Diagnosis',
+  'Detalhamento': 'Details',
+  'Exportar': 'Export',
+  /* Biblioteca DAX */
+  'Guia de consulta: abra uma função para ver sintaxe, exemplo e dica de uso. Os exemplos usam tabelas fictícias (Vendas, Produto, Cliente, Calendário).':
+    'Reference guide: open a function to see syntax, example and usage tip. Examples use fictional tables (Vendas, Produto, Cliente, Calendário).',
+  'Todas': 'All',
+  'Agregação': 'Aggregation',
+  'Lógica': 'Logic',
+  'Filtro': 'Filter',
+  'Inteligência de tempo': 'Time intelligence',
+  'Data e hora': 'Date and time',
+  'Texto': 'Text',
+  'Tabela e relacionamento': 'Table and relationships',
+  'Variáveis': 'Variables',
+  'Matemática': 'Math',
+  'funções': 'functions',
+  'usada em': 'used in',
+  'medida(s) do seu arquivo': 'measure(s) in your file',
+  'Funções usadas nas medidas do seu arquivo': 'Functions used in your file measures',
+  'Atalho para estudar o que o seu modelo já usa:': 'Shortcut to study what your model already uses:'
+});
 function tr(root){if(!EN)return;document.documentElement.lang='en';document.title='PBIX Analyzer';
  var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);var n;
  while(n=w.nextNode()){var t=n.nodeValue;for(var k in DICT){if(t.indexOf(k)>=0)t=t.split(k).join(DICT[k])}n.nodeValue=t}
