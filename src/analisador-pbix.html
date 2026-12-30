@@ -217,9 +217,98 @@ body{padding-left:0!important}
   #nav .nav-links button{padding:11px 6px;font-size:.88rem}
   #nav #n3{padding:11px 6px}
 }
+
+/* ===== v1.5.0: hierarquia, grade de 8 e escala enxuta (conteudo; topo replicado do portfolio intacto) =====
+   Escala do conteudo em 5 degraus: 64 nota/display, 32 titulo, 20 subtitulo/contador,
+   16 corpo/apoio, 12 legenda. Espacamentos em multiplos de 8 (4 = meio passo). */
+:root{--fs-display:64px;--fs-title:32px;--fs-head:20px;--fs-body:16px;--fs-cap:12px}
+body{font-size:var(--fs-body)}
+main{padding:32px 16px 64px;font-size:var(--fs-body);line-height:1.5}
+main h1{font-size:var(--fs-title);line-height:1.125;margin:0 0 8px}
+main h1 span{padding:0 8px}
+main .byline{font-size:var(--fs-body);margin:0 0 16px}
+main .sub{font-size:var(--fs-body);margin:0 0 24px;max-width:720px}
+#drop{padding:40px 24px}
+#drop b{font-size:var(--fs-head);line-height:1.2;margin:0 0 8px}
+#drop small{display:block;font-size:var(--fs-body)}
+#demoCall{font-size:var(--fs-body);font-weight:700;padding:16px 24px;min-height:56px;margin:8px 0}
+main .card{padding:24px;margin-top:16px}
+main h2{font-size:var(--fs-head);line-height:1.2;margin:40px 0 16px}
+main h3{font-size:var(--fs-body)}
+/* resultado: a nota domina; veredito e barras em segundo plano; contadores depois */
+main .top{gap:32px}
+main .ring{width:160px;height:160px}
+main .ring div{width:128px;height:128px;font-size:var(--fs-display);font-weight:800;line-height:1;letter-spacing:-.03em}
+main .top>div:nth-child(2)>b{font-size:var(--fs-head)!important;line-height:1.2}
+main .top>div:nth-child(2)>div{font-size:var(--fs-body)!important;margin-top:8px!important}
+main .bars{gap:8px}
+main .bar{font-size:var(--fs-cap);grid-template-columns:128px 1fr 32px;gap:8px}
+main .stats{gap:8px;margin-top:24px}
+main .stat{padding:16px}
+main .stat b{font-size:var(--fs-head);line-height:1.2;margin:0 0 4px}
+main .stat span{font-size:var(--fs-cap)}
+main .card details{margin-top:16px!important;padding:16px!important;border-radius:8px!important}
+main .card details>div{font-size:var(--fs-body)!important;margin-top:16px!important;padding-left:16px!important}
+main .card details div{padding-left:16px!important;margin-top:8px!important}
+main .card details ul{margin:4px 0 0!important;padding-left:24px!important}
+/* achados: um destaque por cartao (titulo), detalhe e correcao em apoio */
+main .f{padding:16px;margin:8px 0;border-left-width:4px}
+main .f .tag{font-size:var(--fs-cap)}
+main .f>b{font-size:var(--fs-body);line-height:1.375;margin:4px 0 0}
+main .f p,main .f .fix{font-size:var(--fs-body);margin:8px 0 0}
+main .ok{font-size:var(--fs-body);margin:8px 0}
+main .chips{gap:8px;margin:8px 0}
+main .chips span{font-size:var(--fs-cap);padding:4px 12px}
+main table{font-size:var(--fs-cap)}
+main th,main td{padding:8px}
+main .wf{gap:16px;margin-top:16px}
+main .wf h3{font-size:var(--fs-cap);margin:0 0 8px}
+main .lg,main .todo,main .note{font-size:var(--fs-body)}
+main .todo{margin:16px 0 0;padding-left:24px}
+main .todo li{margin:4px 0}
+main .note{margin-top:32px}
+main footer.byline{margin-top:40px;padding-top:16px}
+/* biblioteca/receitas/regras */
+main .lib-bar{gap:8px;margin:16px 0}
+main #lq{font-size:var(--fs-body);padding:8px 16px;min-height:48px}
+main .lcat{display:flex;flex-wrap:wrap;gap:8px}
+main .lcat button{font-size:var(--fs-cap);padding:8px 16px;min-height:40px}
+main details.lf{margin:8px 0}
+main details.lf summary{font-size:var(--fs-body);padding:16px;gap:8px}
+main .lf .lc,main .lf .lu,main .lf h4{font-size:var(--fs-cap)}
+main .lf .lu{padding:0 8px}
+main .lf .lb{font-size:var(--fs-body);padding:0 16px 16px}
+main .lf pre{font-size:var(--fs-cap);margin:8px 0;padding:16px}
+main .lf h4{margin:16px 0 4px}
+main .fnb{font-size:var(--fs-cap);padding:8px 16px;min-height:40px;margin:4px 4px 0 0}
+/* barras de acoes do resultado (CSS injetado em tempo de execucao) */
+main .qk-bar{margin:16px 0;padding:16px;border-radius:8px}
+main .qk-meta{font-size:var(--fs-body);margin:0 0 16px}
+main .qk-row{gap:8px}
+main .qk-row+.qk-row{margin-top:16px}
+main .qk-btn,main .qk-search{font-size:var(--fs-body);padding:8px 16px;min-height:48px}
+main .qk-count,main .qk-hint{font-size:var(--fs-cap)}
+main .qk-hint{margin:8px 0 0}
+main #hist .card,main #out .card{margin-top:16px}
+
+main #hist ul{margin:8px 0!important;padding-left:24px!important}
+main #hist button{padding:8px 16px!important;min-height:40px}
+main #cfgb label{margin:8px 16px 8px 0!important}
+main #cfgb input{padding:8px}
+main .qk-btn{margin:0!important}
+main .lg[style]{margin-top:8px!important}
+@media(max-width:640px){
+  main{padding:24px 16px 48px}
+  main .top{gap:24px}
+  main .ring{width:144px;height:144px}
+  main .ring div{width:112px;height:112px}
+  main .bar{grid-template-columns:112px 1fr 32px}
+  main .card{padding:16px}
+  #drop{padding:32px 16px}
+}
 </style></head><body><nav id="nav" aria-label="Navegação"><div class="nav-in"><a class="brand" href="https://ericvrocha.github.io/portfolio/" aria-label="Eric Rocha — Portfólio"><span class="bars-logo" aria-hidden="true"><i></i><i></i><i></i></span><span>Eric Rocha<small>Analisador de PBIX</small></span></a><div class="nav-links" id="navLinks"><button type="button" id="n0">Enviar arquivo</button><button type="button" id="n3">Ver exemplo</button><button type="button" id="n2">Biblioteca de funções DAX</button><button type="button" id="n4">Receitas DAX e M</button><button type="button" id="n5">Regras e histórico</button></div><button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="themeBtn" aria-label="Mudar para modo claro" title="Mudar para modo claro"><svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><div class="font-ctl" role="group" aria-label="Tamanho da fonte"><button type="button" id="fontDown" data-font-step="-1" aria-label="Diminuir a fonte" title="Diminuir a fonte">A−</button><button type="button" id="fontUp" data-font-step="1" aria-label="Aumentar a fonte" title="Aumentar a fonte">A+</button></div><button type="button" class="icon-btn" id="shareBtn" aria-label="Compartilhar esta página" title="Compartilhar esta página"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></button><a class="btn-nav" href="https://github.com/ericvrocha/Analisador-PBIX" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span class="btn-nav-text">GitHub</span></a></div></nav><div id="navd" aria-label="Seções do resultado"></div><div class="toast" id="toast" role="status" hidden></div><script>(function(){try{var y=sessionStorage.getItem('pbix-scroll');if(y===null)return;var o=sessionStorage.getItem('pbix-nav-open');sessionStorage.removeItem('pbix-scroll');sessionStorage.removeItem('pbix-nav-open');if(o==='1'){document.getElementById('nav').classList.add('open');var m=document.getElementById('menuBtn');if(m){m.setAttribute('aria-expanded','true');m.setAttribute('aria-label',new URLSearchParams(location.search).get('lang')==='en'?'Close menu':'Fechar menu')}}if('scrollRestoration' in history)history.scrollRestoration='manual';var go=function(){window.scrollTo(0,parseInt(y,10)||0)};requestAnimationFrame(go);window.addEventListener('load',go)}catch(e){}})();</script><main>
 <h1>Analisador de <span>PBIX</span></h1><p class="byline">por Eric Rocha · <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> · <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a></p>
-<p class="sub">v1.4.2 · Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
+<p class="sub">v1.5.0 · Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
 <div id="drop"><b>Arraste o .pbix aqui ou clique para escolher</b><small>Relatório, Power Query, desempenho, acessibilidade e governança</small></div>
 <input id="fi" type="file" accept=".pbix,.pbit,.zip" hidden>
 <p style="text-align:center;margin:12px 0"><button type="button" id="demoCall">Não tem um arquivo? Teste com o exemplo</button></p>
