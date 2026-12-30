@@ -25,6 +25,8 @@ jobs:
           node tests/teste_vertipaq.mjs /tmp/vetores-vertipaq
       - name: Testes do núcleo de regras (página + CLI)
         run: node tests/teste_regras.mjs
+      - name: Teste anti-mistura PT/EN
+        run: node tests/teste_i18n.mjs
       - name: Instalar Playwright e Chromium
         run: |
           pip install playwright
