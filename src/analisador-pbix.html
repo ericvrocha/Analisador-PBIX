@@ -2259,7 +2259,7 @@ function render(file,pages,types,s){
     const gp=df(pv.pg,snap.pg),gq=df(pv.q,snap.q),gd=df(pv.d,snap.d),nf=[...snap.f].filter(x=>!pv.f.has(x)),rf=[...pv.f].filter(x=>!snap.f.has(x)),dl=sc-pv.sc;
     const body=L('Páginas adicionadas',gp.a)+L('Páginas removidas',gp.r)+L('Páginas com número de visuais alterado',gp.c)+L('Consultas M adicionadas',gq.a)+L('Consultas M removidas',gq.r)+L('Consultas M alteradas',gq.c)+L('Medidas DAX adicionadas',gd.a)+L('Medidas DAX removidas',gd.r)+L('Medidas DAX alteradas',gd.c)+L('Novos alertas',nf)+L('Alertas resolvidos',rf);
     h+=`<h2>Comparação com a análise anterior</h2><div class='lg'>Comparando <b>${E(snap.name)}</b> com <b>${E(pv.name)}</b>, o arquivo analisado antes nesta sessão (nada é armazenado).</div><div class='card'><b>Nota: ${pv.sc} → ${sc} (${dl>0?'+':''}${dl})</b>${body||'<p>Nenhuma diferença encontrada nos itens comparados.</p>'}</div>`}
-  if(X.th){const t=X.th,sw=c=>`<span title='${E(c)}' style='display:inline-block;width:26px;height:26px;border-radius:6px;margin:0 4px 4px 0;background:${c};border:1px solid var(--bd)'></span>`;
+  if(X.th){const t=X.th,sw=c=>`<span title='${E(c)}' style='display:inline-block;width:26px;height:26px;border-radius:6px;margin:0 4px 4px 0;background:${/^#[0-9a-fA-F]{3,8}$/.test(c)?c:'transparent'};border:1px solid var(--bd)'></span>`;
     h+=`<h2>Tema e contraste</h2><div class='card'><b>${E(t.name)}</b><p>${t.cols.map(sw).join('')}</p><p>Fundo ${E(t.bg)} · Texto ${E(t.fg||'-')}${t.fg?' · contraste '+t.r.toFixed(1)+':1':''} · Fontes: ${E(t.fonts.join(', ')||'-')} · Cores com contraste abaixo de 3:1: ${I(t.bad)}</p></div>`}
   if(X.mj&&A(X.mj.tables).length){const TB=A(X.mj.tables).slice(0,30).map(t=>S(O(t).name,40)),RL=A(X.mj.relationships).slice(0,200).map(r=>O(r)),W=640,H0=360,pos=new Map(TB.map((n,i)=>[n,[W/2+250*Math.cos(2*Math.PI*i/TB.length-Math.PI/2),H0/2+140*Math.sin(2*Math.PI*i/TB.length-Math.PI/2)]]));
     const c1=r=>(S(r.fromCardinality,8)||'many')==='many'?'*':'1',c2=r=>(S(r.toCardinality,8)||'one')==='many'?'*':'1';let sv=`<svg viewBox='0 0 ${W} ${H0}'>`;
@@ -2946,7 +2946,7 @@ function enhance2(){var out=document.getElementById('out');if(!out||!out.querySe
   var fs=[].slice.call(e.target.files).slice(0,2);var box=bar.querySelector('.s5-cmp');
   if(fs.length<2){box.textContent='Selecione dois arquivos JSON exportados (antes e depois).';return}
   try{var a=JSON.parse(await fs[0].text()),b=JSON.parse(await fs[1].text());var c=compare(a,b);
-   box.innerHTML='<p><b>Comparação:</b> nota '+c.notaAntes+' → '+c.notaDepois+' ('+(c.delta>=0?'+':'')+c.delta+') · '
+   box.innerHTML='<p><b>Comparação:</b> nota '+E(c.notaAntes)+' → '+E(c.notaDepois)+' ('+(c.delta>=0?'+':'')+E(c.delta)+') · '
    +c.novos.length+' novo(s) · '+c.resolvidos.length+' resolvido(s) · '+c.mantidos+' mantido(s)</p>'
    +(c.novos.length?'<p><b>Novos:</b> '+c.novos.map(function(f){return E(f.achado)}).join('; ')+'</p>':'')
    +(c.resolvidos.length?'<p><b>Resolvidos:</b> '+c.resolvidos.map(function(f){return E(f.achado)}).join('; ')+'</p>':'');
@@ -2962,10 +2962,10 @@ var EN=new URLSearchParams(location.search).get('lang')==='en';
 var grupos={};a.forEach(function(x){(grupos[x.arquivo]=grupos[x.arquivo]||[]).push(x)});
 var evol=Object.keys(grupos).map(function(nome){var g=grupos[nome];if(g.length<2)return '';
  var d=g[g.length-1].nota-g[0].nota;
- return '<li><b>'+nome+'</b>: '+g.map(function(x){return x.nota}).join(' → ')+' ('+(d>=0?'+':'')+d+')</li>'}).filter(Boolean).join('');
+ return '<li><b>'+E(nome)+'</b>: '+g.map(function(x){return E(x.nota)}).join(' → ')+' ('+(d>=0?'+':'')+E(d)+')</li>'}).filter(Boolean).join('');
 h.innerHTML="<div style='border:1px solid var(--bd);border-radius:16px;padding:14px;margin:14px 0;background:var(--cd)'><b>"+(EN?'Analysis history (this browser only)':'Histórico de análises (só neste navegador)')+"</b>"
 +(evol?"<div style='margin-top:8px'><b>"+(EN?'Trend by file':'Evolução por arquivo')+"</b><ul style='margin:4px 0;padding-left:18px'>"+evol+"</ul></div>":'')
-+"<ul style='margin:8px 0;padding-left:18px'>"+a.slice().reverse().map(function(x){return '<li>'+x.data+' · '+x.arquivo+' · <b>'+x.nota+'/100</b> · '+x.achados+(EN?' findings':' achados')+'</li>'}).join('')+"</ul><button type='button' id='histClear' style='border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer'>"+(EN?'Clear history':'Limpar histórico')+"</button></div>";
++"<ul style='margin:8px 0;padding-left:18px'>"+a.slice().reverse().map(function(x){return '<li>'+E(x.data)+' · '+E(x.arquivo)+' · <b>'+E(x.nota)+'/100</b> · '+E(x.achados)+(EN?' findings':' achados')+'</li>'}).join('')+"</ul><button type='button' id='histClear' style='border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer'>"+(EN?'Clear history':'Limpar histórico')+"</button></div>";
 var c=document.getElementById('histClear');if(c)c.onclick=function(){save([]);render()}}
 var navEl=document.getElementById('nav'),mb=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
 var ENM=new URLSearchParams(location.search).get('lang')==='en',RMQ=matchMedia('(prefers-reduced-motion: reduce)'),menuTarget=null,menuAnim=null;
@@ -3040,7 +3040,7 @@ document.getElementById('cmpFiles').addEventListener('change',async function(e){
  var d=(b.score||0)-(a.score||0);
  var li=function(arr){return arr.length?'<ul>'+arr.map(function(f){return '<li>'+esc(f.t)+'</li>'}).join('')+'</ul>':'<p>—</p>'};
  var div=document.createElement('div');div.className='card';div.id='cmpResult';
- div.innerHTML='<h2>'+L.cmp+'</h2><p><b>'+L.before+':</b> '+esc(a.name)+' — <b>'+a.score+'/100</b> · <b>'+L.after+':</b> '+esc(b.name)+' — <b>'+b.score+'/100</b> ('+(d>=0?'+':'')+d+')</p>'
+ div.innerHTML='<h2>'+L.cmp+'</h2><p><b>'+L.before+':</b> '+esc(a.name)+' — <b>'+esc(a.score)+'/100</b> · <b>'+L.after+':</b> '+esc(b.name)+' — <b>'+esc(b.score)+'/100</b> ('+(d>=0?'+':'')+esc(d)+')</p>'
  +'<h3>'+L.neu+' ('+novos.length+')</h3>'+li(novos)+'<h3>'+L.res+' ('+resolvidos.length+')</h3>'+li(resolvidos)
  +'<h3>'+L.per+' ('+persist.length+')</h3>'+li(persist);
  out.insertBefore(div,out.firstChild);div.scrollIntoView({behavior:'smooth',block:'start'})});
