@@ -73,6 +73,7 @@ Todos os arquivos de teste são sintéticos, gerados por programa. Não há dado
 ## Novidades (25/12/2026)
 
 - Exportar análise em **HTML**, **PDF** (imprimir) e **Markdown**, além de JSON/CSV.
+- **Formato das exportações JSON/CSV da página**: chaves/cabeçalhos e valores de categoria/severidade seguem o idioma selecionado. Em PT, o esquema é o de sempre (`arquivo`, `nota`, `achados[].categoria/severidade/achado/detalhe/comoCorrigir`, severidade `critico`/`aviso`/`sugestao`); em EN (`?lang=en`), vira `file`, `score`, `findings[].category/severity/finding/detail/howToFix`, severidade `critical`/`warning`/`suggestion` (CSV: `category;severity;finding;detail;how_to_fix`). A comparação de versões aceita JSON nos dois esquemas, inclusive misturados. A CLI mantém o esquema em português.
 - **Comparar duas versões**: selecione dois JSON exportados (antes/depois) e veja nota, achados novos e resolvidos.
 - **English**: abra com `?lang=en` (alternância PT/EN na navegação). [README in English](README.en.md)
 - Novas regras: RLS (papéis sem filtro / campos pessoais sem RLS), atualização incremental, cardinalidade (sem declaração, um-para-um, muitos-para-muitos) e medidas sem pasta de exibição.
