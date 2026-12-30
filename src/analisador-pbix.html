@@ -2344,25 +2344,245 @@ Tabela e relacionamento~SELECTCOLUMNS~SELECTCOLUMNS(Tabela; "Nome"; Expressão; 
 Variáveis~VAR~VAR Nome = Expressão   RETURN Resultado~Guarda um resultado em variável. Calcula uma vez, evita repetição e deixa o código legível.~Margem = VAR Receita = [Total Vendas] ⏎ VAR Custo = [Total Custo] ⏎ RETURN DIVIDE(Receita - Custo; Receita)~Variáveis são avaliadas no contexto onde foram definidas, não onde são usadas. Dê nomes claros.
 Matemática~ROUND~ROUND(Número; Casas)~Arredonda para o número de casas decimais indicado. ROUNDUP e ROUNDDOWN forçam o sentido.~Preço Final = ROUND([Preço] * 1,1; 2)~Casas negativas arredondam à esquerda da vírgula: ROUND(1234; -2) = 1200.
 Matemática~ABS~ABS(Número)~Devolve o valor absoluto (sem sinal).~Desvio = ABS([Real] - [Meta])~Útil para medir distância entre real e meta sem se preocupar com o sinal.`;
-const DL=LIBRAW.split('\n').map(l=>{const p=l.split('~');return{c:p[0],n:p[1],s:p[2],d:p[3],x:(p[4]||'').split('⏎').map(z=>z.trim()).join('\n'),t:p[5]||''}});
+/* Descrições e dicas em inglês da biblioteca DAX (PT segue em LIBRAW). */
+const LIBEN={
+ "SUM": [
+  "Adds up all numeric values in a column in the current filter context.",
+  "Accepts a single column only. To add an expression row by row (Qty * Price), use SUMX."
+ ],
+ "AVERAGE": [
+  "Arithmetic average of the values in a column. Ignores blanks and text.",
+  "For a weighted average or one calculated row by row, use AVERAGEX."
+ ],
+ "COUNT": [
+  "Counts cells containing a number (or date) in the column. Ignores blanks and text.",
+  "To count table rows use COUNTROWS; for any type of value, COUNTA."
+ ],
+ "COUNTROWS": [
+  "Counts the rows of a table or table expression, with filters already applied.",
+  "The clearest way to count records. It also accepts filtered tables: COUNTROWS(FILTER(...))."
+ ],
+ "DISTINCTCOUNT": [
+  "Counts the unique values in a column (blank counts as one value).",
+  "If you need to ignore blanks, use DISTINCTCOUNTNOBLANK."
+ ],
+ "MAX": [
+  "Largest value in a column, or the larger of two scalar values.",
+  "With two expressions it becomes a comparison (e.g. MAX(0; [Balance])). MIN works the same way."
+ ],
+ "MIN": [
+  "Smallest value in a column, or the smaller of two values.",
+  "Useful for finding period boundaries and for capping values: MIN([Target]; [Actual])."
+ ],
+ "SUMX": [
+  "Iterator: evaluates the expression on each row of the table and adds up the results.",
+  "The X family (AVERAGEX, MAXX, COUNTX...) always has row context. Avoid iterating huge tables unnecessarily."
+ ],
+ "AVERAGEX": [
+  "Calculates the expression on each row and returns the average of the results.",
+  "Combine with VALUES to build an \"average of sums\" (average per customer, per month, etc.)."
+ ],
+ "RANKX": [
+  "Rank position of an item, comparing the expression across all rows of the table.",
+  "Use ALL on the table so the ranking does not change when a filter is applied. The default order is DESC (largest = 1st)."
+ ],
+ "IF": [
+  "Returns one value if the condition is true and another if it is false (blank, if omitted).",
+  "For many chained conditions prefer SWITCH, which is more readable."
+ ],
+ "SWITCH": [
+  "Compares an expression against several values and returns the result of the first one that matches.",
+  "SWITCH(TRUE(); ...) lets you use conditions with > and <. Order matters: the first true one wins."
+ ],
+ "IFERROR": [
+  "Returns the expression; if it results in an error, returns the alternative value.",
+  "It can hide real errors. For divisions, DIVIDE is safer and faster."
+ ],
+ "DIVIDE": [
+  "Safe division: if the denominator is zero or blank, returns blank (or the alternative) instead of an error.",
+  "Best practice: always use DIVIDE instead of the \"/\" operator in measures."
+ ],
+ "COALESCE": [
+  "Returns the first argument that is not blank.",
+  "Great for showing 0 instead of blank in cards and rows with no data."
+ ],
+ "ISBLANK": [
+  "True if the value is blank (BLANK). Zero and empty text are not BLANK.",
+  "Blank is different from 0 and from \"\". Test for what you actually expect."
+ ],
+ "CALCULATE": [
+  "The most important function in DAX: evaluates an expression while changing (or creating) the filter context.",
+  "Simple boolean filters (column = value) replace existing filters on the same column. For tables, use FILTER."
+ ],
+ "FILTER": [
+  "Returns the table with only the rows where the condition is true (iterates row by row).",
+  "Slower than a direct boolean filter in CALCULATE. Use it when the condition depends on a measure or several columns."
+ ],
+ "ALL": [
+  "Removes filters from a table or columns. As a table function, returns all rows ignoring filters.",
+  "Inside CALCULATE it works as \"clear filter\". If you only want to clear, REMOVEFILTERS makes the intent clearer."
+ ],
+ "REMOVEFILTERS": [
+  "Removes filters (can only be used as a CALCULATE modifier). Equivalent to ALL in that use.",
+  "More readable than ALL when the goal is only to clear filters."
+ ],
+ "ALLEXCEPT": [
+  "Removes all filters from the table, except those on the listed columns.",
+  "Ideal for \"share within the group\" while keeping only the category filtered."
+ ],
+ "ALLSELECTED": [
+  "Removes filters from the inner context, but keeps the outer filters (slicers and page filters).",
+  "The total reflects what the user selected, not the model's absolute total."
+ ],
+ "VALUES": [
+  "Returns the unique values visible in the current context (a one-column table).",
+  "May include a blank row if there are unmatched keys. Useful as an iteration table."
+ ],
+ "SELECTEDVALUE": [
+  "Returns the column value when exactly one is visible; otherwise, the alternative (or blank).",
+  "Perfect for dynamic titles and slicer parameters."
+ ],
+ "HASONEVALUE": [
+  "True if only one value of the column is visible in the context.",
+  "SELECTEDVALUE usually solves it with less code."
+ ],
+ "KEEPFILTERS": [
+  "In CALCULATE, adds the filter instead of replacing the existing filter on the column (it intersects).",
+  "Useful when the user's filter must keep applying together with yours."
+ ],
+ "TREATAS": [
+  "Applies the values of a table as a filter on columns of another table, even without a relationship.",
+  "Great for connecting tables with no physical relationship."
+ ],
+ "TOPN": [
+  "Returns the first N rows of the table according to the sorting expression.",
+  "Ties may return more than N rows. It usually goes inside CALCULATE or an iterator."
+ ],
+ "ISFILTERED": [
+  "True if there is a direct filter on the column or table.",
+  "Considers direct filters only; ISCROSSFILTERED also includes indirect filters."
+ ],
+ "ISINSCOPE": [
+  "True when the column is the current level of a hierarchy in the matrix.",
+  "The standard pattern for controlling what shows in matrix subtotals and totals."
+ ],
+ "TOTALYTD": [
+  "Year-to-date cumulative total up to the current date in the context.",
+  "Requires a complete calendar table, with no gaps, marked as a date table. TOTALMTD and TOTALQTD follow the same pattern."
+ ],
+ "DATESYTD": [
+  "Returns the dates from the start of the year to the current date in the context. The table version of TOTALYTD.",
+  "Use it when you need to combine it with other filters inside CALCULATE."
+ ],
+ "SAMEPERIODLASTYEAR": [
+  "Returns the same period from the previous year as the filtered period.",
+  "The base for YoY comparisons: Change % = DIVIDE([Total Sales] - [Sales PY]; [Sales PY])."
+ ],
+ "DATEADD": [
+  "Shifts the context dates by N days, months, quarters or years (positive or negative).",
+  "Units: DAY, MONTH, QUARTER, YEAR. Works best with complete periods."
+ ],
+ "DATESINPERIOD": [
+  "Returns the dates within a period that starts (or ends) on a date, spanning N units.",
+  "The \"last N months\" pattern (moving average, rolling cumulative)."
+ ],
+ "PREVIOUSMONTH": [
+  "Returns all dates of the month before the first day of the current context.",
+  "PREVIOUSDAY, PREVIOUSQUARTER and PREVIOUSYEAR also exist."
+ ],
+ "TODAY": [
+  "Returns today's date, with no time, according to the clock of whoever opens the report (service: UTC).",
+  "In the Power BI service it uses UTC, which can roll the day over earlier in Brazil. Consider adjusting the time zone."
+ ],
+ "DATE": [
+  "Creates a date from year, month and day.",
+  "Accepts month 13 as January of the next year, which helps in period calculations."
+ ],
+ "YEAR": [
+  "Extracts the year from a date. MONTH and DAY do the same for month and day.",
+  "For calendar columns, prefer creating year/month columns in the date table."
+ ],
+ "EOMONTH": [
+  "Returns the last day of the month, N months before or after the date.",
+  "With Months = -1, add 1 day and you get the first day of the current month."
+ ],
+ "DATEDIFF": [
+  "Counts how many units (DAY, MONTH, YEAR...) there are between two dates.",
+  "It counts boundaries crossed, not complete periods: Dec 31 to Jan 1 already counts as 1 year."
+ ],
+ "FORMAT": [
+  "Converts a value to text using a format (e.g. \"0.0%\", \"yyyy-mm-dd\", \"mmm/yy\").",
+  "The result is text, not a number: it sorts alphabetically. Use \"Sort by column\" for months."
+ ],
+ "CONCATENATEX": [
+  "Iterates a table and joins the results into a single text, with a separator.",
+  "Great for showing the list of selected items in a card."
+ ],
+ "LEFT": [
+  "Returns the first N characters of a text. RIGHT takes from the end, MID from the middle.",
+  "To find positions use SEARCH (case-insensitive) or FIND (case-sensitive)."
+ ],
+ "SUBSTITUTE": [
+  "Replaces all occurrences of a text with another (or only the Nth one).",
+  "It is case-sensitive."
+ ],
+ "RELATED": [
+  "Brings a value from the table on the \"one\" side of the relationship, starting from a row on the \"many\" side.",
+  "Only works in row context (calculated column or iterator). It follows the active relationship."
+ ],
+ "RELATEDTABLE": [
+  "Returns the related rows from the \"many\" side for the current row on the \"one\" side.",
+  "It is the inverse path of RELATED; ideal in dimension calculated columns."
+ ],
+ "USERELATIONSHIP": [
+  "Activates an inactive relationship only during the CALCULATE.",
+  "The pattern for several dates on the same fact table (order, delivery, payment)."
+ ],
+ "SUMMARIZE": [
+  "Groups the table by the listed columns and returns one row per combination.",
+  "To add calculated columns, prefer ADDCOLUMNS(SUMMARIZE(...); ...)."
+ ],
+ "ADDCOLUMNS": [
+  "Returns the table with extra calculated columns. The expression is evaluated on each row.",
+  "In measures, use CALCULATE or a measure when referencing values to force context transition."
+ ],
+ "SELECTCOLUMNS": [
+  "Returns a table with only the chosen columns/expressions, renamed however you like.",
+  "Useful for creating lightweight helper tables."
+ ],
+ "VAR": [
+  "Stores a result in a variable. It calculates once, avoids repetition and keeps the code readable.",
+  "Variables are evaluated in the context where they were defined, not where they are used. Give them clear names."
+ ],
+ "ROUND": [
+  "Rounds to the given number of decimal places. ROUNDUP and ROUNDDOWN force the direction.",
+  "Negative places round to the left of the decimal point: ROUND(1234; -2) = 1200."
+ ],
+ "ABS": [
+  "Returns the absolute value (no sign).",
+  "Useful for measuring the distance between actual and target without worrying about the sign."
+ ]
+};
+const LIBCATEN={'Agregação':'Aggregation','Lógica':'Logic','Filtro':'Filter','Inteligência de tempo':'Time intelligence','Data e hora':'Date and time','Texto':'Text','Tabela e relacionamento':'Table and relationships','Variáveis':'Variables','Matemática':'Math'};
+const DL=LIBRAW.split('\n').map(l=>{const p=l.split('~');const e=LIBEN[p[1]]||[];return{c:p[0],ce:LIBCATEN[p[0]]||p[0],n:p[1],s:p[2],d:p[3],de:e[0]||p[3],x:(p[4]||'').split('⏎').map(z=>z.trim()).join('\n'),t:p[5]||'',te:e[1]||p[5]||''}});
 const DLC=[...new Set(DL.map(f=>f.c))];let LC='',LU=new Map(),LBUILT=0;
 const fnKey=f=>f.n.split(' ')[0];
 const fnRe=f=>new RegExp('\\b'+fnKey(f)+(fnKey(f)==='VAR'?'\\b':'\\s*\\('),'i');
 function fnUsed(expr){return DL.filter(f=>fnRe(f).test(expr)).map(f=>f.n)}
 function libList(){const q=$('#lq').value.trim().toLowerCase();
-  const r=DL.filter(f=>(!LC||f.c===LC)&&(!q||(f.n+' '+f.c+' '+f.d+' '+f.s).toLowerCase().includes(q)));
-  $('#lcount').textContent=r.length+' de '+DL.length+' funções';
+  const r=DL.filter(f=>(!LC||f.c===LC)&&(!q||(f.n+' '+f.c+' '+f.ce+' '+f.d+' '+f.de+' '+f.t+' '+f.te+' '+f.s).toLowerCase().includes(q)));
+  $('#lcount').textContent=LANGEN?r.length+' of '+DL.length+' functions':r.length+' de '+DL.length+' funções';
   $('#llist').innerHTML=r.length?r.map(f=>{const u=LU.get(f.n)||0;
-    return `<details class='lf' id='fn-${E(fnKey(f))}'><summary><b>${E(f.n)}</b><span class='lc'>${E(f.c)}</span>${u?`<span class='lu'>usada em ${I(u)} medida(s) do seu arquivo</span>`:''}<span class='lg' style='flex-basis:100%'>${E(f.d)}</span></summary><div class='lb'><h4>Sintaxe</h4><pre>${E(f.s)}</pre><h4>Exemplo</h4><pre>${E(f.x)}</pre><h4>Dica</h4>${E(f.t)}</div></details>`}).join(''):"<div class='lg'>Nenhuma função encontrada para esta busca.</div>"}
+    return `<details class='lf' id='fn-${E(fnKey(f))}'><summary><b>${E(f.n)}</b><span class='lc'>${E(LANGEN?f.ce:f.c)}</span>${u?`<span class='lu'>${LANGEN?'used in':'usada em'} ${I(u)} ${LANGEN?'measure(s) in your file':'medida(s) do seu arquivo'}</span>`:''}<span class='lg' style='flex-basis:100%'>${E(LANGEN?f.de:f.d)}</span></summary><div class='lb'><h4>${LANGEN?'Syntax':'Sintaxe'}</h4><pre>${E(f.s)}</pre><h4>${LANGEN?'Example':'Exemplo'}</h4><pre>${E(f.x)}</pre><h4>${LANGEN?'Tip':'Dica'}</h4>${E(LANGEN?f.te:f.t)}</div></details>`}).join(''):"<div class='lg'>"+(LANGEN?'No function found for this search.':'Nenhuma função encontrada para esta busca.')+"</div>"}
 function renderLib(dx){LU=new Map();A(dx).forEach(m=>fnUsed(m.expr).forEach(n=>LU.set(n,(LU.get(n)||0)+1)));
-  if(!LBUILT){LBUILT=1;$('#libb').innerHTML=`<div class='lg'>Guia de consulta: abra uma função para ver sintaxe, exemplo e dica de uso. Os exemplos usam tabelas fictícias (Vendas, Produto, Cliente, Calendário). No Power BI em português, o separador de argumentos pode ser ponto e vírgula ou vírgula, conforme a configuração regional.</div><div class='lib-bar'><input id='lq' type='search' placeholder='Buscar função, categoria ou palavra (ex.: acumulado, filtro)' aria-label='Buscar função DAX'></div><div class='lcat chips' id='lcats'></div><div id='lused'></div><div class='lg' id='lcount' style='margin:8px 0 2px'></div><div id='llist'></div>`;
+  if(!LBUILT){LBUILT=1;$('#libb').innerHTML=`<div class='lg'>${LANGEN?'Reference guide: open a function to see its syntax, example and usage tip. The examples use fictional tables (Vendas, Produto, Cliente, Calendário). In Power BI, the argument separator can be a semicolon or a comma, depending on the regional settings.':'Guia de consulta: abra uma função para ver sintaxe, exemplo e dica de uso. Os exemplos usam tabelas fictícias (Vendas, Produto, Cliente, Calendário). No Power BI em português, o separador de argumentos pode ser ponto e vírgula ou vírgula, conforme a configuração regional.'}</div><div class='lib-bar'><input id='lq' type='search' placeholder='${LANGEN?'Search function, category or keyword (e.g.: cumulative, filter)':'Buscar função, categoria ou palavra (ex.: acumulado, filtro)'}' aria-label='${LANGEN?'Search DAX function':'Buscar função DAX'}'></div><div class='lcat chips' id='lcats'></div><div id='lused'></div><div class='lg' id='lcount' style='margin:8px 0 2px'></div><div id='llist'></div>`;
     $('#lq').oninput=libList;
     $('#lcats').onclick=e=>{const b=e.target.closest('button');if(!b)return;LC=b.dataset.c||'';catBtns();libList()}}
   catBtns();
   const us=[...LU].sort((a,b)=>b[1]-a[1]);
-  $('#lused').innerHTML=us.length?`<div class='card' style='margin:10px 0'><b>Funções usadas nas medidas do seu arquivo</b><div class='lg' style='margin:4px 0'>Atalho para estudar o que o seu modelo já usa:</div>${us.map(([n,c])=>`<button type='button' class='fnb' data-fn='${E(n)}'>${E(n)} · ${I(c)}</button>`).join('')}</div>`:'';
+  $('#lused').innerHTML=us.length?`<div class='card' style='margin:10px 0'><b>${LANGEN?'Functions used in your file measures':'Funções usadas nas medidas do seu arquivo'}</b><div class='lg' style='margin:4px 0'>${LANGEN?'Shortcut to study what your model already uses:':'Atalho para estudar o que o seu modelo já usa:'}</div>${us.map(([n,c])=>`<button type='button' class='fnb' data-fn='${E(n)}'>${E(n)} · ${I(c)}</button>`).join('')}</div>`:'';
   libList()}
-function catBtns(){$('#lcats').innerHTML=['',...DLC].map(c=>`<button type='button' data-c='${E(c)}' class='${c===LC?'on':''}'>${E(c||'Todas')}</button>`).join('')}
+function catBtns(){$('#lcats').innerHTML=['',...DLC].map(c=>`<button type='button' data-c='${E(c)}' class='${c===LC?'on':''}'>${E(c?(LANGEN?(LIBCATEN[c]||c):c):(LANGEN?'All':'Todas'))}</button>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fn]');if(!b)return;
   const f=DL.find(x=>x.n===b.dataset.fn);if(!f)return;LC='';$('#lq').value='';catBtns();libList();
   const d=document.getElementById('fn-'+fnKey(f));if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}});
