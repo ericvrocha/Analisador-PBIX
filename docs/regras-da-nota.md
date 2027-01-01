@@ -10,7 +10,7 @@ Cada achado pertence a uma de cinco categorias, e cada categoria recebe uma nota
 2. Desempenho
 3. Power Query
 4. Acessibilidade
-5. Governança
+5. Organização do arquivo
 
 ## Penalidade por severidade
 
