@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.5.1 — 01/01/2027
+- Categoria "Governança" renomeada para "Organização do arquivo" (EN: "File organization") em toda a ferramenta: página (barras por categoria, filtros, exportações e dicionário EN), núcleo de regras, CLI, READMEs, documentação das regras, saída do exemplo e resultados de teste registrados. Só o nome muda — as verificações, severidades, pesos e a fórmula são os mesmos, e a nota do exemplo sintético segue 20/100 com 15 achados (a categoria renomeada continua com 65, 22 de penalidades). Nenhuma chave salva no navegador guardava o nome da categoria (configurações guardam só limites e pesos; históricos, só nome do arquivo, nota e contagem de achados), então não há migração nem perda de histórico.
+
 ## v1.5.0 — 29/12/2026
 - Princípios de design aplicados ao conteúdo (hierarquia, grade de 8 e escala enxuta de fontes), sem tocar no topo/menu replicados do portfólio: a nota vira o elemento dominante do resultado (anel 112→160px, número 30→64px, com respiro ao redor), veredito e barras por categoria em segundo plano e contadores depois; na tela inicial, título (26→32px) e ação principal (botão do exemplo maior) dominam. Escala de fontes do conteúdo reduzida de 21 tamanhos distintos para 5 degraus (64 nota, 32 título, 20 subtítulo/contador, 16 corpo/apoio, 12 legenda), com o A−/A+ seguindo sobre a escala. Espaçamentos do conteúdo normalizados na grade de 8 (4 como meio passo): paddings, margens e gaps fora da grade arredondados com critério, mantendo os 44/48px de toque do topo. Só CSS; sem mudança de regras, textos, funcionalidade ou nota do exemplo (20/100, 15 achados).
 

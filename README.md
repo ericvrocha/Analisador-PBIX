@@ -3,9 +3,9 @@
 
 ![Demonstração: arrastar o arquivo e receber a nota argumentada](docs/demo.gif)
 
-**[▶ Testar agora](https://ericvrocha.github.io/Analisador-PBIX/)** — demonstração online, com exemplo de dados sintéticos. O arquivo analisado nunca sai do seu computador: todo o processamento acontece localmente, no navegador. Licença: [MIT](LICENSE). Versão atual: **v1.5.0** (29/12/2026).  [![Testes](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml/badge.svg)](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml)  **Exemplo completo:** abra a [demonstração](https://ericvrocha.github.io/Analisador-PBIX/), clique em “Ver exemplo” (arquivo sintético gerado no navegador, sem dados reais) e veja a [saída em Markdown](exemplo/saida-do-exemplo.md). **Como a nota é calculada:** [regras e pesos da nota 0–100](docs/regras-da-nota.md).
+**[▶ Testar agora](https://ericvrocha.github.io/Analisador-PBIX/)** — demonstração online, com exemplo de dados sintéticos. O arquivo analisado nunca sai do seu computador: todo o processamento acontece localmente, no navegador. Licença: [MIT](LICENSE). Versão atual: **v1.5.1** (01/01/2027).  [![Testes](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml/badge.svg)](https://github.com/ericvrocha/Analisador-PBIX/actions/workflows/testes.yml)  **Exemplo completo:** abra a [demonstração](https://ericvrocha.github.io/Analisador-PBIX/), clique em “Ver exemplo” (arquivo sintético gerado no navegador, sem dados reais) e veja a [saída em Markdown](exemplo/saida-do-exemplo.md). **Como a nota é calculada:** [regras e pesos da nota 0–100](docs/regras-da-nota.md).
 
-Ferramenta que analisa, no navegador e sem enviar o arquivo a nenhum serviço, relatórios do Power BI (`.pbix`, `.pbit` e projetos PBIP em `.zip`) e aponta problemas de layout, Power Query, modelo de dados, acessibilidade e governança. Produz uma nota de 0 a 100 e uma sugestão de decisão (corrigir antes de publicar, publicar com ressalvas ou apto à revisão final).
+Ferramenta que analisa, no navegador e sem enviar o arquivo a nenhum serviço, relatórios do Power BI (`.pbix`, `.pbit` e projetos PBIP em `.zip`) e aponta problemas de layout, Power Query, modelo de dados, acessibilidade e organização do arquivo. Produz uma nota de 0 a 100 e uma sugestão de decisão (corrigir antes de publicar, publicar com ressalvas ou apto à revisão final).
 
 A nota e a sugestão são uma triagem de boas práticas. Elas não garantem que os números do relatório estejam corretos.
 
@@ -73,7 +73,6 @@ Todos os arquivos de teste são sintéticos, gerados por programa. Não há dado
 ## Novidades (25/12/2026)
 
 - Exportar análise em **HTML**, **PDF** (imprimir) e **Markdown**, além de JSON/CSV.
-- **Formato das exportações JSON/CSV da página**: chaves/cabeçalhos e valores de categoria/severidade seguem o idioma selecionado. Em PT, o esquema é o de sempre (`arquivo`, `nota`, `achados[].categoria/severidade/achado/detalhe/comoCorrigir`, severidade `critico`/`aviso`/`sugestao`); em EN (`?lang=en`), vira `file`, `score`, `findings[].category/severity/finding/detail/howToFix`, severidade `critical`/`warning`/`suggestion` (CSV: `category;severity;finding;detail;how_to_fix`). A comparação de versões aceita JSON nos dois esquemas, inclusive misturados. A CLI mantém o esquema em português.
 - **Comparar duas versões**: selecione dois JSON exportados (antes/depois) e veja nota, achados novos e resolvidos.
 - **English**: abra com `?lang=en` (alternância PT/EN na navegação). [README in English](README.en.md)
 - Novas regras: RLS (papéis sem filtro / campos pessoais sem RLS), atualização incremental, cardinalidade (sem declaração, um-para-um, muitos-para-muitos) e medidas sem pasta de exibição.
