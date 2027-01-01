@@ -15,6 +15,6 @@ Resultado de rodar o botão **“Ver exemplo”** da [demonstração](https://er
 | Desempenho | 81 | 12 |
 | Power Query | 71 | 18 |
 | Acessibilidade | 90 | 6 |
-| Governança | 65 | 22 |
+| Organização do arquivo | 65 | 22 |
 
 A tela de resultado da demonstração mostra cada achado com título, explicação, “Como corrigir” e a ilustração “antes e depois” do layout. As exportações (Markdown, HTML/PDF, JSON/CSV) levam a explicação da nota e o “Como corrigir” de cada achado.
