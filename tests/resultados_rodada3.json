@@ -53,7 +53,7 @@
     "d": "Adicione texto alternativo aos visuais principais (Formatar > Geral > Texto alternativo) para leitores de tela, e garanta bom contraste e ordem de tabulação lógica."
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "w",
     "t": "Muitas agregações implícitas (6 contra 0 medidas)",
     "d": "Arrastar colunas numéricas direto para o visual cria somas implícitas. Crie medidas explícitas no modelo, que são reutilizáveis, testáveis e documentáveis."
@@ -175,37 +175,37 @@
     "d": "Candidatas a remoção para reduzir o modelo (confira antes: podem alimentar filtros, ordenação, RLS ou outros relatórios): Vendas[Obs], Metas[Mês], Metas[Meta], Calendário[Ano]."
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "w",
     "t": "1 campo(s) com nome de dado pessoal nos visuais",
     "d": "Campos como CPF, e-mail ou salário exigem atenção à LGPD (mascaramento, RLS, acesso restrito): Cliente.CPF."
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "w",
     "t": "Divisão com \"/\" em vez de DIVIDE",
     "d": "O operador / gera erro ou infinito quando o denominador é zero; DIVIDE trata o caso. Medidas: Margem."
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "i",
     "t": "Medidas com IF aninhado",
     "d": "Três ou mais IF costumam ficar mais claros com SWITCH(TRUE(); ...): Faixa."
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "i",
     "t": "1 medida(s) com expressão duplicada",
     "d": "Reaproveite uma medida base: Total2 = Total."
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "i",
     "t": "5 medida(s) DAX sem descrição",
     "d": "Descrições alimentam a documentação e a dica de ferramenta do campo. Preencha ao menos as medidas principais: Total, Total2, Custo, Margem, Faixa."
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "i",
     "t": "1 medida(s) sem uso neste arquivo",
     "d": "Não aparecem em visuais nem em outras medidas. Podem servir a outros relatórios ou ao Analisar no Excel; caso contrário, remova: Total2."
@@ -224,19 +224,19 @@
     "d": "Crie uma tabela Calendário e marque-a como tabela de datas para a inteligência de tempo funcionar de forma confiável."
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "w",
     "t": "1 nome(s) de medida duplicado(s)",
     "d": "Medidas com o mesmo nome tornam as referências [Nome] ambíguas e podem esconder conflitos, por exemplo entre o modelo e o relatório: Vendas[Total] (modelo) e Vendas[Total] (relatório)."
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "i",
     "t": "1 medida(s) criada(s) no nível do relatório",
     "d": "Medidas no relatório não são reaproveitadas por outros relatórios. Mova as de uso geral para o modelo semântico."
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "i",
     "t": "2 medida(s) com expressão duplicada",
     "d": "Reaproveite uma medida base: Qtd = Linhas, Soma = Total."

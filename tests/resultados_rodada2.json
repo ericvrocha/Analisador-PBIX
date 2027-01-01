@@ -45,7 +45,7 @@
     "t": "Quase nenhum visual tem texto alternativo"
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "w",
     "t": "Muitas agregações implícitas (6 contra 0 medidas)"
    }
@@ -149,27 +149,27 @@
     "t": "4 coluna(s) não usadas em visuais, medidas ou relacionamentos"
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "w",
     "t": "1 campo(s) com nome de dado pessoal nos visuais"
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "w",
     "t": "Divisão com \"/\" em vez de DIVIDE"
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "i",
     "t": "Medidas com IF aninhado"
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "i",
     "t": "5 medida(s) DAX sem descrição"
    },
    {
-    "cat": "Governança",
+    "cat": "Organização do arquivo",
     "sev": "i",
     "t": "1 medida(s) sem uso neste arquivo"
    }
