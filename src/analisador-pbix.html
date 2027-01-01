@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://ericvrocha.github.io; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://ericvrocha.github.io; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Analisador de PBIX</title><link rel="icon" href="https://ericvrocha.github.io/portfolio/favicon.svg" type="image/svg+xml"><script>(function(){var t=null;try{t=new URLSearchParams(location.search).get('theme')||localStorage.getItem('pbix-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark';document.documentElement.dataset.theme=t;var f=null;try{f=new URLSearchParams(location.search).get('font')||localStorage.getItem('pbix-font')}catch(e){}if(f==='large'||f==='xlarge')document.documentElement.dataset.font=f;})();</script>
@@ -308,8 +308,8 @@ main .lg[style]{margin-top:8px!important}
 }
 </style></head><body><nav id="nav" aria-label="Navegação"><div class="nav-in"><a class="brand" href="https://ericvrocha.github.io/portfolio/" aria-label="Eric Rocha — Portfólio"><span class="bars-logo" aria-hidden="true"><i></i><i></i><i></i></span><span>Eric Rocha<small>Analisador de PBIX</small></span></a><div class="nav-links" id="navLinks"><button type="button" id="n0">Enviar arquivo</button><button type="button" id="n3">Ver exemplo</button><button type="button" id="n2">Biblioteca de funções DAX</button><button type="button" id="n4">Receitas DAX e M</button><button type="button" id="n5">Regras e histórico</button></div><button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div><button type="button" id="themeBtn" aria-label="Mudar para modo claro" title="Mudar para modo claro"><svg class="icon-sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><div class="font-ctl" role="group" aria-label="Tamanho da fonte"><button type="button" id="fontDown" data-font-step="-1" aria-label="Diminuir a fonte" title="Diminuir a fonte">A−</button><button type="button" id="fontUp" data-font-step="1" aria-label="Aumentar a fonte" title="Aumentar a fonte">A+</button></div><button type="button" class="icon-btn" id="shareBtn" aria-label="Compartilhar esta página" title="Compartilhar esta página"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></svg></button><a class="btn-nav" href="https://github.com/ericvrocha/Analisador-PBIX" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span class="btn-nav-text">GitHub</span></a></div></nav><div id="navd" aria-label="Seções do resultado"></div><div class="toast" id="toast" role="status" hidden></div><script>(function(){try{var y=sessionStorage.getItem('pbix-scroll');if(y===null)return;var o=sessionStorage.getItem('pbix-nav-open');sessionStorage.removeItem('pbix-scroll');sessionStorage.removeItem('pbix-nav-open');if(o==='1'){document.getElementById('nav').classList.add('open');var m=document.getElementById('menuBtn');if(m){m.setAttribute('aria-expanded','true');m.setAttribute('aria-label',new URLSearchParams(location.search).get('lang')==='en'?'Close menu':'Fechar menu')}}if('scrollRestoration' in history)history.scrollRestoration='manual';var go=function(){window.scrollTo(0,parseInt(y,10)||0)};requestAnimationFrame(go);window.addEventListener('load',go)}catch(e){}})();</script><main>
 <h1>Analisador de <span>PBIX</span></h1><p class="byline">por Eric Rocha · <a href="https://ericvrocha.github.io/portfolio/">Portfólio</a> · <a href="https://github.com/ericvrocha/Analisador-PBIX">GitHub</a></p>
-<p class="sub">v1.5.0 · Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
-<div id="drop"><b>Arraste o .pbix aqui ou clique para escolher</b><small>Relatório, Power Query, desempenho, acessibilidade e governança</small></div>
+<p class="sub">v1.5.1 · Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.</p>
+<div id="drop"><b>Arraste o .pbix aqui ou clique para escolher</b><small>Relatório, Power Query, desempenho, acessibilidade e organização do arquivo</small></div>
 <input id="fi" type="file" accept=".pbix,.pbit,.zip" hidden>
 <p style="text-align:center;margin:12px 0"><button type="button" id="demoCall">Não tem um arquivo? Teste com o exemplo</button></p>
 <div id="hist"></div>
@@ -339,7 +339,7 @@ const LIM={file:10*1024*MB,entries:20000,layout:100*MB,dm:200*MB,m:50*MB,visualJ
 class LimitError extends Error{constructor(k){super('limit:'+k);this.kind=k}}
 
 const $=s=>document.querySelector(s);const LANGEN=new URLSearchParams(location.search).get('lang')==='en';
-const CATS=['Design do relatório','Desempenho','Power Query','Acessibilidade','Governança'];
+const CATS=['Design do relatório','Desempenho','Power Query','Acessibilidade','Organização do arquivo'];
 const DEC=new Set(['textbox','image','shape','basicShape','actionButton','group','pageNavigator','bookmarkNavigator']);
 const F=[],add=(c,s,t,d)=>{if(F.length<LIM.findings)F.push({c,s,t,d})};
 const pj=s=>{try{return O(typeof s==='string'?JSON.parse(s):s)}catch(e){return{}}};
@@ -348,10 +348,9 @@ const td=u=>new TextDecoder('utf-8').decode(u);
 const msg=t=>{$('#out').innerHTML='<div class="card">'+E(t)+'</div>';$('#navd').textContent='';renderLib([])};
 let NIO=null,LASTSNAP=null;
 const CF={vis:20,sl:6,st:25,pc:12,pw:6,pi:2},CD={...CF},CL=[['vis','Máx. visuais por página'],['sl','Máx. segmentações por página'],['st','Máx. etapas por consulta M'],['pc','Peso: crítico'],['pw','Peso: atenção'],['pi','Peso: sugestão']];
-const CLEN={vis:'Max visuals per page',sl:'Max slicers per page',st:'Max steps per M query',pc:'Weight: critical',pw:'Weight: warning',pi:'Weight: suggestion'};
 try{const o=O(JSON.parse(localStorage.getItem('pbixcfg')));for(const k of Object.keys(CD))if(k in o)CF[k]=Math.max(0,Math.min(1000,Math.round(N(o[k],CD[k]))))}catch(e){}
 const svc=()=>{try{localStorage.setItem('pbixcfg',JSON.stringify(CF))}catch(e){}};
-function buildCfg(){$('#cfgb').innerHTML=`<div class='lg'>${LANGEN?'Adjust the limits and score weights. They are saved in this browser and apply from the next analysis. The per-file score history (name and score only) also stays here.':'Ajuste os limites e os pesos da nota. Ficam salvos neste navegador e valem a partir da próxima análise. O histórico de notas por arquivo (apenas nome e nota) também fica só aqui.'}</div><div class='card'>${CL.map(([k,t])=>`<label style='display:inline-block;margin:4px 12px 4px 0'>${E(LANGEN?CLEN[k]:t)} <input type='number' min='0' max='1000' data-k='${k}' value='${I(CF[k])}' style='width:70px'></label>`).join('')}<button type='button' id='cfgr' class='fnb'>${LANGEN?'Restore defaults':'Restaurar padrão'}</button></div>`;
+function buildCfg(){$('#cfgb').innerHTML=`<div class='lg'>Ajuste os limites e os pesos da nota. Ficam salvos neste navegador e valem a partir da próxima análise. O histórico de notas por arquivo (apenas nome e nota) também fica só aqui.</div><div class='card'>${CL.map(([k,t])=>`<label style='display:inline-block;margin:4px 12px 4px 0'>${E(t)} <input type='number' min='0' max='1000' data-k='${k}' value='${I(CF[k])}' style='width:70px'></label>`).join('')}<button type='button' id='cfgr' class='fnb'>Restaurar padrão</button></div>`;
   $('#cfgb').oninput=e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k||!(k in CD))return;CF[k]=Math.max(0,Math.min(1000,Math.round(N(e.target.value,CD[k]))));svc()};
   $('#cfgr').onclick=()=>{Object.assign(CF,CD);svc();buildCfg()}}
 const RECS=[
@@ -368,23 +367,8 @@ const RECS=[
 ['M','Despivotar colunas de meses',`Table.UnpivotOtherColumns(Origem, {"Produto"}, "Mês", "Valor")`],
 ['M','Combinar CSVs de uma pasta',`let\n    Origem = Folder.Files(Caminho),\n    Csvs = Table.SelectRows(Origem, each [Extension] = ".csv"),\n    Dados = Table.AddColumn(Csvs, "T", each Table.PromoteHeaders(Csv.Document([Content], [Delimiter = ";", Encoding = 65001]))),\n    Final = Table.Combine(Dados[T])\nin\n    Final`],
 ['M','Mesclar consultas (left join)',`Table.NestedJoin(Vendas, {"ClienteID"}, Cliente, {"ID"}, "Cliente", JoinKind.LeftOuter)`]];
-const RECEN=['Year to date (YTD)','Same period last year','% change vs. last year','% of total','3-month moving average','ABC curve (cumulative %)','Dynamic ranking','Calendar table','Path parameter','Remove duplicates and blanks','Unpivot month columns','Combine CSVs from a folder','Merge queries (left join)'];
-const RECENCODE=[
-`Sales YTD = TOTALYTD([Total Sales], Calendar[Date])`,
-`Sales PY = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Calendar[Date]))`,
-`Var % PY = DIVIDE([Total Sales] - [Sales PY], [Sales PY])`,
-`% of Total = DIVIDE([Total Sales], CALCULATE([Total Sales], ALLSELECTED(Product)))`,
-`3M Moving Average = DIVIDE(CALCULATE([Total Sales], DATESINPERIOD(Calendar[Date], MAX(Calendar[Date]), -3, MONTH)), 3)`,
-`% Cumulative =\nVAR vCurrent = [Total Sales]\nVAR vTotal = CALCULATE([Total Sales], ALLSELECTED(Product))\nVAR vCumulative = SUMX(FILTER(ALLSELECTED(Product), [Total Sales] >= vCurrent), [Total Sales])\nRETURN DIVIDE(vCumulative, vTotal)`,
-`Ranking = RANKX(ALLSELECTED(Product[Name]), [Total Sales], , DESC, DENSE)`,
-`let\n    Start = #date(2020, 1, 1),\n    End = Date.EndOfYear(Date.From(DateTime.LocalNow())),\n    Dates = List.Dates(Start, Duration.Days(End - Start) + 1, #duration(1, 0, 0, 0)),\n    Table = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}),\n    Typed = Table.TransformColumnTypes(Table, {{"Date", type date}})\nin\n    Typed`,
-`"C:\\Data" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]`,
-`Table.SelectRows(Table.Distinct(Source), each [Id] <> null)`,
-`Table.UnpivotOtherColumns(Source, {"Product"}, "Month", "Value")`,
-`let\n    Source = Folder.Files(Path),\n    Csvs = Table.SelectRows(Source, each [Extension] = ".csv"),\n    Data = Table.AddColumn(Csvs, "T", each Table.PromoteHeaders(Csv.Document([Content], [Delimiter = ",", Encoding = 65001]))),\n    Final = Table.Combine(Data[T])\nin\n    Final`,
-`Table.NestedJoin(Sales, {"CustomerID"}, Customer, {"ID"}, "Customer", JoinKind.LeftOuter)`];
-function buildRec(){$('#recb').innerHTML=`<div class='lg'>${LANGEN?'Ready-to-adapt templates. DAX and M examples use commas (English locale) and fictional English table/measure names (Sales, Product, Customer, Calendar).':'Modelos prontos para adaptar. DAX usa ponto e vírgula (configuração em português); M usa vírgula.'}</div>`+RECS.map(([t,n,c],i)=>`<details class='lf'><summary><span class='lc'>${E(t)}</span><b>${E(LANGEN?RECEN[i]:n)}</b></summary><div class='lb'><pre>${E(LANGEN?RECENCODE[i]:c)}</pre><button type='button' class='fnb' data-cp='${i}'>${LANGEN?'Copy':'Copiar'}</button></div></details>`).join('')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;const r=RECS[+b.dataset.cp];if(!r)return;const t=document.createElement('textarea');t.value=LANGEN?RECENCODE[+b.dataset.cp]:r[2];document.body.appendChild(t);t.select();try{document.execCommand('copy');b.textContent=LANGEN?'Copied':'Copiado'}catch(x){}t.remove()});
+function buildRec(){$('#recb').innerHTML=`<div class='lg'>Modelos prontos para adaptar. DAX usa ponto e vírgula (configuração em português); M usa vírgula.</div>`+RECS.map(([t,n,c],i)=>`<details class='lf'><summary><span class='lc'>${E(t)}</span><b>${E(n)}</b></summary><div class='lb'><pre>${E(c)}</pre><button type='button' class='fnb' data-cp='${i}'>Copiar</button></div></details>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cp]');if(!b)return;const r=RECS[+b.dataset.cp];if(!r)return;const t=document.createElement('textarea');t.value=r[2];document.body.appendChild(t);t.select();try{document.execCommand('copy');b.textContent='Copiado'}catch(x){}t.remove()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fixcopy]');if(!b)return;const t=document.createElement('textarea');t.value=b.dataset.fixcopy;document.body.appendChild(t);t.select();try{document.execCommand('copy');b.textContent=LANGEN?'Copied ✓':'Copiado ✓'}catch(x){}t.remove()});
 function mkzip(fs){const te=new TextEncoder(),ps=[],cd=[],ks=Object.keys(fs);let off=0;
   for(const n of ks){const nb=te.encode(n),d=fs[n],db=typeof d==='string'?te.encode(d):d,h=new DataView(new ArrayBuffer(30));
@@ -1583,7 +1567,7 @@ let busy=false;
    fórmula nos dois lados: a nota da CLI converge com a da página quando a
    cobertura de leitura é a mesma (a CLI declara o que não leu).
    Privacidade: só metadados e agregados; nenhum valor cru de linha. */
-const RG_CATS=['Design do relatório','Desempenho','Power Query','Acessibilidade','Governança'];
+const RG_CATS=['Design do relatório','Desempenho','Power Query','Acessibilidade','Organização do arquivo'];
 const RG_DEC=new Set(['textbox','image','shape','basicShape','actionButton','group','pageNavigator','bookmarkNavigator']);
 const rgA=x=>Array.isArray(x)?x:[];
 const rgO=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
@@ -1875,10 +1859,10 @@ function rgAplicar(ctx){
   const pages=ctx.pages||[],cfg=O(ctx.layoutCfg),names=ctx.names||[];
   const F=[];const add=(c,s,t,d)=>{if(F.length<lim.findings)F.push({c,s,t,d,fix:rgFix(t),fixEn:rgFixEn(t)})};
   const X={fields:new Map(),kc:new Map(),FL:{rep:0,pg:0,vis:0,hid:0,top:0,rel:0},con:new Map(),fn:new Map(),qm:[]};
-  // Estrutura / governança
+  // Estrutura / organização do arquivo
   if(ctx.fileSize>100*1048576)add('Desempenho','w','Arquivo grande ('+fmt(ctx.fileSize)+')','Arquivos acima de 100 MB demoram para abrir e publicar. Remova colunas e tabelas não usadas, reduza a cardinalidade (ex.: separe data e hora), use agregações ou importação incremental.');
   if(ctx.layoutSize>5*1048576)add('Desempenho','w','Layout muito pesado ('+fmt(ctx.layoutSize)+')','Muitos visuais e formatações pesam no layout. Divida o relatório em páginas menores ou em vários relatórios sobre o mesmo modelo.');
-  if(ctx.live)add('Governança','i','Conexão ativa (live connection)','O arquivo não contém modelo próprio. Mantenha o modelo semântico centralizado e certificado, e crie medidas apenas quando necessário.');
+  if(ctx.live)add('Organização do arquivo','i','Conexão ativa (live connection)','O arquivo não contém modelo próprio. Mantenha o modelo semântico centralizado e certificado, e crie medidas apenas quando necessário.');
   const imgs=[];let ni=0;for(const n of names){if(!/StaticResources\/.*\.(png|jpe?g|gif|bmp)$/i.test(n))continue;if(++ni>lim.images)break;const s=ctx.usize?ctx.usize(n):null;if(s!==null&&s>500*1024)imgs.push(S(n.split('/').pop(),80)+' ('+fmt(s)+')')}
   if(imgs.length)add('Desempenho','w',imgs.length+' imagem(ns) grande(s) embutida(s)','Imagens acima de 500 KB aumentam o arquivo e o tempo de carga. Comprima ou redimensione: '+list(imgs)+'.');
   const th=O(cfg.themeCollection);
@@ -1886,8 +1870,8 @@ function rgAplicar(ctx){
   const bm=A(cfg.bookmarks).length;
   if(bm>15)add('Desempenho','i',bm+' indicadores (bookmarks)','Muitos indicadores deixam a manutenção difícil. Considere parâmetros de campo ou páginas de detalhamento (drillthrough) no lugar de alguns deles.');
   const ext=A(cfg.modelExtensions).flatMap(x=>A(O(x).entities)).flatMap(e=>A(O(e).measures)).length;
-  if(ext)add('Governança','i',ext+' medida(s) criada(s) no nível do relatório','Medidas no relatório não são reaproveitadas por outros relatórios. Mova as de uso geral para o modelo semântico.');
-  if(ctx.cut||ctx.skipped)add('Governança','i','Partes do arquivo foram ignoradas por limites de segurança','Para evitar travamentos, a análise considera até '+lim.pages+' páginas e '+lim.vis+' visuais por página'+(ctx.skipped?'; '+ctx.skipped+' arquivo(s) de visual grande(s) demais foram pulados':'')+'. Os números abaixo podem estar incompletos.');
+  if(ext)add('Organização do arquivo','i',ext+' medida(s) criada(s) no nível do relatório','Medidas no relatório não são reaproveitadas por outros relatórios. Mova as de uso geral para o modelo semântico.');
+  if(ctx.cut||ctx.skipped)add('Organização do arquivo','i','Partes do arquivo foram ignoradas por limites de segurança','Para evitar travamentos, a análise considera até '+lim.pages+' páginas e '+lim.vis+' visuais por página'+(ctx.skipped?'; '+ctx.skipped+' arquivo(s) de visual grande(s) demais foram pulados':'')+'. Os números abaixo podem estar incompletos.');
   // Páginas e visuais
   let tot=0,imp=0,meas=0,empty=0,noAlt=0,dataV=0,custom=0;const types=new Map(),customN=new Set();
   pages.forEach(p=>{
@@ -1917,13 +1901,13 @@ function rgAplicar(ctx){
   const dn=pages.filter(p=>/^(P[áa]gina|Page)\s*\d+$/i.test(p.name||''));
   if(dn.length)add('Design do relatório','i',dn.length+' página(s) com nome padrão','Nomes como "Página 1" não dizem nada ao usuário. Use nomes que descrevam a pergunta respondida pela página.');
   if(empty>0)add('Design do relatório','i',empty+' visual(is) aparentemente sem campos','Visuais vazios ocupam espaço e podem ser lixo de edição. Remova ou preencha.');
-  if(imp>=5&&imp>meas)add('Governança','w','Muitas agregações implícitas ('+imp+' contra '+meas+' medidas)','Arrastar colunas numéricas direto para o visual cria somas implícitas. Crie medidas explícitas no modelo, que são reutilizáveis, testáveis e documentáveis.');
-  else if(imp>0)add('Governança','i',imp+' agregação(ões) implícita(s)','Prefira medidas explícitas no modelo para as principais métricas.');
+  if(imp>=5&&imp>meas)add('Organização do arquivo','w','Muitas agregações implícitas ('+imp+' contra '+meas+' medidas)','Arrastar colunas numéricas direto para o visual cria somas implícitas. Crie medidas explícitas no modelo, que são reutilizáveis, testáveis e documentáveis.');
+  else if(imp>0)add('Organização do arquivo','i',imp+' agregação(ões) implícita(s)','Prefira medidas explícitas no modelo para as principais métricas.');
   for(const [t,n] of types)if(t!=='(outros)'&&(!/^[a-z][A-Za-z]+$/.test(t)||/[0-9]{5,}|PBI_CV|^[A-Z]/.test(t))){custom+=n;customN.add(t)}
-  if(custom)add('Governança','i',custom+' possível(is) visual(is) personalizado(s)','Visuais de terceiros podem quebrar com atualizações, não funcionar em exportações e ser bloqueados pela organização: '+list([...customN])+'. Prefira os nativos quando houver equivalente.');
+  if(custom)add('Organização do arquivo','i',custom+' possível(is) visual(is) personalizado(s)','Visuais de terceiros podem quebrar com atualizações, não funcionar em exportações e ser bloqueados pela organização: '+list([...customN])+'. Prefira os nativos quando houver equivalente.');
   if(dataV>3&&noAlt/dataV>.8)add('Acessibilidade','w','Quase nenhum visual tem texto alternativo','Adicione texto alternativo aos visuais principais (Formatar > Geral > Texto alternativo) para leitores de tela, e garanta bom contraste e ordem de tabulação lógica.');
   else if(dataV>3&&noAlt>0)add('Acessibilidade','i',noAlt+' visual(is) sem texto alternativo','Complete os textos alternativos dos visuais restantes.');
-  if(!pages.length)add('Governança','i','Layout do relatório não encontrado','O arquivo pode não conter relatório (apenas modelo) ou usar um formato que este analisador não lê.');
+  if(!pages.length)add('Organização do arquivo','i','Layout do relatório não encontrado','O arquivo pode não conter relatório (apenas modelo) ou usar um formato que este analisador não lê.');
   // Campos, filtros e composição
   let dh=0;
   pages.forEach(p=>p.vs.forEach(v=>{const k=rgKind(v.type);X.kc.set(k,(X.kc.get(k)||0)+1);let d=0;
@@ -1934,8 +1918,8 @@ function rgAplicar(ctx){
   if(new Set(pages.map(p=>p.W+'x'+p.H)).size>1)add('Design do relatório','i','Páginas com tamanhos diferentes','Tamanhos diferentes mudam a escala ao navegar entre páginas. Padronize (ex.: 1280×720).');
   if(ctx.layout){const L=ctx.layout,cf=(x,k)=>{let a=[];try{a=A(typeof x==='string'?JSON.parse(x):x)}catch(e){}a.slice(0,200).forEach(f=>{f=O(f);X.FL[k]++;if(f.isHiddenInViewMode)X.FL.hid++;if(f.type==='TopN')X.FL.top++;if(/Relative/.test(S(f.type,30)))X.FL.rel++})};
     cf(L.filters,'rep');A(L.sections).slice(0,lim.pages).forEach(s=>{cf(O(s).filters,'pg');A(O(s).visualContainers).slice(0,lim.vis).forEach(v=>cf(O(v).filters,'vis'))})}
-  if(X.FL.hid)add('Governança','i',X.FL.hid+' filtro(s) oculto(s) no modo de leitura','Filtros ocultos restringem os dados sem que o usuário perceba. Documente-os ou deixe-os visíveis para evitar números aparentemente errados.');
-  if(ctx.dmFalha)add('Governança','i',ctx.dmFalha.titulo,ctx.dmFalha.detalhe);
+  if(X.FL.hid)add('Organização do arquivo','i',X.FL.hid+' filtro(s) oculto(s) no modo de leitura','Filtros ocultos restringem os dados sem que o usuário perceba. Documente-os ou deixe-os visíveis para evitar números aparentemente errados.');
+  if(ctx.dmFalha)add('Organização do arquivo','i',ctx.dmFalha.titulo,ctx.dmFalha.detalhe);
   const dx=ctx.dx||[];
   const dnm=new Set(dx.map(m=>m.name));
   dx.forEach(m=>{const f=X.fields.get(m.t+'.'+m.name);m.uso=f?f.n:0;m.dep=[...new Set((m.expr.match(/\[[^\]\n]{1,100}\]/g)||[]).map(r=>r.slice(1,-1)))].filter(n=>dnm.has(n)&&n!==m.name)});
@@ -1946,15 +1930,15 @@ function rgAplicar(ctx){
     X.mj=ctx.model;
     const roles=A(ctx.model.roles).map(r=>O(r));
     if(roles.length){const semFiltro=roles.filter(r=>!A(r.tablePermissions).length);
-      add('Governança','i',roles.length+' papel(is) de RLS no modelo','Confira se cada papel tem filtro testado com "Exibir como" e membros corretos no serviço: '+list(roles.map(r=>S(r.name,80)))+'.');
-      if(semFiltro.length)add('Governança','w',semFiltro.length+' papel(is) de RLS sem permissão de tabela','Papel sem filtro não restringe nada: '+list(semFiltro.map(r=>S(r.name,80)))+'.')}
-    else if(sf2.length)add('Governança','w','Campos pessoais sem RLS detectável','Há campos com nome de dado pessoal e nenhum papel de RLS no modelo legível. Avalie RLS/OLS e acesso restrito.');
+      add('Organização do arquivo','i',roles.length+' papel(is) de RLS no modelo','Confira se cada papel tem filtro testado com "Exibir como" e membros corretos no serviço: '+list(roles.map(r=>S(r.name,80)))+'.');
+      if(semFiltro.length)add('Organização do arquivo','w',semFiltro.length+' papel(is) de RLS sem permissão de tabela','Papel sem filtro não restringe nada: '+list(semFiltro.map(r=>S(r.name,80)))+'.')}
+    else if(sf2.length)add('Organização do arquivo','w','Campos pessoais sem RLS detectável','Há campos com nome de dado pessoal e nenhum papel de RLS no modelo legível. Avalie RLS/OLS e acesso restrito.');
     const parts=TB.flatMap(t=>A(t.partitions).map(x=>({t:S(t.name,80),p:O(x)})));
     const inc=parts.filter(x=>x.p.refreshPolicy||/RangeStart|RangeEnd/.test(JSON.stringify(x.p.source||{})));
     if(parts.length&&!inc.length)add('Desempenho','i','Sem atualização incremental detectável','Nenhuma partição com política de atualização incremental (RangeStart/RangeEnd). Em tabelas grandes, avalie incremental refresh para reduzir tempo e carga.');
     if(inc.length)add('Desempenho','i',inc.length+' partição(ões) com atualização incremental','Confira janela de arquivamento/atualização e se RangeStart/RangeEnd estão tipados como data/hora: '+list(inc.map(x=>x.t))+'.');
     const semCard=RL.filter(r=>!r.fromCardinality||!r.toCardinality);
-    if(RL.length&&semCard.length)add('Governança','i',semCard.length+' relacionamento(s) sem cardinalidade explícita','Cardinalidade não declarada pode esconder muitos-para-muitos. Declare e revise: '+list(semCard.map(pr))+'.');
+    if(RL.length&&semCard.length)add('Organização do arquivo','i',semCard.length+' relacionamento(s) sem cardinalidade explícita','Cardinalidade não declarada pode esconder muitos-para-muitos. Declare e revise: '+list(semCard.map(pr))+'.');
     const umUm=RL.filter(r=>r.fromCardinality==='one'&&r.toCardinality==='one');
     if(umUm.length)add('Desempenho','i',umUm.length+' relacionamento(s) um-para-um','Avalie mesclar as tabelas ou confirmar se a separação é intencional: '+list(umUm.map(pr))+'.');
     const bi=RL.filter(r=>r.crossFilteringBehavior==='bothDirections');if(bi.length)add('Desempenho','w',bi.length+' relacionamento(s) bidirecional(is)','Filtro nos dois sentidos gera ambiguidade e lentidão. Prefira um sentido e use CROSSFILTER em medidas específicas: '+list(bi.map(pr))+'.');
@@ -1984,16 +1968,16 @@ function rgAplicar(ctx){
       if(pesadas.length)add('Desempenho','w',pesadas.length+' coluna(s) pesada(s) sem uso detectável','Sem uso em visuais, medidas ou relacionamentos e ocupando espaço relevante do modelo: '+list(pesadas)+'. Confira filtros/RLS/outros relatórios antes de remover.')}
     if(sm.length)add('Design do relatório','i',sm.length+' coluna(s) de identificador somáveis','IDs numéricos com sumarização padrão viram soma sem sentido. Defina "Não resumir": '+list(sm)+'.')}
   // DAX
-  if(dx.length){const lint=(re,t,d)=>{const l=dx.filter(m=>re(m.expr));if(l.length)add('Governança','i',t,d+list(l.map(m=>m.name))+'.')};
+  if(dx.length){const lint=(re,t,d)=>{const l=dx.filter(m=>re(m.expr));if(l.length)add('Organização do arquivo','i',t,d+list(l.map(m=>m.name))+'.')};
     lint(e=>(e.match(/\bIF\s*\(/gi)||[]).length>=3,'Medidas com IF aninhado','Três ou mais IF costumam ficar mais claros com SWITCH(TRUE(); ...): ');
     lint(e=>/FILTER\s*\(\s*ALL\s*\(/i.test(e),'FILTER(ALL()) em medidas','Prefira REMOVEFILTERS ou KEEPFILTERS dentro do CALCULATE: ');
     lint(e=>/SUMX\s*\(\s*FILTER\s*\(/i.test(e),'SUMX(FILTER()) em medidas','Use CALCULATE(SUM(...); filtro) quando possível, evitando iterar linha a linha: ');
     lint(e=>e.length>400&&!/\bVAR\b/i.test(e),'Medidas longas sem VAR','Use VAR para nomear e reaproveitar cálculos: ');
     const seen=new Map(),dup=[];dx.forEach(m=>{const k=m.expr.replace(/\s+/g,'').replace(/'/g,'').toLowerCase();if(k.length>=10&&/\([^)]|\[/.test(k)){if(seen.has(k))dup.push(m.name+' = '+seen.get(k));else seen.set(k,m.name)}});
-    if(dup.length)add('Governança','i',dup.length+' medida(s) com expressão duplicada','Reaproveite uma medida base: '+list(dup)+'.');
+    if(dup.length)add('Organização do arquivo','i',dup.length+' medida(s) com expressão duplicada','Reaproveite uma medida base: '+list(dup)+'.');
     const nmz=new Map();dx.forEach(m=>{const k=m.name.toLowerCase();if(!nmz.has(k))nmz.set(k,[]);nmz.get(k).push(m.t+'['+m.name+'] ('+m.src+')')});
     const dn3=[...nmz.values()].filter(v=>v.length>1);
-    if(dn3.length)add('Governança','w',dn3.length+' nome(s) de medida duplicado(s)','Medidas com o mesmo nome tornam as referências [Nome] ambíguas e podem esconder conflitos, por exemplo entre o modelo e o relatório: '+list(dn3.map(v=>v.join(' e ')))+'.');
+    if(dn3.length)add('Organização do arquivo','w',dn3.length+' nome(s) de medida duplicado(s)','Medidas com o mesmo nome tornam as referências [Nome] ambíguas e podem esconder conflitos, por exemplo entre o modelo e o relatório: '+list(dn3.map(v=>v.join(' e ')))+'.');
     // Novas regras DAX (heurísticas conservadoras, só quando afirmável)
     const tabelas=new Set();if(ctx.model)A(ctx.model.tables).forEach(t=>tabelas.add(S(O(t).name,100)));
     dx.forEach(m=>tabelas.add(m.t));
@@ -2020,16 +2004,16 @@ function rgAplicar(ctx){
         const ruins=[...new Set(refs.filter(t=>t&&t!==m.t&&tabelas.has(t)&&!alcanca(m.t,t)))];
         if(ruins.length)semRel.push(m.t+'['+m.name+'] → '+ruins.join(', '));
       });
-      if(semRel.length)add('Governança','i','Medida referenciando coluna de tabela sem relacionamento com a tabela da medida','Sem caminho de relacionamento, o filtro não propaga entre as tabelas e o resultado pode ignorar segmentações: '+list(semRel)+'.');
+      if(semRel.length)add('Organização do arquivo','i','Medida referenciando coluna de tabela sem relacionamento com a tabela da medida','Sem caminho de relacionamento, o filtro não propaga entre as tabelas e o resultado pode ignorar segmentações: '+list(semRel)+'.');
     }
   }
   const sf=[...X.fields.keys()].filter(id=>/(^|[^a-z])(cpf|cnpj|rg|e-?mail|salario|salário|telefone|celular|senha|nascimento|endereco|endereço|cartao|cartão)([^a-z]|$)/i.test(id));
-  if(sf.length)add('Governança','w',sf.length+' campo(s) com nome de dado pessoal nos visuais','Campos como CPF, e-mail ou salário exigem atenção à LGPD (mascaramento, RLS, acesso restrito): '+list(sf)+'.');
+  if(sf.length)add('Organização do arquivo','w',sf.length+' campo(s) com nome de dado pessoal nos visuais','Campos como CPF, e-mail ou salário exigem atenção à LGPD (mascaramento, RLS, acesso restrito): '+list(sf)+'.');
   if(dx.length){const mod=dx.filter(m=>m.src==='modelo');
-    const semPasta=mod.filter(m=>!m.dir);if(semPasta.length&&mod.length>5)add('Governança','i',semPasta.length+' medida(s) sem pasta de exibição','Organize medidas em pastas (display folders) para facilitar o uso no painel de campos: '+list(semPasta.map(m=>m.name))+'.');
-    const nd=mod.filter(m=>!m.desc);if(nd.length)add('Governança','i',nd.length+' medida(s) DAX sem descrição','Descrições alimentam a documentação e a dica de ferramenta do campo. Preencha ao menos as medidas principais: '+list(nd.map(m=>m.name))+'.');
-    const dv=dx.filter(m=>/(\]|\))\s*\/\s*(\[|[A-Za-z]+\()/.test(m.expr)&&!/DIVIDE\s*\(/i.test(m.expr));if(dv.length)add('Governança','w','Divisão com "/" em vez de DIVIDE','O operador / gera erro ou infinito quando o denominador é zero; DIVIDE trata o caso. Medidas: '+list(dv.map(m=>m.name))+'.');
-    const un=mod.filter(m=>!m.uso&&!m.by);if(un.length)add('Governança','i',un.length+' medida(s) sem uso neste arquivo','Não aparecem em visuais nem em outras medidas. Podem servir a outros relatórios ou ao Analisar no Excel; caso contrário, remova: '+list(un.map(m=>m.name))+'.')}
+    const semPasta=mod.filter(m=>!m.dir);if(semPasta.length&&mod.length>5)add('Organização do arquivo','i',semPasta.length+' medida(s) sem pasta de exibição','Organize medidas em pastas (display folders) para facilitar o uso no painel de campos: '+list(semPasta.map(m=>m.name))+'.');
+    const nd=mod.filter(m=>!m.desc);if(nd.length)add('Organização do arquivo','i',nd.length+' medida(s) DAX sem descrição','Descrições alimentam a documentação e a dica de ferramenta do campo. Preencha ao menos as medidas principais: '+list(nd.map(m=>m.name))+'.');
+    const dv=dx.filter(m=>/(\]|\))\s*\/\s*(\[|[A-Za-z]+\()/.test(m.expr)&&!/DIVIDE\s*\(/i.test(m.expr));if(dv.length)add('Organização do arquivo','w','Divisão com "/" em vez de DIVIDE','O operador / gera erro ou infinito quando o denominador é zero; DIVIDE trata o caso. Medidas: '+list(dv.map(m=>m.name))+'.');
+    const un=mod.filter(m=>!m.uso&&!m.by);if(un.length)add('Organização do arquivo','i',un.length+' medida(s) sem uso neste arquivo','Não aparecem em visuais nem em outras medidas. Podem servir a outros relatórios ou ao Analisar no Excel; caso contrário, remova: '+list(un.map(m=>m.name))+'.')}
   // Tema
   if(ctx.theme){X.th=ctx.theme;
     if(ctx.theme.badCols&&ctx.theme.badCols.length)add('Acessibilidade','w',ctx.theme.badCols.length+' cor(es) da paleta com contraste baixo com o fundo','Cores com contraste inferior a 3:1 em relação ao fundo ficam difíceis de ver em barras, linhas e legendas. Revise: '+ctx.theme.badCols.join(', ')+'.');
@@ -2080,7 +2064,7 @@ function rgNota(achados,pen){
 function rgExplicarNotaTexto(achados,pen,lang){
   const e=rgNota(achados,pen),en=lang==='en';
   const sev=en?{c:'Critical',w:'Warning',i:'Suggestion'}:{c:'Crítico',w:'Atenção',i:'Sugestão'};
-  const catEn={'Design do relatório':'Report design','Desempenho':'Performance','Power Query':'Power Query','Acessibilidade':'Accessibility','Governança':'Governance'};
+  const catEn={'Design do relatório':'Report design','Desempenho':'Performance','Power Query':'Power Query','Acessibilidade':'Accessibility','Organização do arquivo':'File organization'};
   const L=[];
   L.push((en?'Why this score? ':'Por que esta nota? ')+e.nota+' = 100 − '+e.totalPenalidades+(en?' penalty points':' de penalidades'));
   L.push(en
@@ -2259,7 +2243,7 @@ function render(file,pages,types,s){
     const gp=df(pv.pg,snap.pg),gq=df(pv.q,snap.q),gd=df(pv.d,snap.d),nf=[...snap.f].filter(x=>!pv.f.has(x)),rf=[...pv.f].filter(x=>!snap.f.has(x)),dl=sc-pv.sc;
     const body=L('Páginas adicionadas',gp.a)+L('Páginas removidas',gp.r)+L('Páginas com número de visuais alterado',gp.c)+L('Consultas M adicionadas',gq.a)+L('Consultas M removidas',gq.r)+L('Consultas M alteradas',gq.c)+L('Medidas DAX adicionadas',gd.a)+L('Medidas DAX removidas',gd.r)+L('Medidas DAX alteradas',gd.c)+L('Novos alertas',nf)+L('Alertas resolvidos',rf);
     h+=`<h2>Comparação com a análise anterior</h2><div class='lg'>Comparando <b>${E(snap.name)}</b> com <b>${E(pv.name)}</b>, o arquivo analisado antes nesta sessão (nada é armazenado).</div><div class='card'><b>Nota: ${pv.sc} → ${sc} (${dl>0?'+':''}${dl})</b>${body||'<p>Nenhuma diferença encontrada nos itens comparados.</p>'}</div>`}
-  if(X.th){const t=X.th,sw=c=>`<span title='${E(c)}' style='display:inline-block;width:26px;height:26px;border-radius:6px;margin:0 4px 4px 0;background:${/^#[0-9a-fA-F]{3,8}$/.test(c)?c:'transparent'};border:1px solid var(--bd)'></span>`;
+  if(X.th){const t=X.th,sw=c=>`<span title='${E(c)}' style='display:inline-block;width:26px;height:26px;border-radius:6px;margin:0 4px 4px 0;background:${c};border:1px solid var(--bd)'></span>`;
     h+=`<h2>Tema e contraste</h2><div class='card'><b>${E(t.name)}</b><p>${t.cols.map(sw).join('')}</p><p>Fundo ${E(t.bg)} · Texto ${E(t.fg||'-')}${t.fg?' · contraste '+t.r.toFixed(1)+':1':''} · Fontes: ${E(t.fonts.join(', ')||'-')} · Cores com contraste abaixo de 3:1: ${I(t.bad)}</p></div>`}
   if(X.mj&&A(X.mj.tables).length){const TB=A(X.mj.tables).slice(0,30).map(t=>S(O(t).name,40)),RL=A(X.mj.relationships).slice(0,200).map(r=>O(r)),W=640,H0=360,pos=new Map(TB.map((n,i)=>[n,[W/2+250*Math.cos(2*Math.PI*i/TB.length-Math.PI/2),H0/2+140*Math.sin(2*Math.PI*i/TB.length-Math.PI/2)]]));
     const c1=r=>(S(r.fromCardinality,8)||'many')==='many'?'*':'1',c2=r=>(S(r.toCardinality,8)||'one')==='many'?'*':'1';let sv=`<svg viewBox='0 0 ${W} ${H0}'>`;
@@ -2298,7 +2282,7 @@ function render(file,pages,types,s){
   const porque='\n\n## Por que esta nota?\n'+rgExplicarNotaTexto(F,pen).linhas.slice(1).join('\n');
   const md='# Relatório: '+S(file.name,200)+'\nNota: '+sc+'/100 ('+lab+'; sugestão: '+vd[0]+') · '+pages.length+' páginas · '+s.tot+' visuais · '+s.nq+' consultas\n'+porque+'\n'+CATS.map(c=>{const fs=F.filter(f=>f.c===c);return '\n## '+c+'\n'+(fs.length?fs.map(f=>'- ['+sev[f.s]+'] '+f.t+': '+f.d+(f.fix?' Como corrigir: '+f.fix:'')).join('\n'):'- Sem problemas.')}).join('\n')+dmd+vmd;
   h+=`<h2>Resumo em texto</h2><div class='lg'>Para documentação, e-mail ou para colar em uma IA como contexto.</div><textarea id='md' readonly style='width:100%;height:200px'></textarea><button id='cp' style='margin-top:6px'>Copiar</button> <button id='pr' style='margin-top:6px'>Imprimir / PDF</button>`;
-  $('#out').innerHTML=h;renderLib(dx);buildNav();const ta=$('#md'),cb=$('#cp');ta.value=md;$('#pr').onclick=()=>window.print();cb.onclick=()=>{ta.select();try{document.execCommand('copy');cb.textContent=LANGEN?'Copied':'Copiado'}catch(e){}};
+  $('#out').innerHTML=h;renderLib(dx);buildNav();const ta=$('#md'),cb=$('#cp');ta.value=md;$('#pr').onclick=()=>window.print();cb.onclick=()=>{ta.select();try{document.execCommand('copy');cb.textContent='Copiado'}catch(e){}};
 }
 
 /* ---------- entrada de arquivos ---------- */
@@ -2360,551 +2344,47 @@ Tabela e relacionamento~SELECTCOLUMNS~SELECTCOLUMNS(Tabela; "Nome"; Expressão; 
 Variáveis~VAR~VAR Nome = Expressão   RETURN Resultado~Guarda um resultado em variável. Calcula uma vez, evita repetição e deixa o código legível.~Margem = VAR Receita = [Total Vendas] ⏎ VAR Custo = [Total Custo] ⏎ RETURN DIVIDE(Receita - Custo; Receita)~Variáveis são avaliadas no contexto onde foram definidas, não onde são usadas. Dê nomes claros.
 Matemática~ROUND~ROUND(Número; Casas)~Arredonda para o número de casas decimais indicado. ROUNDUP e ROUNDDOWN forçam o sentido.~Preço Final = ROUND([Preço] * 1,1; 2)~Casas negativas arredondam à esquerda da vírgula: ROUND(1234; -2) = 1200.
 Matemática~ABS~ABS(Número)~Devolve o valor absoluto (sem sinal).~Desvio = ABS([Real] - [Meta])~Útil para medir distância entre real e meta sem se preocupar com o sinal.`;
-/* Descrições e dicas em inglês da biblioteca DAX (PT segue em LIBRAW). */
-const LIBEN={
- "SUM": [
-  "Adds up all numeric values in a column in the current filter context.",
-  "Accepts a single column only. To add an expression row by row (Qty * Price), use SUMX."
- ],
- "AVERAGE": [
-  "Arithmetic average of the values in a column. Ignores blanks and text.",
-  "For a weighted average or one calculated row by row, use AVERAGEX."
- ],
- "COUNT": [
-  "Counts cells containing a number (or date) in the column. Ignores blanks and text.",
-  "To count table rows use COUNTROWS; for any type of value, COUNTA."
- ],
- "COUNTROWS": [
-  "Counts the rows of a table or table expression, with filters already applied.",
-  "The clearest way to count records. It also accepts filtered tables: COUNTROWS(FILTER(...))."
- ],
- "DISTINCTCOUNT": [
-  "Counts the unique values in a column (blank counts as one value).",
-  "If you need to ignore blanks, use DISTINCTCOUNTNOBLANK."
- ],
- "MAX": [
-  "Largest value in a column, or the larger of two scalar values.",
-  "With two expressions it becomes a comparison (e.g. MAX(0; [Balance])). MIN works the same way."
- ],
- "MIN": [
-  "Smallest value in a column, or the smaller of two values.",
-  "Useful for finding period boundaries and for capping values: MIN([Target]; [Actual])."
- ],
- "SUMX": [
-  "Iterator: evaluates the expression on each row of the table and adds up the results.",
-  "The X family (AVERAGEX, MAXX, COUNTX...) always has row context. Avoid iterating huge tables unnecessarily."
- ],
- "AVERAGEX": [
-  "Calculates the expression on each row and returns the average of the results.",
-  "Combine with VALUES to build an \"average of sums\" (average per customer, per month, etc.)."
- ],
- "RANKX": [
-  "Rank position of an item, comparing the expression across all rows of the table.",
-  "Use ALL on the table so the ranking does not change when a filter is applied. The default order is DESC (largest = 1st)."
- ],
- "IF": [
-  "Returns one value if the condition is true and another if it is false (blank, if omitted).",
-  "For many chained conditions prefer SWITCH, which is more readable."
- ],
- "SWITCH": [
-  "Compares an expression against several values and returns the result of the first one that matches.",
-  "SWITCH(TRUE(); ...) lets you use conditions with > and <. Order matters: the first true one wins."
- ],
- "IFERROR": [
-  "Returns the expression; if it results in an error, returns the alternative value.",
-  "It can hide real errors. For divisions, DIVIDE is safer and faster."
- ],
- "DIVIDE": [
-  "Safe division: if the denominator is zero or blank, returns blank (or the alternative) instead of an error.",
-  "Best practice: always use DIVIDE instead of the \"/\" operator in measures."
- ],
- "COALESCE": [
-  "Returns the first argument that is not blank.",
-  "Great for showing 0 instead of blank in cards and rows with no data."
- ],
- "ISBLANK": [
-  "True if the value is blank (BLANK). Zero and empty text are not BLANK.",
-  "Blank is different from 0 and from \"\". Test for what you actually expect."
- ],
- "CALCULATE": [
-  "The most important function in DAX: evaluates an expression while changing (or creating) the filter context.",
-  "Simple boolean filters (column = value) replace existing filters on the same column. For tables, use FILTER."
- ],
- "FILTER": [
-  "Returns the table with only the rows where the condition is true (iterates row by row).",
-  "Slower than a direct boolean filter in CALCULATE. Use it when the condition depends on a measure or several columns."
- ],
- "ALL": [
-  "Removes filters from a table or columns. As a table function, returns all rows ignoring filters.",
-  "Inside CALCULATE it works as \"clear filter\". If you only want to clear, REMOVEFILTERS makes the intent clearer."
- ],
- "REMOVEFILTERS": [
-  "Removes filters (can only be used as a CALCULATE modifier). Equivalent to ALL in that use.",
-  "More readable than ALL when the goal is only to clear filters."
- ],
- "ALLEXCEPT": [
-  "Removes all filters from the table, except those on the listed columns.",
-  "Ideal for \"share within the group\" while keeping only the category filtered."
- ],
- "ALLSELECTED": [
-  "Removes filters from the inner context, but keeps the outer filters (slicers and page filters).",
-  "The total reflects what the user selected, not the model's absolute total."
- ],
- "VALUES": [
-  "Returns the unique values visible in the current context (a one-column table).",
-  "May include a blank row if there are unmatched keys. Useful as an iteration table."
- ],
- "SELECTEDVALUE": [
-  "Returns the column value when exactly one is visible; otherwise, the alternative (or blank).",
-  "Perfect for dynamic titles and slicer parameters."
- ],
- "HASONEVALUE": [
-  "True if only one value of the column is visible in the context.",
-  "SELECTEDVALUE usually solves it with less code."
- ],
- "KEEPFILTERS": [
-  "In CALCULATE, adds the filter instead of replacing the existing filter on the column (it intersects).",
-  "Useful when the user's filter must keep applying together with yours."
- ],
- "TREATAS": [
-  "Applies the values of a table as a filter on columns of another table, even without a relationship.",
-  "Great for connecting tables with no physical relationship."
- ],
- "TOPN": [
-  "Returns the first N rows of the table according to the sorting expression.",
-  "Ties may return more than N rows. It usually goes inside CALCULATE or an iterator."
- ],
- "ISFILTERED": [
-  "True if there is a direct filter on the column or table.",
-  "Considers direct filters only; ISCROSSFILTERED also includes indirect filters."
- ],
- "ISINSCOPE": [
-  "True when the column is the current level of a hierarchy in the matrix.",
-  "The standard pattern for controlling what shows in matrix subtotals and totals."
- ],
- "TOTALYTD": [
-  "Year-to-date cumulative total up to the current date in the context.",
-  "Requires a complete calendar table, with no gaps, marked as a date table. TOTALMTD and TOTALQTD follow the same pattern."
- ],
- "DATESYTD": [
-  "Returns the dates from the start of the year to the current date in the context. The table version of TOTALYTD.",
-  "Use it when you need to combine it with other filters inside CALCULATE."
- ],
- "SAMEPERIODLASTYEAR": [
-  "Returns the same period from the previous year as the filtered period.",
-  "The base for YoY comparisons: Change % = DIVIDE([Total Sales] - [Sales PY]; [Sales PY])."
- ],
- "DATEADD": [
-  "Shifts the context dates by N days, months, quarters or years (positive or negative).",
-  "Units: DAY, MONTH, QUARTER, YEAR. Works best with complete periods."
- ],
- "DATESINPERIOD": [
-  "Returns the dates within a period that starts (or ends) on a date, spanning N units.",
-  "The \"last N months\" pattern (moving average, rolling cumulative)."
- ],
- "PREVIOUSMONTH": [
-  "Returns all dates of the month before the first day of the current context.",
-  "PREVIOUSDAY, PREVIOUSQUARTER and PREVIOUSYEAR also exist."
- ],
- "TODAY": [
-  "Returns today's date, with no time, according to the clock of whoever opens the report (service: UTC).",
-  "In the Power BI service it uses UTC, which can roll the day over earlier in Brazil. Consider adjusting the time zone."
- ],
- "DATE": [
-  "Creates a date from year, month and day.",
-  "Accepts month 13 as January of the next year, which helps in period calculations."
- ],
- "YEAR": [
-  "Extracts the year from a date. MONTH and DAY do the same for month and day.",
-  "For calendar columns, prefer creating year/month columns in the date table."
- ],
- "EOMONTH": [
-  "Returns the last day of the month, N months before or after the date.",
-  "With Months = -1, add 1 day and you get the first day of the current month."
- ],
- "DATEDIFF": [
-  "Counts how many units (DAY, MONTH, YEAR...) there are between two dates.",
-  "It counts boundaries crossed, not complete periods: Dec 31 to Jan 1 already counts as 1 year."
- ],
- "FORMAT": [
-  "Converts a value to text using a format (e.g. \"0.0%\", \"yyyy-mm-dd\", \"mmm/yy\").",
-  "The result is text, not a number: it sorts alphabetically. Use \"Sort by column\" for months."
- ],
- "CONCATENATEX": [
-  "Iterates a table and joins the results into a single text, with a separator.",
-  "Great for showing the list of selected items in a card."
- ],
- "LEFT": [
-  "Returns the first N characters of a text. RIGHT takes from the end, MID from the middle.",
-  "To find positions use SEARCH (case-insensitive) or FIND (case-sensitive)."
- ],
- "SUBSTITUTE": [
-  "Replaces all occurrences of a text with another (or only the Nth one).",
-  "It is case-sensitive."
- ],
- "RELATED": [
-  "Brings a value from the table on the \"one\" side of the relationship, starting from a row on the \"many\" side.",
-  "Only works in row context (calculated column or iterator). It follows the active relationship."
- ],
- "RELATEDTABLE": [
-  "Returns the related rows from the \"many\" side for the current row on the \"one\" side.",
-  "It is the inverse path of RELATED; ideal in dimension calculated columns."
- ],
- "USERELATIONSHIP": [
-  "Activates an inactive relationship only during the CALCULATE.",
-  "The pattern for several dates on the same fact table (order, delivery, payment)."
- ],
- "SUMMARIZE": [
-  "Groups the table by the listed columns and returns one row per combination.",
-  "To add calculated columns, prefer ADDCOLUMNS(SUMMARIZE(...); ...)."
- ],
- "ADDCOLUMNS": [
-  "Returns the table with extra calculated columns. The expression is evaluated on each row.",
-  "In measures, use CALCULATE or a measure when referencing values to force context transition."
- ],
- "SELECTCOLUMNS": [
-  "Returns a table with only the chosen columns/expressions, renamed however you like.",
-  "Useful for creating lightweight helper tables."
- ],
- "VAR": [
-  "Stores a result in a variable. It calculates once, avoids repetition and keeps the code readable.",
-  "Variables are evaluated in the context where they were defined, not where they are used. Give them clear names."
- ],
- "ROUND": [
-  "Rounds to the given number of decimal places. ROUNDUP and ROUNDDOWN force the direction.",
-  "Negative places round to the left of the decimal point: ROUND(1234; -2) = 1200."
- ],
- "ABS": [
-  "Returns the absolute value (no sign).",
-  "Useful for measuring the distance between actual and target without worrying about the sign."
- ]
-};
-const LIBCATEN={'Agregação':'Aggregation','Lógica':'Logic','Filtro':'Filter','Inteligência de tempo':'Time intelligence','Data e hora':'Date and time','Texto':'Text','Tabela e relacionamento':'Table and relationships','Variáveis':'Variables','Matemática':'Math'};
-/* Nomes ficticios dos exemplos/sintaxes em EN (PT segue em LIBRAW; codigo do usuario nunca passa aqui). */
-const CODEEN={'Total da Categoria':'Category Total','Pedidos do Cliente':'Customer Orders','Vendas por Entrega':'Sales by Delivery','Média por Cliente':'Average per Customer','Clientes Ativos':'Active Customers','Qtd Numéricos':'Numeric Count','Qtd Categorias':'Category Count','Qtd Pedidos':'Order Count','Ticket Médio':'Average Ticket','Última Venda':'Last Sale','Primeira Venda':'First Sale','Vendas ou Zero':'Sales or Zero','Vendas Grandes':'Large Sales','Total Geral':'Grand Total','% do Selecionado':'% of Selected','% do Total':'% of Total','Total Vendas':'Total Sales','Total Custo':'Total Cost','Meta Anual':'Annual Target','Vendas Mês Ant':'Sales Prev Month','Dias Desde Venda':'Days Since Sale','Início do Ano':'Start of Year','Ano Atual':'Current Year','Fim do Mês':'End of Month','coluna calculada em':'calculated column in','coluna em':'column in','Vendas de ':'Sales for ','todas as categorias':'all categories','Todos os anos':'All years','Ano filtrado':'Year filtered','Sem Venda':'No Sale','Sem venda':'No sale','Preço Final':'Final Price','Unidade':'Unit','Data1':'Date1','Data2':'Date2','Com venda':'With sale','Vendas YTD':'Sales YTD','Vendas AA':'Sales PY','Vendas 3M':'Sales 3M','Vendas SP':'Sales SP','TabelaDeValores':'ValueTable','ValorSeVerdadeiro':'ValueIfTrue','ValorSeFalso':'ValueIfFalse','ResultadoAlternativo':'AlternateResult','ValorAlternativo':'AlternateValue','ValorSeErro':'ValueIfError','DataEntrega':'DeliveryDate','DataInicial':'StartDate','Nascimento':'BirthDate','Calendário':'Calendar','Expressão':'Expression','Delimitador':'Delimiter','Ocorrência':'Occurrence','Numerador':'Numerator','Denominador':'Denominator','Condição':'Condition','Resultado1':'Result1','Resultado':'Result','Categoria':'Category','ClienteID':'CustomerID','Categorias':'Categories','Intervalo':'Interval','FimDoAno':'YearEnd','Coluna1':'Column1','Coluna2':'Column2','ColunaA':'ColumnA','ColunaB':'ColumnB','Tabela':'Table','Coluna':'Column','coluna':'column','Vendas':'Sales','Produto':'Product','Cliente':'Customer','Metas':'Targets','Pedidos':'Orders','Receita':'Revenue','Margem':'Margin','Lucro':'Profit','Custo':'Cost','Preço':'Price','Estado':'State','Região':'Region','Nome':'Name','Datas':'Dates','Data':'Date','Ano':'Year','Meses':'Months','Mês':'Month','Dia':'Day','Valor1':'Value1','Valor2':'Value2','Valor':'Value','Ordem':'Order','Empates':'Ties','Teste':'Test','Senão':'Else','Faixa':'Band','Alta':'High','Média':'Medium','Baixa':'Low','Bateu':'Hit','Abaixo':'Below','Título':'Title','Aviso':'Warning','Filtro1':'Filter1','Filtro2':'Filter2','Filtro':'Filter','Idade':'Age','Formato':'Format','Lista':'List','Sigla':'Abbreviation','Texto':'Text','Antigo':'Old','Novo':'New','Limpo':'Clean','Fone':'Phone','Número':'Number','Casas':'Digits','Desvio':'Deviation','Real':'Actual','Meta':'Target','Qtd':'Qty','Sem':'No','venda':'sale','ou':'or'};
-const CODEENKEYS=Object.keys(CODEEN).sort((a,b)=>b.length-a.length);
-function codeEn(code){const strs=[];let t=String(code).replace(/"([^"]*)"/g,(m,inner)=>{strs.push(inner);return '\u0001'+(strs.length-1)+'\u0002'});
- for(const k of CODEENKEYS){t=t.replace(new RegExp('(?<![A-Za-zÀ-ÿ0-9_])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-zÀ-ÿ0-9_])','g'),CODEEN[k])}
- t=t.replace(/(\d),(\d)/g,'$1.$2').replace(/;/g,',');
- return t.replace(/\u0001(\d+)\u0002/g,(m,i)=>'"'+codeEnStr(strs[+i])+'"')}
-function codeEnStr(v){let t=v;for(const k of CODEENKEYS){t=t.replace(new RegExp('(?<![A-Za-zÀ-ÿ0-9_])'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-zÀ-ÿ0-9_])','g'),CODEEN[k])}return t}
-const DL=LIBRAW.split('\n').map(l=>{const p=l.split('~');const e=LIBEN[p[1]]||[];return{c:p[0],ce:LIBCATEN[p[0]]||p[0],n:p[1],s:p[2],d:p[3],de:e[0]||p[3],se:codeEn(p[2]),x:(p[4]||'').split('⏎').map(z=>z.trim()).join('\n'),xe:codeEn((p[4]||'').split('⏎').map(z=>z.trim()).join('\n')),t:p[5]||'',te:e[1]||p[5]||''}});
+const DL=LIBRAW.split('\n').map(l=>{const p=l.split('~');return{c:p[0],n:p[1],s:p[2],d:p[3],x:(p[4]||'').split('⏎').map(z=>z.trim()).join('\n'),t:p[5]||''}});
 const DLC=[...new Set(DL.map(f=>f.c))];let LC='',LU=new Map(),LBUILT=0;
 const fnKey=f=>f.n.split(' ')[0];
 const fnRe=f=>new RegExp('\\b'+fnKey(f)+(fnKey(f)==='VAR'?'\\b':'\\s*\\('),'i');
 function fnUsed(expr){return DL.filter(f=>fnRe(f).test(expr)).map(f=>f.n)}
 function libList(){const q=$('#lq').value.trim().toLowerCase();
-  const r=DL.filter(f=>(!LC||f.c===LC)&&(!q||(f.n+' '+f.c+' '+f.ce+' '+f.d+' '+f.de+' '+f.t+' '+f.te+' '+f.s).toLowerCase().includes(q)));
-  $('#lcount').textContent=LANGEN?r.length+' of '+DL.length+' functions':r.length+' de '+DL.length+' funções';
+  const r=DL.filter(f=>(!LC||f.c===LC)&&(!q||(f.n+' '+f.c+' '+f.d+' '+f.s).toLowerCase().includes(q)));
+  $('#lcount').textContent=r.length+' de '+DL.length+' funções';
   $('#llist').innerHTML=r.length?r.map(f=>{const u=LU.get(f.n)||0;
-    return `<details class='lf' id='fn-${E(fnKey(f))}'><summary><b>${E(f.n)}</b><span class='lc'>${E(LANGEN?f.ce:f.c)}</span>${u?`<span class='lu'>${LANGEN?'used in':'usada em'} ${I(u)} ${LANGEN?'measure(s) in your file':'medida(s) do seu arquivo'}</span>`:''}<span class='lg' style='flex-basis:100%'>${E(LANGEN?f.de:f.d)}</span></summary><div class='lb'><h4>${LANGEN?'Syntax':'Sintaxe'}</h4><pre>${E(LANGEN?f.se:f.s)}</pre><h4>${LANGEN?'Example':'Exemplo'}</h4><pre>${E(LANGEN?f.xe:f.x)}</pre><h4>${LANGEN?'Tip':'Dica'}</h4>${E(LANGEN?f.te:f.t)}</div></details>`}).join(''):"<div class='lg'>"+(LANGEN?'No function found for this search.':'Nenhuma função encontrada para esta busca.')+"</div>"}
+    return `<details class='lf' id='fn-${E(fnKey(f))}'><summary><b>${E(f.n)}</b><span class='lc'>${E(f.c)}</span>${u?`<span class='lu'>usada em ${I(u)} medida(s) do seu arquivo</span>`:''}<span class='lg' style='flex-basis:100%'>${E(f.d)}</span></summary><div class='lb'><h4>Sintaxe</h4><pre>${E(f.s)}</pre><h4>Exemplo</h4><pre>${E(f.x)}</pre><h4>Dica</h4>${E(f.t)}</div></details>`}).join(''):"<div class='lg'>Nenhuma função encontrada para esta busca.</div>"}
 function renderLib(dx){LU=new Map();A(dx).forEach(m=>fnUsed(m.expr).forEach(n=>LU.set(n,(LU.get(n)||0)+1)));
-  if(!LBUILT){LBUILT=1;$('#libb').innerHTML=`<div class='lg'>${LANGEN?'Reference guide: open a function to see its syntax, example and usage tip. The examples use fictional tables (Sales, Product, Customer, Calendar) and comma separators (English locale). In Power BI, the argument separator can be a semicolon or a comma, depending on the regional settings.':'Guia de consulta: abra uma função para ver sintaxe, exemplo e dica de uso. Os exemplos usam tabelas fictícias (Vendas, Produto, Cliente, Calendário). No Power BI em português, o separador de argumentos pode ser ponto e vírgula ou vírgula, conforme a configuração regional.'}</div><div class='lib-bar'><input id='lq' type='search' placeholder='${LANGEN?'Search function, category or keyword (e.g.: cumulative, filter)':'Buscar função, categoria ou palavra (ex.: acumulado, filtro)'}' aria-label='${LANGEN?'Search DAX function':'Buscar função DAX'}'></div><div class='lcat chips' id='lcats'></div><div id='lused'></div><div class='lg' id='lcount' style='margin:8px 0 2px'></div><div id='llist'></div>`;
+  if(!LBUILT){LBUILT=1;$('#libb').innerHTML=`<div class='lg'>Guia de consulta: abra uma função para ver sintaxe, exemplo e dica de uso. Os exemplos usam tabelas fictícias (Vendas, Produto, Cliente, Calendário). No Power BI em português, o separador de argumentos pode ser ponto e vírgula ou vírgula, conforme a configuração regional.</div><div class='lib-bar'><input id='lq' type='search' placeholder='Buscar função, categoria ou palavra (ex.: acumulado, filtro)' aria-label='Buscar função DAX'></div><div class='lcat chips' id='lcats'></div><div id='lused'></div><div class='lg' id='lcount' style='margin:8px 0 2px'></div><div id='llist'></div>`;
     $('#lq').oninput=libList;
     $('#lcats').onclick=e=>{const b=e.target.closest('button');if(!b)return;LC=b.dataset.c||'';catBtns();libList()}}
   catBtns();
   const us=[...LU].sort((a,b)=>b[1]-a[1]);
-  $('#lused').innerHTML=us.length?`<div class='card' style='margin:10px 0'><b>${LANGEN?'Functions used in your file measures':'Funções usadas nas medidas do seu arquivo'}</b><div class='lg' style='margin:4px 0'>${LANGEN?'Shortcut to study what your model already uses:':'Atalho para estudar o que o seu modelo já usa:'}</div>${us.map(([n,c])=>`<button type='button' class='fnb' data-fn='${E(n)}'>${E(n)} · ${I(c)}</button>`).join('')}</div>`:'';
+  $('#lused').innerHTML=us.length?`<div class='card' style='margin:10px 0'><b>Funções usadas nas medidas do seu arquivo</b><div class='lg' style='margin:4px 0'>Atalho para estudar o que o seu modelo já usa:</div>${us.map(([n,c])=>`<button type='button' class='fnb' data-fn='${E(n)}'>${E(n)} · ${I(c)}</button>`).join('')}</div>`:'';
   libList()}
-function catBtns(){$('#lcats').innerHTML=['',...DLC].map(c=>`<button type='button' data-c='${E(c)}' class='${c===LC?'on':''}'>${E(c?(LANGEN?(LIBCATEN[c]||c):c):(LANGEN?'All':'Todas'))}</button>`).join('')}
+function catBtns(){$('#lcats').innerHTML=['',...DLC].map(c=>`<button type='button' data-c='${E(c)}' class='${c===LC?'on':''}'>${E(c||'Todas')}</button>`).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fn]');if(!b)return;
   const f=DL.find(x=>x.n===b.dataset.fn);if(!f)return;LC='';$('#lq').value='';catBtns();libList();
   const d=document.getElementById('fn-'+fnKey(f));if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})}});
 renderLib([]);(function(){var b=document.getElementById('themeBtn');if(!b)return;var EN=new URLSearchParams(location.search).get('lang')==='en';function cur(){return document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}function lab(){var toLight=cur()==='dark';b.setAttribute('aria-pressed',cur()==='light'?'true':'false');var a=EN?(toLight?'Switch to light mode':'Switch to dark mode'):(toLight?'Mudar para modo claro':'Mudar para modo escuro');b.setAttribute('aria-label',a);b.title=a}lab();b.onclick=function(){var t=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('pbix-theme',t)}catch(e){}lab()};})();
-</script> <script> /* Itens rapidos: limpar, copiar resumo, JSON/CSV, filtro/busca, tempo/tamanho, aviso de arquivo grande, atalhos (desktop). Nao altera regras, pesos nem nota. */ (function(){ 'use strict'; var LARGE=50*1024*1024, pending=false, last=null, ENQ=new URLSearchParams(location.search).get('lang')==='en'; var css=document.createElement('style'); css.textContent=".qk-bar{margin:14px 0;padding:14px;border:1px solid var(--bd);border-radius:16px;background:var(--cd)}" +".qk-meta{font-size:.92rem;opacity:.85;margin:0 0 10px}" +".qk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}" +".qk-row+.qk-row{margin-top:10px}" +".qk-btn{border:1px solid #16283f;background:#16283f;color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}" +".qk-btn.alt{background:transparent;color:var(--tx);border-color:var(--bd)}" +".qk-btn:hover{border-color:#f5c518;box-shadow:0 0 0 2px rgba(245,197,24,.45)}" +".qk-btn[aria-pressed='true']{background:#f5c518;color:#16283f;border-color:#f5c518}" +".qk-search{flex:1 1 200px;border:1px solid var(--bd);border-radius:999px;padding:8px 16px;font:inherit;background:var(--bg);color:var(--tx)}" +".qk-count{font-size:.9rem;opacity:.8}" +".qk-hint{display:none;text-align:center;font-size:.88rem;opacity:.75;margin:8px 0 0}" +"@media (hover:hover) and (pointer:fine) and (min-width:900px){.qk-hint{display:block}}" +"@media print{.qk-bar,.qk-hint{display:none!important}}"; document.head.appendChild(css); function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')} function fmtTime(ms){return ms<1000?Math.max(1,Math.round(ms))+' ms':(ms/1000).toFixed(2).replace('.',',')+' s'} function findings(){var cat='',arr=[];out.querySelectorAll('h2,.f').forEach(function(el){  if(el.tagName==='H2'){cat=el.textContent.trim();return}  var sev=el.classList.contains('c')?'critico':el.classList.contains('w')?'aviso':'sugestao';  var b=el.querySelector('b'),p=el.querySelector('p:not(.fix)'),fx=el.querySelector('.fix');  arr.push({categoria:cat,severidade:sev,achado:b?b.textContent.trim():'',detalhe:p?p.textContent.trim():'',comoCorrigir:fx?fx.textContent.replace(/^(Como corrigir|How to fix):\s*/,'').replace(/\s*(Copiar correção|Copy fix)\s*$/,'').trim():''});});return arr} function score(){var m=out.textContent.match(/(\d+)\s*\/\s*100/);return m?Number(m[1]):null} function counts(a){return{criticos:a.filter(function(x){return x.severidade==='critico'}).length,avisos:a.filter(function(x){return x.severidade==='aviso'}).length,sugestoes:a.filter(function(x){return x.severidade==='sugestao'}).length}} function summaryText(){var a=findings(),c=counts(a);  var top=a.filter(function(x){return x.severidade!=='sugestao'}).slice(0,8);  var lines=ENQ?['PBIX Analyzer — summary','File: '+last.name+' ('+fmt(last.size)+') · Analysis time: '+fmtTime(last.ms),'Score: '+score()+'/100','Findings: '+c.criticos+' critical, '+c.avisos+' warnings, '+c.sugestoes+' suggestions','','Top findings:']:['Analisador de PBIX — resumo','Arquivo: '+last.name+' ('+fmt(last.size)+') · Tempo de análise: '+fmtTime(last.ms),'Nota: '+score()+'/100','Achados: '+c.criticos+' críticos, '+c.avisos+' avisos, '+c.sugestoes+' sugestões','','Principais achados:'];  if(!top.length)lines.push(ENQ?'- No critical findings or warnings.':'- Nenhum achado crítico ou aviso.');  top.forEach(function(x){lines.push('- ['+(ENQ?(x.severidade==='critico'?'Critical':'Warning'):(x.severidade==='critico'?'Crítico':'Aviso'))+'] '+x.achado+' ('+x.categoria+')'+(x.comoCorrigir?(ENQ?' How to fix: ':' Como corrigir: ')+x.comoCorrigir:''))});  var pq=out.querySelector('details');if(pq)lines.push('',ENQ?'Why this score?':'Por que esta nota?',pq.textContent.replace(/\s+/g,' ').trim());  return lines.join(String.fromCharCode(10))} function feedback(btn,msg){var old=btn.textContent;btn.textContent=msg;setTimeout(function(){btn.textContent=old},2200)} function copyText(t,btn){function done(){feedback(btn,ENQ?'Copied ✓':'Copiado ✓')}  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();  function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){feedback(btn,ENQ?'Could not copy':'Não foi possível copiar')}ta.remove()}} function download(name,content,type){var blob=new Blob([content],{type:type});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)} function baseName(){return last.name.replace(/\.pbix$/i,'').replace(/[^\wÀ-ÿ-]+/g,'-')||'analisador-pbix'} function clearAll(){out.innerHTML='';fi.value='';F.length=0;last=null;  try{LASTSNAP=null}catch(e){}  try{renderLib([])}catch(e){}  try{buildNav()}catch(e){}  window.scrollTo({top:0,behavior:'smooth'});drop.setAttribute('tabindex','-1');drop.focus({preventScroll:true})} function enhance(){  if(!out.querySelector('.ring')||out.querySelector('.qk-bar'))return;  var bar=document.createElement('div');bar.className='qk-bar';  bar.innerHTML="<p class='qk-meta'>Arquivo: <b>"+E(last.name)+"</b> · Tamanho: <b>"+fmt(last.size)+"</b> · Tempo de análise: <b>"+fmtTime(last.ms)+"</b></p>"  +"<div class='qk-row'><button type='button' class='qk-btn' data-qk='clear'>↺ Limpar / recomeçar</button>"  +"<button type='button' class='qk-btn alt' data-qk='copy'>Copiar resumo</button>"  +"<button type='button' class='qk-btn alt' data-qk='json'>Baixar JSON</button>"  +"<button type='button' class='qk-btn alt' data-qk='csv'>Baixar CSV</button></div>"  +"<div class='qk-row' role='group' aria-label='"+(ENQ?'Filter findings by severity':'Filtrar achados por severidade')+"'>"  +"<button type='button' class='qk-btn alt' data-sev='todos' aria-pressed='true'>Todos</button>"  +"<button type='button' class='qk-btn alt' data-sev='critico' aria-pressed='false'>Só críticos</button>"  +"<button type='button' class='qk-btn alt' data-sev='aviso' aria-pressed='false'>Só avisos</button>"  +"<input class='qk-search' type='search' placeholder='"+(ENQ?'Search findings (table, measure, rule…)':'Buscar nos achados (tabela, medida, regra…)')+"' aria-label='"+(ENQ?'Search findings':'Buscar nos achados')+"'>"  +"<span class='qk-count' aria-live='polite'></span></div>";  var first=out.querySelector('.card');  if(first&&first.nextSibling)out.insertBefore(bar,first.nextSibling);else out.insertBefore(bar,out.firstChild);  var sev='todos',search=bar.querySelector('.qk-search'),count=bar.querySelector('.qk-count');  function apply(){var q=norm(search.value.trim()),shown=0,total=0;   out.querySelectorAll('.f').forEach(function(el){total++;    var s=el.classList.contains('c')?'critico':el.classList.contains('w')?'aviso':'sugestao';    var ok=(sev==='todos'||sev===s)&&(!q||norm(el.textContent).indexOf(q)>=0);    el.style.display=ok?'':'none';if(ok)shown++});   var kids=Array.prototype.slice.call(out.children);   kids.forEach(function(el,i){if(el.tagName!=='H2')return;var has=false,vis=false;    for(var j=i+1;j<kids.length&&kids[j].tagName!=='H2';j++){     if(kids[j].classList&&kids[j].classList.contains('f')){has=true;if(kids[j].style.display!=='none')vis=true}     if(kids[j].classList&&kids[j].classList.contains('ok'))kids[j].style.display=(sev==='todos'&&!q)?'':'none'}    if(has)el.style.display=vis?'':'none'});   count.textContent=ENQ?shown+' of '+total+' findings':shown+' de '+total+' achados'}  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;   if(b.dataset.sev){sev=b.dataset.sev;bar.querySelectorAll('[data-sev]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});apply();return}   var act=b.dataset.qk;   if(act==='clear')clearAll();   else if(act==='copy')copyText(summaryText(),b);   else if(act==='json'){var a=findings(),c=counts(a),why=(function(){var d=out.querySelector('details');return d?d.textContent.replace(/\s+/g,' ').trim():''})(),sevEn={critico:'critical',aviso:'warning',sugestao:'suggestion'},obj=ENQ?{file:last.name,sizeBytes:last.size,size:fmt(last.size),analysisTimeMs:Math.round(last.ms),score:score(),version:'1.3.0',whyThisScore:why,counts:{critical:c.criticos,warnings:c.avisos,suggestions:c.sugestoes},generatedAt:new Date().toISOString(),findings:a.map(function(x){return{category:x.categoria,severity:sevEn[x.severidade]||x.severidade,finding:x.achado,detail:x.detalhe,howToFix:x.comoCorrigir}})}:{arquivo:last.name,tamanhoBytes:last.size,tamanho:fmt(last.size),tempoAnaliseMs:Math.round(last.ms),nota:score(),versao:'1.3.0',porQueEstaNota:why,contagens:c,geradoEm:new Date().toISOString(),achados:a};download(baseName()+(ENQ?'-analysis.json':'-analise.json'),JSON.stringify(obj,null,2),'application/json');feedback(b,ENQ?'JSON downloaded ✓':'JSON baixado ✓')}   else if(act==='csv'){var sevEn2={critico:'critical',aviso:'warning',sugestao:'suggestion'},rows=[ENQ?['category','severity','finding','detail','how_to_fix']:['categoria','severidade','achado','detalhe','como_corrigir']].concat(findings().map(function(x){return[x.categoria,ENQ?(sevEn2[x.severidade]||x.severidade):x.severidade,x.achado,x.detalhe,x.comoCorrigir||'']}));    download(baseName()+(ENQ?'-findings.csv':'-achados.csv'),String.fromCharCode(65279)+rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(';')}).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8');feedback(b,ENQ?'CSV downloaded ✓':'CSV baixado ✓')}});  search.addEventListener('input',apply);apply(); } function confirmLarge(file){return new Promise(function(resolve){  out.innerHTML=ENQ?"<div class='card'><h2>⚠️ Large file</h2><p><b>"+E(file.name)+"</b> is <b>"+fmt(file.size)+"</b>. The analysis runs in your browser and may take a while or slow the tab down. Nothing is uploaded to a server.</p><div class='qk-row'><button type='button' class='qk-btn' id='qk-go'>Continue anyway</button><button type='button' class='qk-btn alt' id='qk-no'>Cancel</button></div></div>":"<div class='card'><h2>⚠️ Arquivo grande</h2><p><b>"+E(file.name)+"</b> tem <b>"+fmt(file.size)+"</b>. A análise roda no seu navegador e pode demorar ou deixar a aba lenta. Nada é enviado para servidor.</p><div class='qk-row'><button type='button' class='qk-btn' id='qk-go'>Continuar mesmo assim</button><button type='button' class='qk-btn alt' id='qk-no'>Cancelar</button></div></div>";  out.scrollIntoView({behavior:'smooth',block:'start'});  document.getElementById('qk-go').onclick=function(){resolve(true)};  document.getElementById('qk-no').onclick=function(){resolve(false)};})} var origRun=run; run=async function(file){  if(!file||pending)return;  if(file.size>LARGE){pending=true;var go=await confirmLarge(file);pending=false;   if(!go){out.innerHTML=ENQ?"<div class='card'>Analysis cancelled. Choose another file or run the example.</div>":"<div class='card'>Análise cancelada. Escolha outro arquivo ou rode o exemplo.</div>";fi.value='';return}}  var t0=performance.now();  await origRun(file);  last={name:file.name,size:file.size,ms:performance.now()-t0};  enhance(); }; var hint=document.createElement('p');hint.className='qk-hint'; hint.textContent=ENQ?'Keyboard shortcuts: O — open file · E — run the example':'Atalhos de teclado: O — abrir arquivo · E — rodar o exemplo'; drop.insertAdjacentElement('afterend',hint); document.addEventListener('keydown',function(e){  if(e.ctrlKey||e.metaKey||e.altKey)return;  if(!window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)').matches)return;  var t=e.target;  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;  var k=(e.key||'').toLowerCase();  if(k==='o'){e.preventDefault();fi.click()}  else if(k==='e'){e.preventDefault();demo()} }); })(); </script>
+</script> <script> /* Itens rapidos: limpar, copiar resumo, JSON/CSV, filtro/busca, tempo/tamanho, aviso de arquivo grande, atalhos (desktop). Nao altera regras, pesos nem nota. */ (function(){ 'use strict'; var LARGE=50*1024*1024, pending=false, last=null; var css=document.createElement('style'); css.textContent=".qk-bar{margin:14px 0;padding:14px;border:1px solid var(--bd);border-radius:16px;background:var(--cd)}" +".qk-meta{font-size:.92rem;opacity:.85;margin:0 0 10px}" +".qk-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}" +".qk-row+.qk-row{margin-top:10px}" +".qk-btn{border:1px solid #16283f;background:#16283f;color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}" +".qk-btn.alt{background:transparent;color:var(--tx);border-color:var(--bd)}" +".qk-btn:hover{border-color:#f5c518;box-shadow:0 0 0 2px rgba(245,197,24,.45)}" +".qk-btn[aria-pressed='true']{background:#f5c518;color:#16283f;border-color:#f5c518}" +".qk-search{flex:1 1 200px;border:1px solid var(--bd);border-radius:999px;padding:8px 16px;font:inherit;background:var(--bg);color:var(--tx)}" +".qk-count{font-size:.9rem;opacity:.8}" +".qk-hint{display:none;text-align:center;font-size:.88rem;opacity:.75;margin:8px 0 0}" +"@media (hover:hover) and (pointer:fine) and (min-width:900px){.qk-hint{display:block}}" +"@media print{.qk-bar,.qk-hint{display:none!important}}"; document.head.appendChild(css); function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')} function fmtTime(ms){return ms<1000?Math.max(1,Math.round(ms))+' ms':(ms/1000).toFixed(2).replace('.',',')+' s'} function findings(){var cat='',arr=[];out.querySelectorAll('h2,.f').forEach(function(el){  if(el.tagName==='H2'){cat=el.textContent.trim();return}  var sev=el.classList.contains('c')?'critico':el.classList.contains('w')?'aviso':'sugestao';  var b=el.querySelector('b'),p=el.querySelector('p:not(.fix)'),fx=el.querySelector('.fix');  arr.push({categoria:cat,severidade:sev,achado:b?b.textContent.trim():'',detalhe:p?p.textContent.trim():'',comoCorrigir:fx?fx.textContent.replace(/^Como corrigir:\s*/,'').trim():''});});return arr} function score(){var m=out.textContent.match(/(\d+)\s*\/\s*100/);return m?Number(m[1]):null} function counts(a){return{criticos:a.filter(function(x){return x.severidade==='critico'}).length,avisos:a.filter(function(x){return x.severidade==='aviso'}).length,sugestoes:a.filter(function(x){return x.severidade==='sugestao'}).length}} function summaryText(){var a=findings(),c=counts(a);  var top=a.filter(function(x){return x.severidade!=='sugestao'}).slice(0,8);  var lines=['Analisador de PBIX — resumo','Arquivo: '+last.name+' ('+fmt(last.size)+') · Tempo de análise: '+fmtTime(last.ms),'Nota: '+score()+'/100','Achados: '+c.criticos+' críticos, '+c.avisos+' avisos, '+c.sugestoes+' sugestões','','Principais achados:'];  if(!top.length)lines.push('- Nenhum achado crítico ou aviso.');  top.forEach(function(x){lines.push('- ['+(x.severidade==='critico'?'Crítico':'Aviso')+'] '+x.achado+' ('+x.categoria+')'+(x.comoCorrigir?' Como corrigir: '+x.comoCorrigir:''))});  var pq=out.querySelector('details');if(pq)lines.push('','Por que esta nota?',pq.textContent.replace(/\s+/g,' ').trim());  return lines.join(String.fromCharCode(10))} function feedback(btn,msg){var old=btn.textContent;btn.textContent=msg;setTimeout(function(){btn.textContent=old},2200)} function copyText(t,btn){function done(){feedback(btn,'Copiado ✓')}  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fallback()})}else fallback();  function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){feedback(btn,'Não foi possível copiar')}ta.remove()}} function download(name,content,type){var blob=new Blob([content],{type:type});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},600)} function baseName(){return last.name.replace(/\.pbix$/i,'').replace(/[^\wÀ-ÿ-]+/g,'-')||'analisador-pbix'} function clearAll(){out.innerHTML='';fi.value='';F.length=0;last=null;  try{LASTSNAP=null}catch(e){}  try{renderLib([])}catch(e){}  try{buildNav()}catch(e){}  window.scrollTo({top:0,behavior:'smooth'});drop.setAttribute('tabindex','-1');drop.focus({preventScroll:true})} function enhance(){  if(!out.querySelector('.ring')||out.querySelector('.qk-bar'))return;  var bar=document.createElement('div');bar.className='qk-bar';  bar.innerHTML="<p class='qk-meta'>Arquivo: <b>"+E(last.name)+"</b> · Tamanho: <b>"+fmt(last.size)+"</b> · Tempo de análise: <b>"+fmtTime(last.ms)+"</b></p>"  +"<div class='qk-row'><button type='button' class='qk-btn' data-qk='clear'>↺ Limpar / recomeçar</button>"  +"<button type='button' class='qk-btn alt' data-qk='copy'>Copiar resumo</button>"  +"<button type='button' class='qk-btn alt' data-qk='json'>Baixar JSON</button>"  +"<button type='button' class='qk-btn alt' data-qk='csv'>Baixar CSV</button></div>"  +"<div class='qk-row' role='group' aria-label='Filtrar achados por severidade'>"  +"<button type='button' class='qk-btn alt' data-sev='todos' aria-pressed='true'>Todos</button>"  +"<button type='button' class='qk-btn alt' data-sev='critico' aria-pressed='false'>Só críticos</button>"  +"<button type='button' class='qk-btn alt' data-sev='aviso' aria-pressed='false'>Só avisos</button>"  +"<input class='qk-search' type='search' placeholder='Buscar nos achados (tabela, medida, regra…)' aria-label='Buscar nos achados'>"  +"<span class='qk-count' aria-live='polite'></span></div>";  var first=out.querySelector('.card');  if(first&&first.nextSibling)out.insertBefore(bar,first.nextSibling);else out.insertBefore(bar,out.firstChild);  var sev='todos',search=bar.querySelector('.qk-search'),count=bar.querySelector('.qk-count');  function apply(){var q=norm(search.value.trim()),shown=0,total=0;   out.querySelectorAll('.f').forEach(function(el){total++;    var s=el.classList.contains('c')?'critico':el.classList.contains('w')?'aviso':'sugestao';    var ok=(sev==='todos'||sev===s)&&(!q||norm(el.textContent).indexOf(q)>=0);    el.style.display=ok?'':'none';if(ok)shown++});   var kids=Array.prototype.slice.call(out.children);   kids.forEach(function(el,i){if(el.tagName!=='H2')return;var has=false,vis=false;    for(var j=i+1;j<kids.length&&kids[j].tagName!=='H2';j++){     if(kids[j].classList&&kids[j].classList.contains('f')){has=true;if(kids[j].style.display!=='none')vis=true}     if(kids[j].classList&&kids[j].classList.contains('ok'))kids[j].style.display=(sev==='todos'&&!q)?'':'none'}    if(has)el.style.display=vis?'':'none'});   count.textContent=shown+' de '+total+' achados'}  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;   if(b.dataset.sev){sev=b.dataset.sev;bar.querySelectorAll('[data-sev]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});apply();return}   var act=b.dataset.qk;   if(act==='clear')clearAll();   else if(act==='copy')copyText(summaryText(),b);   else if(act==='json'){var a=findings();download(baseName()+'-analise.json',JSON.stringify({arquivo:last.name,tamanhoBytes:last.size,tamanho:fmt(last.size),tempoAnaliseMs:Math.round(last.ms),nota:score(),versao:'1.3.0',porQueEstaNota:(function(){var d=out.querySelector('details');return d?d.textContent.replace(/\s+/g,' ').trim():''})(),contagens:counts(a),geradoEm:new Date().toISOString(),achados:a},null,2),'application/json');feedback(b,'JSON baixado ✓')}   else if(act==='csv'){var rows=[['categoria','severidade','achado','detalhe','como_corrigir']].concat(findings().map(function(x){return[x.categoria,x.severidade,x.achado,x.detalhe,x.comoCorrigir||'']}));    download(baseName()+'-achados.csv',String.fromCharCode(65279)+rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(';')}).join(String.fromCharCode(13,10)),'text/csv;charset=utf-8');feedback(b,'CSV baixado ✓')}});  search.addEventListener('input',apply);apply(); } function confirmLarge(file){return new Promise(function(resolve){  out.innerHTML="<div class='card'><h2>⚠️ Arquivo grande</h2><p><b>"+E(file.name)+"</b> tem <b>"+fmt(file.size)+"</b>. A análise roda no seu navegador e pode demorar ou deixar a aba lenta. Nada é enviado para servidor.</p><div class='qk-row'><button type='button' class='qk-btn' id='qk-go'>Continuar mesmo assim</button><button type='button' class='qk-btn alt' id='qk-no'>Cancelar</button></div></div>";  out.scrollIntoView({behavior:'smooth',block:'start'});  document.getElementById('qk-go').onclick=function(){resolve(true)};  document.getElementById('qk-no').onclick=function(){resolve(false)};})} var origRun=run; run=async function(file){  if(!file||pending)return;  if(file.size>LARGE){pending=true;var go=await confirmLarge(file);pending=false;   if(!go){out.innerHTML="<div class='card'>Análise cancelada. Escolha outro arquivo ou rode o exemplo.</div>";fi.value='';return}}  var t0=performance.now();  await origRun(file);  last={name:file.name,size:file.size,ms:performance.now()-t0};  enhance(); }; var hint=document.createElement('p');hint.className='qk-hint'; hint.textContent='Atalhos de teclado: O — abrir arquivo · E — rodar o exemplo'; drop.insertAdjacentElement('afterend',hint); document.addEventListener('keydown',function(e){  if(e.ctrlKey||e.metaKey||e.altKey)return;  if(!window.matchMedia('(hover:hover) and (pointer:fine) and (min-width:900px)').matches)return;  var t=e.target;  if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;  var k=(e.key||'').toLowerCase();  if(k==='o'){e.preventDefault();fi.click()}  else if(k==='e'){e.preventDefault();demo()} }); })(); </script>
 <script>/* Seção 5: exportar HTML/PDF, comparar versões, EN. */
 (function(){'use strict';
 var EN=new URLSearchParams(location.search).get('lang')==='en';
-var DICT={'Analisador de PBIX':'PBIX Analyzer','Enviar arquivo':'Upload file','Ver exemplo':'View example','Não tem um arquivo? Teste com o exemplo':'No file handy? Try the example','Histórico de análises (só neste navegador)':'Analysis history (this browser only)','Limpar histórico':'Clear history','Biblioteca de funções DAX':'DAX function library','Receitas DAX e M':'DAX and M recipes','Regras e histórico':'Rules and history','Tema claro':'Light theme','Tema escuro':'Dark theme','Documentação':'Documentation','Fechar':'Close','Navegação':'Navigation','Tema':'Theme','Portfólio':'Portfolio','Arraste o .pbix aqui ou clique para escolher':'Drag the .pbix here or click to choose','Relatório, Power Query, desempenho, acessibilidade e governança':'Report, Power Query, performance, accessibility and governance','Receitas de DAX e Power Query':'DAX and Power Query recipes','Design do relatório':'Report design','Desempenho':'Performance','Acessibilidade':'Accessibility','Governança':'Governance','Limpar / recomeçar':'Clear / restart','Copiar resumo':'Copy summary','Baixar JSON':'Download JSON','Baixar CSV':'Download CSV','Todos':'All','Só críticos':'Critical only','Só avisos':'Warnings only','Exportar HTML':'Export HTML','Exportar PDF':'Export PDF','Exportar Markdown':'Export Markdown','VertiPaq: tamanhos e estatísticas das colunas':'VertiPaq: column sizes and statistics','Comparar versões':'Compare versions','Arquivo':'File','Tamanho':'Size','Tempo de análise':'Analysis time','Nota':'Score','achados':'findings','Crítico':'Critical','Aviso':'Warning','Sugestão':'Suggestion','Por que esta nota?':'Why this score?','Nota geral':'Overall score','Barras por categoria':'Category bars','Maiores descontos':'Largest deductions','Como corrigir:':'How to fix:','nenhum achado':'no findings','de penalidades':'penalty points','DataModel descomprimido':'Decompressed DataModel','arquivos internos':'internal files','arquivos)':'files)','tabelas do modelo':'model tables','metadados':'metadata','sistema/índices de hierarquia':'system/hierarchy indexes','Só agregados: nenhum valor de linha é exibido':'Aggregates only: no row values are shown','linhas':'rows','Coluna':'Column','Tamanho':'Size','Segmentos':'Segments','Distintos':'Distinct','Nulos':'Nulls','Média':'Mean','Bytes/linha':'Bytes/row','(parcial)':'(partial)','Mostrando':'Showing','colunas (as maiores primeiro). As demais estão na exportação completa abaixo':'columns (largest first). The rest are in the full export below','Ver todas as':'View all','colunas':'columns','tabelas; as demais estão nas exportações (JSON/Markdown da CLI)':'tables; the rest are in the exports (CLI JSON/Markdown)','Média de coluna de texto = comprimento médio':'Text column mean = average length','Média de coluna de data é exibida como data':'Date column mean is shown as a date','alguma codificação não foi decodificada; passe o mouse para o motivo':'some encoding was not decoded; hover for the reason','Tamanhos incluem dicionário, segmentos e índice de hierarquia da coluna':'Sizes include the column dictionary, segments and hierarchy index','No celular, Segmentos e Bytes/linha ficam ocultos para caber sem rolagem lateral':'On mobile, Segments and Bytes/row are hidden to fit without sideways scrolling','A nota geral começa em 100 e perde pontos por achado':'The overall score starts at 100 and loses points per finding','crítico':'critical','atenção':'warning','sugestão':'suggestion','pesos ajustáveis em Configurações':'weights adjustable in Settings','Neste arquivo':'In this file','pontos, logo':'points, so','Cada barra':'Each bar','penalidades da categoria':'category penalties','demais':'remaining','achado(s)':'finding(s)','As barras medem cada categoria isolada':'The bars measure each category on its own','por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias':'which is why they sit higher than the overall score, which adds up penalties from every category','Corrigir os maiores descontos acima é o caminho mais curto para subir a nota':'Fixing the largest deductions above is the shortest path to a higher score','Resumo em texto':'Text summary','Imprimir / PDF':'Print / PDF','Copiar':'Copy','páginas':'pages','visuais':'visuals','consultas M':'M queries','medidas usadas':'measures used','agregações implícitas':'implicit aggregations','Nenhum problema encontrado nesta categoria':'No problems found in this category','Sugestão:':'Suggestion:','Colunas e medidas não usadas':'Unused columns and measures','Não detectável neste arquivo':'Not detectable in this file','Coluna sem uso':'Unused column','Medida sem uso':'Unused measure','Tamanho estimado':'Estimated size','Nenhuma coluna sem uso detectável':'No detectable unused columns','Nenhuma medida sem uso detectável':'No detectable unused measures','Diagrama do modelo e linhagem':'Model diagram and lineage','Relacionamento':'Relationship','Cardinalidade':'Cardinality','Filtro':'Filter','Ativo':'Active','bidirecional':'bidirectional','única':'single','muitos-para-muitos':'many-to-many','Comparar dois arquivos':'Compare two files','Analisar vários arquivos':'Analyze multiple files','Ranking do lote':'Batch ranking','Exportar resumo do lote':'Export batch summary','Novos':'New','Resolvidos':'Resolved','Persistentes':'Persistent','Evolução por arquivo':'Trend by file','Copiar correção':'Copy fix','Compartilhar esta página':'Share this page','Diminuir a fonte':'Decrease font size','Aumentar a fonte':'Increase font size','Tamanho da fonte':'Font size','Abrir menu':'Open menu','Fechar menu':'Close menu','Seções do resultado':'Result sections','Eric Rocha — Portfólio':'Eric Rocha — Portfolio'};
-Object.assign(DICT, {
-  'por Eric Rocha': 'by Eric Rocha',
-  'Envie um arquivo .pbix (ou .pbit) e receba uma nota de qualidade com dicas de melhoria. Tudo é processado no seu navegador: o arquivo não sai do seu computador.':
-    'Upload a .pbix (or .pbit) file and get a quality score with improvement tips. Everything runs in your browser: the file never leaves your computer.',
-  'O modelo de dados do .pbix (DataModel) é lido aqui mesmo: o XPress9 é descomprimido no navegador (WebAssembly embutido, nada é enviado) e tabelas, colunas, medidas DAX, relacionamentos e papéis de RLS entram na análise. Também são lidos os tamanhos VertiPaq e estatísticas agregadas das colunas (distintos, nulos, min/max, média) — nunca valores crus de linhas; nada sai do navegador. Para o Best Practice Analyzer completo, use o Tabular Editor.':
-    'The .pbix data model (DataModel) is read right here: XPress9 is decompressed in the browser (embedded WebAssembly, nothing is uploaded) and tables, columns, DAX measures, relationships and RLS roles enter the analysis. VertiPaq sizes and aggregate column statistics (distinct, nulls, min/max, mean) are also read — never raw row values; nothing leaves the browser. For the full Best Practice Analyzer, use Tabular Editor.',
-  'Regras da nota': 'Scoring rules',
-  'Saída do exemplo': 'Example output',
-  'Mudar para modo claro': 'Switch to light mode',
-  'Mudar para modo escuro': 'Switch to dark mode',
-  'Abrir menu': 'Open menu',
-  'Fechar menu': 'Close menu',
-  /* Receitas */
-  'Modelos prontos para adaptar. DAX usa ponto e vírgula (configuração em português); M usa vírgula.':
-    'Ready-to-adapt templates. DAX uses semicolons (Portuguese locale); M uses commas.',
-  'Acumulado no ano (YTD)': 'Year to date (YTD)',
-  'Mesmo período do ano anterior': 'Same period last year',
-  'Variação % contra o ano anterior': '% change vs. last year',
-  '% do total': '% of total',
-  'Média móvel de 3 meses': '3-month moving average',
-  'Curva ABC (% acumulado)': 'ABC curve (cumulative %)',
-  'Ranking dinâmico': 'Dynamic ranking',
-  'Tabela Calendário': 'Calendar table',
-  'Parâmetro de caminho': 'Path parameter',
-  'Remover duplicatas e vazios': 'Remove duplicates and blanks',
-  'Despivotar colunas de meses': 'Unpivot month columns',
-  'Combinar CSVs de uma pasta': 'Combine CSVs from a folder',
-  'Mesclar consultas (left join)': 'Merge queries (left join)',
-  'Copiado': 'Copied',
-  /* Configurações */
-  'Ajuste os limites e os pesos da nota. Ficam salvos neste navegador e valem a partir da próxima análise. O histórico de notas por arquivo (apenas nome e nota) também fica só aqui.':
-    'Adjust the limits and score weights. They are saved in this browser and apply from the next analysis. The per-file score history (name and score only) also stays here.',
-  'Máx. visuais por página': 'Max visuals per page',
-  'Máx. segmentações por página': 'Max slicers per page',
-  'Máx. etapas por consulta M': 'Max steps per M query',
-  'Peso: crítico': 'Weight: critical',
-  'Peso: atenção': 'Weight: warning',
-  'Peso: sugestão': 'Weight: suggestion',
-  'Restaurar padrão': 'Restore defaults',
-  /* Navegação de seções */
-  'Visão geral': 'Overview',
-  'Nota e resumo': 'Score and summary',
-  'Diagnóstico': 'Diagnosis',
-  'Detalhamento': 'Details',
-  'Exportar': 'Export',
-  /* Biblioteca DAX */
-  'Guia de consulta: abra uma função para ver sintaxe, exemplo e dica de uso. Os exemplos usam tabelas fictícias (Vendas, Produto, Cliente, Calendário).':
-    'Reference guide: open a function to see syntax, example and usage tip. Examples use fictional tables (Vendas, Produto, Cliente, Calendário).',
-  'Todas': 'All',
-  'Agregação': 'Aggregation',
-  'Lógica': 'Logic',
-  'Filtro': 'Filter',
-  'Inteligência de tempo': 'Time intelligence',
-  'Data e hora': 'Date and time',
-  'Texto': 'Text',
-  'Tabela e relacionamento': 'Table and relationships',
-  'Variáveis': 'Variables',
-  'Matemática': 'Math',
-  'funções': 'functions',
-  'usada em': 'used in',
-  'medida(s) do seu arquivo': 'measure(s) in your file',
-  'Funções usadas nas medidas do seu arquivo': 'Functions used in your file measures',
-  'Atalho para estudar o que o seu modelo já usa:': 'Shortcut to study what your model already uses:'
-});
-
-Object.assign(DICT, {
- "Painel de auditoria": "Audit panel",
- "Design / Experiência": "Design / Experience",
- "Achados por categoria": "Findings by category",
- "Sem página de tooltip": "No tooltip page",
- "Atalhos de teclado": "Keyboard shortcuts",
- "Excelente": "Excellent",
- "Bom": "Good",
- "Regular": "Fair",
- "Precisa de atenção": "Needs attention",
- "Corrigir antes de publicar": "Fix before publishing",
- "há achado crítico ou a nota é baixa": "there is a critical finding or the score is low",
- "Publicar com ressalvas": "Publish with caveats",
- "revise os alertas de atenção antes": "review the warnings first",
- "Apto à revisão final": "Ready for final review",
- "sem achados críticos ou de atenção": "no critical findings or warnings",
- "Triagem automática: a nota mede boas práticas visíveis no arquivo e não garante que os números estejam corretos.": "Automatic triage: the score measures good practices visible in the file and does not guarantee the numbers are correct.",
- "Nota projetada com o novo layout:": "Projected score with the new layout:",
- "Atenção": "Warning",
- "crítico(s)": "critical",
- "de atenção": "warning",
- "sugestão(ões)": "suggestion(s)",
- "Composição e filtros": "Composition and filters",
- "segmentações": "slicers",
- "cartões/KPIs": "cards/KPIs",
- "tabelas/matrizes": "tables/matrices",
- "gráficos": "charts",
- "mapas": "maps",
- "decorativos": "decorative",
- "filtros de relatório": "report filters",
- "de página": "page",
- "de visual": "visual",
- "ocultos": "hidden",
- "data relativa": "relative date",
- "Campos usados nos visuais": "Fields used in visuals",
- "Mapa do que o relatório consome. Colunas que não aparecem aqui nem em medidas são candidatas a remoção.": "Map of what the report consumes. Columns that appear neither here nor in measures are removal candidates.",
- "Campo": "Field",
- "Tipo": "Type",
- "Visuais": "Visuals",
- "coluna (agregação implícita)": "column (implicit aggregation)",
- "Tabelas referenciadas:": "Referenced tables:",
- "Fontes e transformações do Power Query": "Power Query sources and transformations",
- "Fontes (consultas por conector) e funções M mais usadas": "Sources (queries by connector) and most used M functions",
- "Consulta": "Query",
- "Fonte": "Source",
- "Etapas": "Steps",
- "Depende de": "Depends on",
- "Usada por": "Used by",
- "Dependências detectadas pelo nome das consultas (heurística). Mostrando até 40 consultas, das mais longas.": "Dependencies detected by query name (heuristic). Showing up to 40 queries, longest first.",
- "Visuais por tipo": "Visuals by type",
- "Ilustração do relatório: antes e depois": "Report illustration: before and after",
- "Azul: segmentações · Verde: cartões/KPIs · Laranja: gráficos · Roxo: tabelas · Vermelho: problema de layout. O \"depois\" é uma proposta de layout em grade, gerada a partir dos visuais do seu arquivo.": "Blue: slicers · Green: cards/KPIs · Orange: charts · Purple: tables · Red: layout problem. The \"after\" is a grid layout proposal generated from your file visuals.",
- "Título e período": "Title and period",
- "Organizar em grade, de cima para baixo: título, filtros, KPIs, gráficos, tabela. Selecione tudo e use Formato > Alinhar e Distribuir.": "Arrange in a grid, top to bottom: title, filters, KPIs, charts, table. Select all and use Format > Align and Distribute.",
- "Páginas": "Pages",
- "Página": "Page",
- "Segmentações": "Slicers",
- "Tabelas/matrizes": "Tables/matrices",
- "Oculta": "Hidden",
- "Comparação com a análise anterior": "Comparison with the previous analysis",
- "Comparando": "Comparing",
- ", o arquivo analisado antes nesta sessão (nada é armazenado).": ", the file analyzed earlier in this session (nothing is stored).",
- "Páginas adicionadas": "Pages added",
- "Páginas removidas": "Pages removed",
- "Páginas com número de visuais alterado": "Pages with changed visual count",
- "Consultas M adicionadas": "M queries added",
- "Consultas M removidas": "M queries removed",
- "Consultas M alteradas": "M queries changed",
- "Medidas DAX adicionadas": "DAX measures added",
- "Medidas DAX removidas": "DAX measures removed",
- "Medidas DAX alteradas": "DAX measures changed",
- "Novos alertas": "New alerts",
- "Alertas resolvidos": "Resolved alerts",
- "Nenhuma diferença encontrada nos itens comparados.": "No differences found in the compared items.",
- "Tema e contraste": "Theme and contrast",
- "Fundo": "Background",
- "Texto": "Text",
- "contraste": "contrast",
- "Fontes:": "Fonts:",
- "Cores com contraste abaixo de 3:1:": "Colors with contrast below 3:1:",
- "Linhas vermelhas: filtro bidirecional · laranjas: muitos-para-muitos · tracejadas: relacionamento inativo. * = lado muitos, 1 = lado um.": "Red lines: bidirectional filter · orange: many-to-many · dashed: inactive relationship. * = many side, 1 = one side.",
- "Tabela": "Table",
- "Fonte (consulta M)": "Source (M query)",
- "Colunas": "Columns",
- "Medidas": "Measures",
- "Usos em visuais": "Visual uses",
- "consulta M": "M query",
- "Não detectável neste arquivo: o modelo não foi lido, então não dá para afirmar o que está sem uso.": "Not detectable in this file: the model was not read, so unused items cannot be determined.",
- "Fora de visuais, expressões DAX, relacionamentos e filtros de RLS detectáveis. Confira outros relatórios e o Analisar no Excel antes de excluir.": "Outside detectable visuals, DAX expressions, relationships and RLS filters. Check other reports and Analyze in Excel before deleting.",
- "Economia estimada ao remover as colunas listadas com tamanho conhecido:": "Estimated savings from removing the listed columns with known size:",
- " (agregados VertiPaq).": " (VertiPaq aggregates).",
- "Histórico local de notas de": "Local score history for",
- "Para documentação, e-mail ou para colar em uma IA como contexto.": "For documentation, email, or pasting into an AI as context.",
- "sem storage no catálogo": "no storage in the catalog",
- "distintos do catálogo incluem o estado nulo": "catalog distinct count includes the null state",
- "value encoding com magnitude < 1: min/max/média não exibidos": "value encoding with magnitude < 1: min/max/mean not shown",
- "parte dos segmentos:": "some segments:",
- "valores não decodificados:": "values not decoded:",
- "estatísticas degradadas:": "degraded statistics:",
- "arquivos internos não lidos:": "internal files not read:",
- "Analisando…": "Analyzing…",
- "Selecione um arquivo .pbix, .pbit ou o .zip de um projeto PBIP.": "Select a .pbix or .pbit file, or the .zip of a PBIP project.",
- "Este navegador não suporta a leitura necessária. Use uma versão recente do Chrome, Edge, Firefox ou Safari.": "This browser does not support the required reading. Use a recent version of Chrome, Edge, Firefox or Safari.",
- "Não foi possível abrir o arquivo. Ele é um .pbix válido?": "Could not open the file. Is it a valid .pbix?",
- "O arquivo excede os limites de segurança da análise (tamanho descompactado ou quantidade de itens). Ele não foi processado.": "The file exceeds the analysis safety limits (uncompressed size or item count). It was not processed.",
- "Não foi possível analisar este arquivo (estrutura inesperada).": "Could not analyze this file (unexpected structure).",
- "Arquivo vazio ou acima de": "Empty file or larger than",
- "Selecione dois arquivos JSON exportados (antes e depois).": "Select two exported JSON files (before and after).",
- "Não foi possível ler os JSON selecionados.": "Could not read the selected JSON files.",
- "Comparação:": "Comparison:",
- "Comparar versões (2 JSON)": "Compare versions (2 JSON)",
- "Arquivos acima de 100 MB demoram para abrir e publicar. Remova colunas e tabelas não usadas, reduza a cardinalidade (ex.: separe data e hora), use agregações ou importação incremental.": "Files over 100 MB are slow to open and publish. Remove unused columns and tables, reduce cardinality (e.g. split date and time), use aggregations or incremental refresh.",
- "Muitos visuais e formatações pesam no layout. Divida o relatório em páginas menores ou em vários relatórios sobre o mesmo modelo.": "Many visuals and formatting weigh down the layout. Split the report into smaller pages or several reports over the same model.",
- "O arquivo não contém modelo próprio. Mantenha o modelo semântico centralizado e certificado, e crie medidas apenas quando necessário.": "The file has no model of its own. Keep the semantic model centralized and endorsed, and create measures only when needed.",
- "Imagens acima de 500 KB aumentam o arquivo e o tempo de carga. Comprima ou redimensione:": "Images over 500 KB increase file size and load time. Compress or resize:",
- "Use um tema JSON da sua marca para garantir cores, fontes e formatação consistentes em todos os visuais, em vez de formatar visual a visual.": "Use a brand JSON theme to keep colors, fonts and formatting consistent across visuals instead of formatting one by one.",
- "Muitos indicadores deixam a manutenção difícil. Considere parâmetros de campo ou páginas de detalhamento (drillthrough) no lugar de alguns deles.": "Many bookmarks make maintenance hard. Consider field parameters or drillthrough pages instead of some of them.",
- "Medidas no relatório não são reaproveitadas por outros relatórios. Mova as de uso geral para o modelo semântico.": "Report measures are not reused by other reports. Move general-purpose ones to the semantic model.",
- "Aparecem em vermelho na ilustração.": "Shown in red in the illustration.",
- "Parte do visual fica cortada ou escondida. Arraste-os para dentro dos limites da página.": "Part of the visual is cut off or hidden. Drag them inside the page bounds.",
- "Campos:": "Fields:",
- "Cada visual dispara ao menos uma consulta. Reduza, agrupe métricas em cartões de várias linhas ou mova detalhes para páginas de drillthrough. Páginas:": "Each visual fires at least one query. Reduce, group metrics in multi-row cards, or move detail to drillthrough pages. Pages:",
- "Vale revisar se todos agregam valor:": "Worth checking whether they all add value:",
- "Mais de 6 segmentações por página geram muitas consultas e poluem o layout. Use o painel de filtros ou segmentações sincronizadas. Páginas:": "More than 6 slicers per page generate many queries and clutter the layout. Use the filter pane or synced slicers. Pages:",
- "Tabelas e matrizes grandes são os visuais mais caros. Limite linhas, use filtros Top N ou separe em páginas de detalhe:": "Large tables and matrices are the most expensive visuals. Limit rows, use Top N filters, or split into detail pages:",
- "Relatórios longos confundem a navegação. Agrupe por assunto, use navegador de páginas ou divida em relatórios menores.": "Long reports confuse navigation. Group by subject, use a page navigator, or split into smaller reports.",
- "Nomes como \"Página 1\" não dizem nada ao usuário. Use nomes que descrevam a pergunta respondida pela página.": "Names like \"Page 1\" tell users nothing. Use names describing the question the page answers.",
- "Visuais vazios ocupam espaço e podem ser lixo de edição. Remova ou preencha.": "Empty visuals take up space and may be editing leftovers. Remove or fill them.",
- "Arrastar colunas numéricas direto para o visual cria somas implícitas. Crie medidas explícitas no modelo, que são reutilizáveis, testáveis e documentáveis.": "Dragging numeric columns straight into a visual creates implicit sums. Create explicit model measures, which are reusable, testable and documentable.",
- "Prefira medidas explícitas no modelo para as principais métricas.": "Prefer explicit model measures for the main metrics.",
- "Visuais de terceiros podem quebrar com atualizações, não funcionar em exportações e ser bloqueados pela organização:": "Third-party visuals can break with updates, fail in exports and be blocked by the organization:",
- ". Prefira os nativos quando houver equivalente.": ". Prefer native ones when an equivalent exists.",
- "Adicione texto alternativo aos visuais principais (Formatar > Geral > Texto alternativo) para leitores de tela, e garanta bom contraste e ordem de tabulação lógica.": "Add alt text to the main visuals (Format > General > Alt text) for screen readers, and ensure good contrast and a logical tab order.",
- "Complete os textos alternativos dos visuais restantes.": "Complete the alt text of the remaining visuals.",
- "O arquivo pode não conter relatório (apenas modelo) ou usar um formato que este analisador não lê.": "The file may contain no report (model only) or use a format this analyzer cannot read.",
- "A data/hora automática cria tabelas ocultas por coluna de data e aumenta o modelo. Crie uma tabela Calendário (marcada como tabela de datas) e desative a opção nas configurações do arquivo.": "Auto date/time creates hidden tables per date column and grows the model. Create a Calendar table (marked as a date table) and turn the option off in the file settings.",
- "Tamanhos diferentes mudam a escala ao navegar entre páginas. Padronize (ex.: 1280×720).": "Different sizes change the scale when navigating between pages. Standardize (e.g. 1280×720).",
- "Filtros ocultos restringem os dados sem que o usuário perceba. Documente-os ou deixe-os visíveis para evitar números aparentemente errados.": "Hidden filters restrict data without users noticing. Document them or make them visible to avoid apparently wrong numbers.",
- "Confira se cada papel tem filtro testado com \"Exibir como\" e membros corretos no serviço:": "Check each role has a filter tested with \"View as\" and correct members in the service:",
- "Papel sem filtro não restringe nada:": "A role with no filter restricts nothing:",
- "Há campos com nome de dado pessoal e nenhum papel de RLS no modelo legível. Avalie RLS/OLS e acesso restrito.": "There are fields named like personal data and no RLS role in the readable model. Consider RLS/OLS and restricted access.",
- "Nenhuma partição com política de atualização incremental (RangeStart/RangeEnd). Em tabelas grandes, avalie incremental refresh para reduzir tempo e carga.": "No partition with an incremental refresh policy (RangeStart/RangeEnd). On large tables, consider incremental refresh to reduce time and load.",
- "Confira janela de arquivamento/atualização e se RangeStart/RangeEnd estão tipados como data/hora:": "Check the archive/refresh window and that RangeStart/RangeEnd are typed as date/time:",
- "Cardinalidade não declarada pode esconder muitos-para-muitos. Declare e revise:": "Undeclared cardinality can hide many-to-many. Declare and review:",
- "Avalie mesclar as tabelas ou confirmar se a separação é intencional:": "Consider merging the tables or confirming the split is intentional:",
- "Filtro nos dois sentidos gera ambiguidade e lentidão. Prefira um sentido e use CROSSFILTER em medidas específicas:": "Two-way filtering creates ambiguity and slowness. Prefer one direction and use CROSSFILTER in specific measures:",
- "Prefira modelo estrela, com uma tabela de dimensão entre as duas:": "Prefer a star schema, with a dimension table between the two:",
- "Tabelas isoladas só funcionam com medidas ou parâmetros; confirme se são intencionais:": "Isolated tables only work with measures or parameters; confirm they are intentional:",
- "Crie uma tabela Calendário e marque-a como tabela de datas para a inteligência de tempo funcionar de forma confiável.": "Create a Calendar table and mark it as a date table so time intelligence works reliably.",
- "Desative Data/hora automática e use uma única tabela Calendário para reduzir o modelo.": "Turn off Auto date/time and use a single Calendar table to shrink the model.",
- "Candidatas a remoção para reduzir o modelo (confira antes: podem alimentar filtros, ordenação, RLS ou outros relatórios):": "Removal candidates to shrink the model (check first: they may feed filters, sorting, RLS or other reports):",
- "Concentre a otimização nela: colunas não usadas, cardinalidade, tipos e separação de data/hora.": "Focus optimization there: unused columns, cardinality, types and date/time split.",
- "Sem uso em visuais, medidas ou relacionamentos e ocupando espaço relevante do modelo:": "Unused in visuals, measures or relationships and taking relevant model space:",
- ". Confira filtros/RLS/outros relatórios antes de remover.": ". Check filters/RLS/other reports before removing.",
- "IDs numéricos com sumarização padrão viram soma sem sentido. Defina \"Não resumir\":": "Numeric IDs with default summarization become meaningless sums. Set \"Do not summarize\":",
- "Três ou mais IF costumam ficar mais claros com SWITCH(TRUE(); ...):": "Three or more IFs are usually clearer with SWITCH(TRUE(), ...):",
- "Prefira REMOVEFILTERS ou KEEPFILTERS dentro do CALCULATE:": "Prefer REMOVEFILTERS or KEEPFILTERS inside CALCULATE:",
- "Use CALCULATE(SUM(...); filtro) quando possível, evitando iterar linha a linha:": "Use CALCULATE(SUM(...), filter) when possible, avoiding row-by-row iteration:",
- "Use VAR para nomear e reaproveitar cálculos:": "Use VAR to name and reuse calculations:",
- "Reaproveite uma medida base:": "Reuse a base measure:",
- "Medidas com o mesmo nome tornam as referências [Nome] ambíguas e podem esconder conflitos, por exemplo entre o modelo e o relatório:": "Measures with the same name make [Name] references ambiguous and can hide conflicts, e.g. between model and report:",
- "Passar a tabela inteira como filtro do CALCULATE materializa a tabela e pode filtrar mais do que o pretendido; prefira filtro de coluna ou REMOVEFILTERS:": "Passing the whole table as a CALCULATE filter materializes it and may filter more than intended; prefer a column filter or REMOVEFILTERS:",
- "SUMX/AVERAGEX/COUNTX/MINX/MAXX sobre a tabela inteira iterando uma coluna simples custa mais que a agregação direta:": "SUMX/AVERAGEX/COUNTX/MINX/MAXX over the whole table iterating a simple column costs more than direct aggregation:",
- "Sem caminho de relacionamento, o filtro não propaga entre as tabelas e o resultado pode ignorar segmentações:": "With no relationship path, filters do not propagate between tables and results may ignore slicers:",
- "Campos como CPF, e-mail ou salário exigem atenção à LGPD (mascaramento, RLS, acesso restrito):": "Fields like CPF, email or salary need LGPD attention (masking, RLS, restricted access):",
- "Organize medidas em pastas (display folders) para facilitar o uso no painel de campos:": "Organize measures into display folders to ease use in the fields pane:",
- "Descrições alimentam a documentação e a dica de ferramenta do campo. Preencha ao menos as medidas principais:": "Descriptions feed documentation and the field tooltip. Fill in at least the main measures:",
- "O operador / gera erro ou infinito quando o denominador é zero; DIVIDE trata o caso. Medidas:": "The / operator errors or returns infinity when the denominator is zero; DIVIDE handles it. Measures:",
- "Não aparecem em visuais nem em outras medidas. Podem servir a outros relatórios ou ao Analisar no Excel; caso contrário, remova:": "They appear in no visuals or other measures. They may serve other reports or Analyze in Excel; otherwise remove:",
- "Cores com contraste inferior a 3:1 em relação ao fundo ficam difíceis de ver em barras, linhas e legendas. Revise:": "Colors with contrast below 3:1 against the background are hard to see in bars, lines and legends. Review:",
- "O mínimo recomendado (WCAG AA) é 4,5:1 entre texto e fundo.": "The recommended minimum (WCAG AA) is 4.5:1 between text and background.",
- "Concatenar valores no SQL abre espaço para injeção de SQL e quebra o folding. Use Value.NativeQuery com parâmetros:": "Concatenating values into SQL opens the door to SQL injection and breaks folding. Use Value.NativeQuery with parameters:",
- "Datas escritas no código deixam de acompanhar o tempo. Prefira parâmetros ou Date.From(DateTime.LocalNow()):": "Hardcoded dates stop tracking time. Prefer parameters or Date.From(DateTime.LocalNow()):",
- "O modelo não preserva a ordem das linhas: ordene no visual e use Table.Sort só antes de remover duplicatas ou criar índice:": "The model does not preserve row order: sort in the visual and use Table.Sort only before removing duplicates or adding an index:",
- "Muitas consultas dificultam a manutenção. Organize em pastas (staging, dimensões, fatos) e remova as que não alimentam o modelo.": "Many queries hinder maintenance. Organize into folders (staging, dimensions, facts) and remove those not feeding the model.",
- "Cadeias longas são lentas e difíceis de auditar. Consolide etapas e quebre em consultas de staging:": "Long chains are slow and hard to audit. Consolidate steps and split into staging queries:",
- "O relatório quebra em outro computador ou no serviço. Troque por parâmetros, SharePoint/OneDrive ou gateway. Consultas:": "The report breaks on another computer or in the service. Switch to parameters, SharePoint/OneDrive or a gateway. Queries:",
- "Segredos dentro do M ficam visíveis a quem abrir o arquivo. Use parâmetros protegidos e o gerenciamento de credenciais da fonte. Consultas:": "Secrets inside M are visible to anyone opening the file. Use protected parameters and data source credential management. Queries:",
- "O buffer carrega tudo em memória e quebra o query folding. Use só quando necessário:": "Buffering loads everything into memory and breaks query folding. Use only when needed:",
- "SQL nativo desativa o query folding das etapas seguintes. Prefira views no banco e confira se o folding foi mantido:": "Native SQL disables query folding in later steps. Prefer database views and check folding was kept:",
- "Traga só as colunas necessárias. Isso reduz tamanho do modelo e tempo de atualização:": "Bring only the needed columns. This reduces model size and refresh time:",
- "Aplique os tipos uma vez, ao final. Elimine as etapas redundantes:": "Apply types once, at the end. Remove the redundant steps:",
- "Dê nomes claros (dim_Cliente, fato_Vendas) para facilitar o entendimento do modelo:": "Give clear names (dim_Customer, fact_Sales) to ease model understanding:",
- "Nenhum código M legível foi encontrado no arquivo (pode não haver consultas ou o formato é diferente).": "No readable M code was found in the file (there may be no queries, or the format differs).",
- "A leitura do modelo falhou": "Reading the model failed",
- "DAX, relacionamentos e RLS não foram avaliados; use .pbit/PBIP ou Tabular Editor/BPA para essa parte.": "DAX, relationships and RLS were not evaluated; use .pbit/PBIP or Tabular Editor/BPA for that part.",
- "DataModel ilegível no ZIP": "DataModel unreadable in the ZIP",
- "ABF sem compressão": "Uncompressed ABF",
- "## Medidas DAX": "## DAX measures",
- "- Formato:": "- Format:",
- "· Pasta:": "· Folder:",
- "· Visuais:": "· Visuals:",
- "## VertiPaq (tamanhos e estatísticas agregadas)": "## VertiPaq (aggregate sizes and statistics)",
- "## Por que esta nota?": "## Why this score?",
- "- Sem problemas.": "- No problems."
-});
-Object.assign(DICT, {" (as maiores primeiro). As demais estão na exportação completa abaixo": " (largest first). The rest are in the full export below", "; as demais estão nas exportações (JSON/Markdown da CLI).": "; the rest are in the exports (CLI JSON/Markdown).", "Dependências detectadas pelo nome das consultas (heurística).": "Dependencies detected by query name (heuristic).", "Mostrando até": "Showing up to", ", das mais longas.": ", longest first.", "não detectável neste arquivo": "not detectable in this file", "Atalhos de teclado: O — abrir arquivo · E — rodar o exemplo": "Keyboard shortcuts: O — open file · E — run the example", "Buscar nos achados (tabela, medida, regra…)": "Search findings (table, measure, rule…)", "Buscar nos achados": "Search findings"});
-Object.assign(DICT, {"valor de 64 bits grande demais no contêiner": "64-bit value too large in the container", "chunk truncado no DataModel": "truncated chunk in the DataModel", "tamanho de chunk fora do limite": "chunk size outside the limit", "payload de chunk truncado": "truncated chunk payload", "DataModel descomprimido acima do limite": "Decompressed DataModel above the limit", "chunks demais no DataModel": "too many chunks in the DataModel", "DataModel sem chunks": "DataModel without chunks", "cabeçalho multithread truncado": "truncated multithread header", "chunkSize multithread fora do limite": "multithread chunkSize outside the limit", "threads demais no contêiner": "too many threads in the container", "não foi possível criar o decodificador XPress9": "could not create the XPress9 decoder", " incompleto no ABF": " incomplete in the ABF", "entradas demais no ABF": "too many entries in the ABF", " grande demais no ABF": " too large in the ABF", "página de header do ABF truncada": "truncated ABF header page", "ABF sem assinatura": "ABF without signature", "arquivo interno acima do limite": "internal file above the limit", "match Xpress8 antes do início": "Xpress8 match before the start", "match Xpress8 além do tamanho declarado": "Xpress8 match beyond the declared size", "assinatura do DataModel não reconhecida": "DataModel signature not recognized", "VirtualDirectory fora do ABF": "VirtualDirectory outside the ABF", "VirtualDirectory acima do limite": "VirtualDirectory above the limit", "arquivo fora do ABF": "file outside the ABF", "BackupLog acima do limite": "BackupLog above the limit", "BackupLog sem metadata.sqlitedb": "BackupLog without metadata.sqlitedb", "metadata.sqlitedb fora do VirtualDirectory": "metadata.sqlitedb outside the VirtualDirectory", "metadata.sqlitedb acima do limite": "metadata.sqlitedb above the limit", "metadata.sqlitedb não é um SQLite válido": "metadata.sqlitedb is not a valid SQLite", "arquivos internos do ABF acima do limite VertiPaq": "ABF internal files above the VertiPaq limit", "page size SQLite inválido": "invalid SQLite page size", "SQLite com páginas demais": "SQLite with too many pages", "varint SQLite inválido": "invalid SQLite varint", "tipo serial SQLite inválido": "invalid SQLite serial type", "página SQLite fora do arquivo": "SQLite page outside the file", "páginas demais no SQLite": "too many pages in SQLite", "página SQLite inesperada": "unexpected SQLite page", "célula SQLite fora da página": "SQLite cell outside the page", "célula SQLite acima do limite": "SQLite cell above the limit", "overflow SQLite fora do arquivo": "SQLite overflow outside the file", "linhas demais numa tabela do catálogo": "too many rows in a catalog table", "catálogo sem tabelas do modelo": "catalog without model tables", "idfmeta com segmentos demais": "idfmeta with too many segments", "idfmeta truncado (híbrido)": "truncated idfmeta (hybrid)", "valores demais para decodificar (teto VertiPaq)": "too many values to decode (VertiPaq cap)", "idf truncado (primário)": "truncated idf (primary)", "idf com primário fora do arquivo": "idf with primary outside the file", "idf com subsegmento fora do arquivo": "idf with subsegment outside the file", "segmento de largura fixa": "fixed-width segment", ") não decodificado": ") not decoded", "acima do teto": "above the cap", "subclasse de compressão desconhecida": "unknown compression subclass", "bit-packing além do subsegmento": "bit-packing beyond the subsegment", "marcador bit-packing além do declarado": "bit-packing marker beyond the declared size", "bit-packing consumido difere do idfmeta": "consumed bit-packing differs from idfmeta", "linhas do segmento": "segment rows", ") diferem do idfmeta (": ") differ from idfmeta (", "idf com bytes sobrando após os segmentos": "idf with leftover bytes after the segments", "dicionário numérico truncado": "truncated numeric dictionary", "tipo de dicionário numérico desconhecido": "unknown numeric dictionary type", "elemento de dicionário inválido": "invalid dictionary element", "dicionário numérico além do arquivo/teto": "numeric dictionary beyond the file/cap", "dicionários demais para decodificar (teto VertiPaq)": "too many dictionaries to decode (VertiPaq cap)", "código Huffman inválido no dicionário": "invalid Huffman code in the dictionary", "dicionário de texto truncado": "truncated text dictionary", "dicionário de texto acima do teto": "text dictionary above the cap", "vetor de handles do dicionário não fecha": "dictionary handle vector does not add up", "texto demais para decodificar (teto VertiPaq)": "too much text to decode (VertiPaq cap)", "página de dicionário truncada": "truncated dictionary page", "página sem marca de início": "page without a start mark", "página além dos handles": "page beyond the handles", "página crua truncada": "truncated raw page", "buffer de página crua fora do arquivo": "raw page buffer outside the file", "strings da página crua não fecham com o cabeçalho": "raw page strings do not add up with the header", "página crua sem marca de fim": "raw page without an end mark", "página comprimida truncada": "truncated compressed page", "cabeçalho Huffman truncado": "truncated Huffman header", "página comprimida sem marca de fim": "compressed page without an end mark", "handle aponta para outra página": "handle points to another page", "offset de handle fora da página": "handle offset outside the page", "strings decodificadas diferem do cabeçalho": "decoded strings differ from the header", "sem dicionário": "without a dictionary", "segmento fora do ABF": "segment outside the ABF", "página": "page"});
-Object.assign(DICT, {"XPress9 rejeitou um chunk (status": "XPress9 rejected a chunk (status", "ABF sem assinatura": "ABF without signature", "ABF sem": "ABF without", "idfmeta sem cabeçalho CP": "idfmeta without CP header", "idfmeta sem fecho CS do bitpack": "idfmeta without bitpack CS closing", "idfmeta sem fecho": "idfmeta without closing", "novo(s)": "new", "resolvido(s)": "resolved", "mantido(s)": "kept", "Comparando": "Comparing", " com ": " with ", " nota ": " score ", "Para evitar travamentos, a análise considera até": "To avoid freezes, the analysis considers up to", " páginas e ": " pages and ", " visuais por página": " visuals per page", "% de ": "% of ", "chunk descomprimiu": "chunk decompressed", " de ": " of ", " válido": " valid", "entradas demais no ABF": "too many entries in the ABF", "página de header do ABF truncada": "truncated ABF header page"});
-/* Padroes para textos gerados (titulos/detalhes de achados e secoes dinamicas):
-   aplicados antes do DICT; chaves do DICT vao da mais longa para a mais curta
-   para frases inteiras nao serem quebradas por palavras soltas (ex.: Media/colunas). */
-var PATTERNS=[[new RegExp(' e mais (\\d+)','gm'),' and $1 more'],[new RegExp("^sim$",'gm'),"yes"],[new RegExp("^não$",'gm'),"no"],[new RegExp("^medida$",'gm'),"measure"],[new RegExp("^coluna$",'gm'),"column"],[new RegExp("^ com $",'gm')," with "],[new RegExp("^Ex\\.: ",'gm'),"E.g.: "],[new RegExp("Arquivo grande \\(",'gm'),"Large file ("],[new RegExp("Layout muito pesado \\(",'gm'),"Very heavy layout ("],[new RegExp("Conexão ativa \\(live connection\\)",'gm'),"Live connection"],[new RegExp("(\\d+) imagem\\(ns\\) grande\\(s\\) embutida\\(s\\)",'gm'),"$1 large embedded image(s)"],[new RegExp("Nenhum tema personalizado",'gm'),"No custom theme"],[new RegExp("(\\d+) indicadores \\(bookmarks\\)",'gm'),"$1 bookmarks"],[new RegExp("(\\d+) medida\\(s\\) criada\\(s\\) no nível do relatório",'gm'),"$1 report-level measure(s)"],[new RegExp("Partes do arquivo foram ignoradas por limites de segurança",'gm'),"Parts of the file were skipped due to safety limits"],[new RegExp("Página \"([^\"]+)\": (\\d+) par\\(es\\) de visuais sobrepostos",'gm'),"Page \"$1\": $2 pair(s) of overlapping visuals"],[new RegExp("Página \"([^\"]+)\": visuais fora da área da tela",'gm'),"Page \"$1\": visuals outside the canvas area"],[new RegExp("Tabela com (\\d+) colunas em \"([^\"]+)\"",'gm'),"Table with $1 columns on \"$2\""],[new RegExp("Páginas com mais de 20 visuais",'gm'),"Pages with more than 20 visuals"],[new RegExp("Páginas com 13 a 20 visuais",'gm'),"Pages with 13 to 20 visuals"],[new RegExp("Excesso de segmentações de dados",'gm'),"Too many slicers"],[new RegExp("Várias tabelas/matrizes na mesma página",'gm'),"Several tables/matrices on the same page"],[new RegExp("(\\d+) página\\(s\\) com nome padrão",'gm'),"$1 page(s) with a default name"],[new RegExp("(\\d+) visual\\(is\\) aparentemente sem campos",'gm'),"$1 visual(s) apparently without fields"],[new RegExp("Muitas agregações implícitas \\((\\d+) contra (\\d+) medidas\\)",'gm'),"Many implicit aggregations ($1 vs. $2 measures)"],[new RegExp("(\\d+) agregação\\(ões\\) implícita\\(s\\)",'gm'),"$1 implicit aggregation(s)"],[new RegExp("(\\d+) possível\\(is\\) visual\\(is\\) personalizado\\(s\\)",'gm'),"$1 possible custom visual(s)"],[new RegExp("Quase nenhum visual tem texto alternativo",'gm'),"Almost no visual has alt text"],[new RegExp("(\\d+) visual\\(is\\) sem texto alternativo",'gm'),"$1 visual(s) without alt text"],[new RegExp("Layout do relatório não encontrado",'gm'),"Report layout not found"],[new RegExp("(\\d+) visual\\(is\\) com hierarquia automática de data",'gm'),"$1 visual(s) with the automatic date hierarchy"],[new RegExp("Páginas com tamanhos diferentes",'gm'),"Pages with different sizes"],[new RegExp("(\\d+) filtro\\(s\\) oculto\\(s\\) no modo de leitura",'gm'),"$1 hidden filter(s) in reading mode"],[new RegExp("Modelo do DataModel não lido",'gm'),"DataModel model not read"],[new RegExp("DataModel acima do limite de leitura",'gm'),"DataModel above the reading limit"],[new RegExp("(\\d+) papel\\(is\\) de RLS sem permissão de tabela",'gm'),"$1 RLS role(s) without table permission"],[new RegExp("(\\d+) papel\\(is\\) de RLS no modelo",'gm'),"$1 RLS role(s) in the model"],[new RegExp("Campos pessoais sem RLS detectável",'gm'),"Personal fields with no detectable RLS"],[new RegExp("Sem atualização incremental detectável",'gm'),"No detectable incremental refresh"],[new RegExp("(\\d+) partição\\(ões\\) com atualização incremental",'gm'),"$1 partition(s) with incremental refresh"],[new RegExp("(\\d+) relacionamento\\(s\\) sem cardinalidade explícita",'gm'),"$1 relationship(s) without explicit cardinality"],[new RegExp("(\\d+) relacionamento\\(s\\) um-para-um",'gm'),"$1 one-to-one relationship(s)"],[new RegExp("(\\d+) relacionamento\\(s\\) bidirecional\\(is\\)",'gm'),"$1 bidirectional relationship(s)"],[new RegExp("(\\d+) relacionamento\\(s\\) muitos-para-muitos",'gm'),"$1 many-to-many relationship(s)"],[new RegExp("(\\d+) tabela\\(s\\) sem relacionamento",'gm'),"$1 table(s) without relationships"],[new RegExp("Nenhuma tabela de datas marcada",'gm'),"No marked date table"],[new RegExp("(\\d+) tabela\\(s\\) automática\\(s\\) de data/hora",'gm'),"$1 automatic date/time table(s)"],[new RegExp("(\\d+) coluna\\(s\\) não usadas em visuais, medidas ou relacionamentos",'gm'),"$1 column(s) unused in visuals, measures or relationships"],[new RegExp("Tabela \"([^\"]+)\" domina o tamanho do modelo",'gm'),"Table \"$1\" dominates the model size"],[new RegExp("Coluna de altíssima cardinalidade:",'gm'),"Very-high-cardinality column:"],[new RegExp("Coluna majoritariamente nula:",'gm'),"Mostly-null column:"],[new RegExp("(\\d+) coluna\\(s\\) pesada\\(s\\) sem uso detectável",'gm'),"$1 heavy column(s) with no detectable use"],[new RegExp("(\\d+) coluna\\(s\\) de identificador somáveis",'gm'),"$1 summable identifier column(s)"],[new RegExp("Medidas com IF aninhado",'gm'),"Measures with nested IF"],[new RegExp("FILTER\\(ALL\\(\\)\\) em medidas",'gm'),"FILTER(ALL()) in measures"],[new RegExp("SUMX\\(FILTER\\(\\)\\) em medidas",'gm'),"SUMX(FILTER()) in measures"],[new RegExp("Medidas longas sem VAR",'gm'),"Long measures without VAR"],[new RegExp("(\\d+) medida\\(s\\) com expressão duplicada",'gm'),"$1 measure(s) with a duplicated expression"],[new RegExp("(\\d+) nome\\(s\\) de medida duplicado\\(s\\)",'gm'),"$1 duplicated measure name(s)"],[new RegExp("CALCULATE com filtro de tabela inteira",'gm'),"CALCULATE with a whole-table filter"],[new RegExp("Iterador sobre tabela inteira sem filtro aparente",'gm'),"Iterator over the whole table with no apparent filter"],[new RegExp("Medida referenciando coluna de tabela sem relacionamento com a tabela da medida",'gm'),"Measure referencing a column from a table unrelated to the measure table"],[new RegExp("(\\d+) campo\\(s\\) com nome de dado pessoal nos visuais",'gm'),"$1 field(s) named like personal data in visuals"],[new RegExp("(\\d+) medida\\(s\\) sem pasta de exibição",'gm'),"$1 measure(s) without a display folder"],[new RegExp("(\\d+) medida\\(s\\) DAX sem descrição",'gm'),"$1 DAX measure(s) without a description"],[new RegExp("Divisão com \"/\" em vez de DIVIDE",'gm'),"Division with \"/\" instead of DIVIDE"],[new RegExp("(\\d+) medida\\(s\\) sem uso neste arquivo",'gm'),"$1 measure(s) unused in this file"],[new RegExp("(\\d+) cor\\(es\\) da paleta com contraste baixo com o fundo",'gm'),"$1 palette color(s) with low contrast against the background"],[new RegExp("Contraste de texto baixo no tema",'gm'),"Low text contrast in the theme"],[new RegExp("SQL montado por concatenação de texto",'gm'),"SQL built by text concatenation"],[new RegExp("Datas fixas no código M",'gm'),"Hardcoded dates in M code"],[new RegExp("Table\\.Sort no Power Query",'gm'),"Table.Sort in Power Query"],[new RegExp("Consultas com mais de 25 etapas",'gm'),"Queries with more than 25 steps"],[new RegExp("Caminhos de arquivo fixos \\(locais ou de rede\\)",'gm'),"Hardcoded file paths (local or network)"],[new RegExp("Possíveis credenciais escritas no código",'gm'),"Possible credentials written in code"],[new RegExp("Uso de Table\\.Buffer / List\\.Buffer",'gm'),"Use of Table.Buffer / List.Buffer"],[new RegExp("Consultas SQL nativas",'gm'),"Native SQL queries"],[new RegExp("SELECT \\* em consulta nativa",'gm'),"SELECT * in a native query"],[new RegExp("Várias etapas \"Changed Type\" na mesma consulta",'gm'),"Several \"Changed Type\" steps in the same query"],[new RegExp("Consultas com nome genérico",'gm'),"Queries with generic names"],[new RegExp("Consultas do Power Query não lidas",'gm'),"Power Query queries not read"],[new RegExp("(\\d+) consultas\\b",'gm'),"$1 queries"],[new RegExp("(\\d+) páginas\\b",'gm'),"$1 pages"],[new RegExp("Para evitar travamentos, a análise considera até (\\d+) páginas e (\\d+) visuais por página",'gm'),"To avoid freezes, the analysis considers up to $1 pages and $2 visuals per page"],[new RegExp("; (\\d+) arquivo\\(s\\) de visual grande\\(s\\) demais foram pulados",'gm'),"; $1 oversized visual file(s) were skipped"],[new RegExp("\\. Os números abaixo podem estar incompletos\\.",'gm'),". The numbers below may be incomplete."],[new RegExp("(\\d+) distintos em (\\d+) linhas\\. IDs e textos quase únicos pesam no dicionário VertiPaq; remova se não for chave, filtro ou exibição necessária\\.",'gm'),"$1 distinct in $2 rows. IDs and near-unique texts weigh on the VertiPaq dictionary; remove unless needed as key, filter or display."],[new RegExp("(\\d+)% de nulos\\. Avalie remover, filtrar na origem ou mover para tabela separada\\.",'gm'),"$1% nulls. Consider removing, filtering at the source, or moving to a separate table."],[new RegExp("(\\d+) chunk\\(s\\) XPress9, ~([^ ]+) descomprimido\\. ",'gm'),"$1 XPress9 chunk(s), ~$2 uncompressed. "],[new RegExp("Ao menos (\\d+) chunk\\(s\\) XPress9 identificados\\. ",'gm'),"At least $1 XPress9 chunk(s) identified. "],[new RegExp("Antes · (\\d+) visuais",'gm'),"Before · $1 visuals"],[new RegExp("Depois \\(sugerido\\) · (\\d+) visuais",'gm'),"After (suggested) · $1 visuals"],[new RegExp("Desfazer (\\d+) sobreposição\\(ões\\):",'gm'),"Undo $1 overlap(s):"],[new RegExp("Trazer para dentro da página:",'gm'),"Bring inside the page:"],[new RegExp("Reduzir de (\\d+) para 5 segmentações e sincronizar as demais \\(Exibir > Sincronizar segmentações\\)\\.",'gm'),"Reduce from $1 to 5 slicers and sync the rest (View > Sync slicers)."],[new RegExp("Mover (\\d+) visual\\(is\\) para uma página \"Detalhes\" com drillthrough \\(botão direito na página > Detalhamento\\):",'gm'),"Move $1 visual(s) to a \"Details\" drillthrough page (right-click page > Drillthrough):"],[new RegExp("Nota: (\\d+) → (\\d+)",'gm'),"Score: $1 → $2"],[new RegExp("Modelo lido do DataModel \\(([^)]+)\\): (\\d+) tabelas, (\\d+) medidas, (\\d+) relacionamentos, (\\d+) papéis de RLS\\. ",'gm'),"Model read from the DataModel ($1): $2 tables, $3 measures, $4 relationships, $5 RLS roles. "],[new RegExp(" (\\d+) coluna\\(s\\) sem tamanho detectável neste arquivo\\.",'gm')," $1 column(s) with no detectable size in this file."],[new RegExp("Mostrando 60 de (\\d+) colunas sem uso\\.",'gm'),"Showing 60 of $1 unused columns."],[new RegExp("Mostrando 40 de (\\d+) colunas",'gm'),"Showing 40 of $1 columns"],[new RegExp("Ver todas as (\\d+) colunas",'gm'),"View all $1 columns"],[new RegExp("Mostrando 20 de (\\d+) tabelas",'gm'),"Showing 20 of $1 tables"],[new RegExp("(\\d+) linhas\\b",'gm'),"$1 rows"],[new RegExp("^# Relatório: ",'gm'),"# Report: "],[new RegExp("^Nota: (\\d+/100)",'gm'),"Score: $1"],[new RegExp("; sugestão: ",'gm'),"; suggestion: "],[new RegExp(" · (\\d+) visuais · (\\d+) consultas",'gm')," · $1 visuals · $2 queries"],[new RegExp("Como corrigir: ",'gm'),"How to fix: "],[new RegExp(" — ([\\d]+) bytes, (\\d+) linhas",'gm')," — $1 bytes, $2 rows"],[new RegExp("\\| Coluna \\| Bytes \\| Distintos \\| Nulos \\| Min \\| Max \\| Média \\|",'gm'),"| Column | Bytes | Distinct | Nulls | Min | Max | Mean |"]];
-var KEYS=Object.keys(DICT).sort(function(a,b){return b.length-a.length});
-function trText(t){for(var i=0;i<PATTERNS.length;i++)t=t.replace(PATTERNS[i][0],PATTERNS[i][1]);
- for(var j=0;j<KEYS.length;j++){var k=KEYS[j];if(t.indexOf(k)>=0)t=t.split(k).join(DICT[k])}return t}
+var DICT={'Analisador de PBIX':'PBIX Analyzer','Enviar arquivo':'Upload file','Ver exemplo':'View example','Não tem um arquivo? Teste com o exemplo':'No file handy? Try the example','Histórico de análises (só neste navegador)':'Analysis history (this browser only)','Limpar histórico':'Clear history','Biblioteca de funções DAX':'DAX function library','Receitas DAX e M':'DAX and M recipes','Regras e histórico':'Rules and history','Tema claro':'Light theme','Tema escuro':'Dark theme','Documentação':'Documentation','Fechar':'Close','Navegação':'Navigation','Tema':'Theme','Portfólio':'Portfolio','Arraste o .pbix aqui ou clique para escolher':'Drag the .pbix here or click to choose','Relatório, Power Query, desempenho, acessibilidade e organização do arquivo':'Report, Power Query, performance, accessibility and file organization','Receitas de DAX e Power Query':'DAX and Power Query recipes','Design do relatório':'Report design','Desempenho':'Performance','Acessibilidade':'Accessibility','Organização do arquivo':'File organization','Limpar / recomeçar':'Clear / restart','Copiar resumo':'Copy summary','Baixar JSON':'Download JSON','Baixar CSV':'Download CSV','Todos':'All','Só críticos':'Critical only','Só avisos':'Warnings only','Exportar HTML':'Export HTML','Exportar PDF':'Export PDF','Exportar Markdown':'Export Markdown','VertiPaq: tamanhos e estatísticas das colunas':'VertiPaq: column sizes and statistics','Comparar versões':'Compare versions','Arquivo':'File','Tamanho':'Size','Tempo de análise':'Analysis time','Nota':'Score','achados':'findings','Crítico':'Critical','Aviso':'Warning','Sugestão':'Suggestion','Por que esta nota?':'Why this score?','Nota geral':'Overall score','Barras por categoria':'Category bars','Maiores descontos':'Largest deductions','Como corrigir:':'How to fix:','nenhum achado':'no findings','de penalidades':'penalty points','DataModel descomprimido':'Decompressed DataModel','arquivos internos':'internal files','arquivos)':'files)','tabelas do modelo':'model tables','metadados':'metadata','sistema/índices de hierarquia':'system/hierarchy indexes','Só agregados: nenhum valor de linha é exibido':'Aggregates only: no row values are shown','linhas':'rows','Coluna':'Column','Tamanho':'Size','Segmentos':'Segments','Distintos':'Distinct','Nulos':'Nulls','Média':'Mean','Bytes/linha':'Bytes/row','(parcial)':'(partial)','Mostrando':'Showing','colunas (as maiores primeiro). As demais estão na exportação completa abaixo':'columns (largest first). The rest are in the full export below','Ver todas as':'View all','colunas':'columns','tabelas; as demais estão nas exportações (JSON/Markdown da CLI)':'tables; the rest are in the exports (CLI JSON/Markdown)','Média de coluna de texto = comprimento médio':'Text column mean = average length','Média de coluna de data é exibida como data':'Date column mean is shown as a date','alguma codificação não foi decodificada; passe o mouse para o motivo':'some encoding was not decoded; hover for the reason','Tamanhos incluem dicionário, segmentos e índice de hierarquia da coluna':'Sizes include the column dictionary, segments and hierarchy index','No celular, Segmentos e Bytes/linha ficam ocultos para caber sem rolagem lateral':'On mobile, Segments and Bytes/row are hidden to fit without sideways scrolling','A nota geral começa em 100 e perde pontos por achado':'The overall score starts at 100 and loses points per finding','crítico':'critical','atenção':'warning','sugestão':'suggestion','pesos ajustáveis em Configurações':'weights adjustable in Settings','Neste arquivo':'In this file','pontos, logo':'points, so','Cada barra':'Each bar','penalidades da categoria':'category penalties','demais':'remaining','achado(s)':'finding(s)','As barras medem cada categoria isolada':'The bars measure each category on its own','por isso ficam mais altas que a nota geral, que soma os descontos de todas as categorias':'which is why they sit higher than the overall score, which adds up penalties from every category','Corrigir os maiores descontos acima é o caminho mais curto para subir a nota':'Fixing the largest deductions above is the shortest path to a higher score','Resumo em texto':'Text summary','Imprimir / PDF':'Print / PDF','Copiar':'Copy','páginas':'pages','visuais':'visuals','consultas M':'M queries','medidas usadas':'measures used','agregações implícitas':'implicit aggregations','Nenhum problema encontrado nesta categoria':'No problems found in this category','Sugestão:':'Suggestion:','Colunas e medidas não usadas':'Unused columns and measures','Não detectável neste arquivo':'Not detectable in this file','Coluna sem uso':'Unused column','Medida sem uso':'Unused measure','Tamanho estimado':'Estimated size','Nenhuma coluna sem uso detectável':'No detectable unused columns','Nenhuma medida sem uso detectável':'No detectable unused measures','Diagrama do modelo e linhagem':'Model diagram and lineage','Relacionamento':'Relationship','Cardinalidade':'Cardinality','Filtro':'Filter','Ativo':'Active','bidirecional':'bidirectional','única':'single','muitos-para-muitos':'many-to-many','Comparar dois arquivos':'Compare two files','Analisar vários arquivos':'Analyze multiple files','Ranking do lote':'Batch ranking','Exportar resumo do lote':'Export batch summary','Novos':'New','Resolvidos':'Resolved','Persistentes':'Persistent','Evolução por arquivo':'Trend by file','Copiar correção':'Copy fix','Compartilhar esta página':'Share this page','Diminuir a fonte':'Decrease font size','Aumentar a fonte':'Increase font size','Tamanho da fonte':'Font size','Abrir menu':'Open menu','Fechar menu':'Close menu','Seções do resultado':'Result sections','Eric Rocha — Portfólio':'Eric Rocha — Portfolio'};
 function tr(root){if(!EN)return;document.documentElement.lang='en';document.title='PBIX Analyzer';
- var h1=document.querySelector('h1');if(h1&&h1.textContent.indexOf('Analisador')>=0)h1.innerHTML='PBIX <span>Analyzer</span>';
  var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);var n;
- while(n=w.nextNode()){var pn=n.parentNode;if(pn&&pn.closest&&pn.closest('pre,script,style,textarea'))continue;n.nodeValue=trText(n.nodeValue)}
- document.querySelectorAll('[placeholder]').forEach(function(e){e.placeholder=trText(e.placeholder)});
- document.querySelectorAll('[aria-label],[title]').forEach(function(e){['aria-label','title'].forEach(function(at){var v=e.getAttribute(at);if(v)e.setAttribute(at,trText(v))})});
- var md=document.getElementById('md');if(md&&md.value&&!md.dataset.enDone){md.dataset.enDone='1';var fence=false;
-  md.value=md.value.split('\n').map(function(l){if(l.indexOf('```')===0)fence=!fence;return fence?l:trText(l)}).join('\n')}}
+ while(n=w.nextNode()){var t=n.nodeValue;for(var k in DICT){if(t.indexOf(k)>=0)t=t.split(k).join(DICT[k])}n.nodeValue=t}
+ document.querySelectorAll('[placeholder]').forEach(function(e){for(var k in DICT)e.placeholder=e.placeholder.split(k).join(DICT[k])});
+ document.querySelectorAll('[aria-label],[title]').forEach(function(e){['aria-label','title'].forEach(function(at){var v=e.getAttribute(at);if(!v)return;for(var k in DICT)v=v.split(k).join(DICT[k]);e.setAttribute(at,v)})});}
 document.querySelectorAll('#nav .lang button').forEach(function(b){var cur=EN?'en':'pt';b.setAttribute('aria-pressed',b.getAttribute('data-lang')===cur?'true':'false');b.addEventListener('click',function(){var next=b.getAttribute('data-lang');if(next===cur)return;try{sessionStorage.setItem('pbix-scroll',String(window.scrollY));sessionStorage.setItem('pbix-nav-open',document.getElementById('nav').classList.contains('open')?'1':'0')}catch(e){}var u=new URL(location.href);u.searchParams.set('lang',next);location.href=u.toString()})});
 function dl(name,content,type){var b=new Blob([content],{type:type});var x=document.createElement('a');x.href=URL.createObjectURL(b);x.download=name;document.body.appendChild(x);x.click();setTimeout(function(){URL.revokeObjectURL(x.href);x.remove()},600)}
-function findingsOf(j){var a=(j&&(j.achados||j.findings))||[],sevPt={critical:'critico',warning:'aviso',suggestion:'sugestao'},catPt={'Report design':'Design do relatório','Performance':'Desempenho','Accessibility':'Acessibilidade','Governance':'Governança'};
- return a.map(function(f){var cat=f.categoria||f.category||'';return{categoria:catPt[cat]||cat,severidade:sevPt[f.severidade||f.severity]||f.severidade||f.severity||'',achado:f.achado||f.finding||''}})}
-function scoreOf(j){return j?(j.nota!=null?j.nota:j.score):null}
+function findingsOf(j){return (j&&j.achados)||[]}
 function key(f){return [f.categoria,f.severidade,f.achado].join('|')}
 function compare(a,b){var ka={},kb={};findingsOf(a).forEach(function(f){ka[key(f)]=f});findingsOf(b).forEach(function(f){kb[key(f)]=f});
  var novos=Object.keys(kb).filter(function(k){return !ka[k]}).map(function(k){return kb[k]});
  var resolvidos=Object.keys(ka).filter(function(k){return !kb[k]}).map(function(k){return ka[k]});
- return {notaAntes:scoreOf(a),notaDepois:scoreOf(b),delta:(scoreOf(b)||0)-(scoreOf(a)||0),novos:novos,resolvidos:resolvidos,mantidos:Object.keys(kb).filter(function(k){return ka[k]}).length}}
+ return {notaAntes:a.nota,notaDepois:b.nota,delta:(b.nota||0)-(a.nota||0),novos:novos,resolvidos:resolvidos,mantidos:Object.keys(kb).filter(function(k){return ka[k]}).length}}
 window.PBIXCompare=compare;
 
 function mdEsc(v){return String(v==null?'':v).replace(/\|/g,'\\|').replace(/\s+/g,' ').trim()}
@@ -2946,14 +2426,14 @@ function enhance2(){var out=document.getElementById('out');if(!out||!out.querySe
   var fs=[].slice.call(e.target.files).slice(0,2);var box=bar.querySelector('.s5-cmp');
   if(fs.length<2){box.textContent='Selecione dois arquivos JSON exportados (antes e depois).';return}
   try{var a=JSON.parse(await fs[0].text()),b=JSON.parse(await fs[1].text());var c=compare(a,b);
-   box.innerHTML='<p><b>Comparação:</b> nota '+E(c.notaAntes)+' → '+E(c.notaDepois)+' ('+(c.delta>=0?'+':'')+E(c.delta)+') · '
+   box.innerHTML='<p><b>Comparação:</b> nota '+c.notaAntes+' → '+c.notaDepois+' ('+(c.delta>=0?'+':'')+c.delta+') · '
    +c.novos.length+' novo(s) · '+c.resolvidos.length+' resolvido(s) · '+c.mantidos+' mantido(s)</p>'
    +(c.novos.length?'<p><b>Novos:</b> '+c.novos.map(function(f){return E(f.achado)}).join('; ')+'</p>':'')
    +(c.resolvidos.length?'<p><b>Resolvidos:</b> '+c.resolvidos.map(function(f){return E(f.achado)}).join('; ')+'</p>':'');
   }catch(x){box.textContent='Não foi possível ler os JSON selecionados.'}
   tr(bar);});
  tr(bar);}
-new MutationObserver(function(){enhance2();tr(document.getElementById('out'));tr(document.getElementById('navd'))}).observe(document.getElementById('out'),{childList:true,subtree:false});
+new MutationObserver(function(){enhance2();tr(document.getElementById('out'))}).observe(document.getElementById('out'),{childList:true,subtree:false});
 tr(document.body);
 })();
 </script><script>(function(){var K='analisador-pbix-historico';function load(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}function save(a){try{localStorage.setItem(K,JSON.stringify(a.slice(-30)))}catch(e){}}
@@ -2962,10 +2442,10 @@ var EN=new URLSearchParams(location.search).get('lang')==='en';
 var grupos={};a.forEach(function(x){(grupos[x.arquivo]=grupos[x.arquivo]||[]).push(x)});
 var evol=Object.keys(grupos).map(function(nome){var g=grupos[nome];if(g.length<2)return '';
  var d=g[g.length-1].nota-g[0].nota;
- return '<li><b>'+E(nome)+'</b>: '+g.map(function(x){return E(x.nota)}).join(' → ')+' ('+(d>=0?'+':'')+E(d)+')</li>'}).filter(Boolean).join('');
+ return '<li><b>'+nome+'</b>: '+g.map(function(x){return x.nota}).join(' → ')+' ('+(d>=0?'+':'')+d+')</li>'}).filter(Boolean).join('');
 h.innerHTML="<div style='border:1px solid var(--bd);border-radius:16px;padding:14px;margin:14px 0;background:var(--cd)'><b>"+(EN?'Analysis history (this browser only)':'Histórico de análises (só neste navegador)')+"</b>"
 +(evol?"<div style='margin-top:8px'><b>"+(EN?'Trend by file':'Evolução por arquivo')+"</b><ul style='margin:4px 0;padding-left:18px'>"+evol+"</ul></div>":'')
-+"<ul style='margin:8px 0;padding-left:18px'>"+a.slice().reverse().map(function(x){return '<li>'+E(x.data)+' · '+E(x.arquivo)+' · <b>'+E(x.nota)+'/100</b> · '+E(x.achados)+(EN?' findings':' achados')+'</li>'}).join('')+"</ul><button type='button' id='histClear' style='border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer'>"+(EN?'Clear history':'Limpar histórico')+"</button></div>";
++"<ul style='margin:8px 0;padding-left:18px'>"+a.slice().reverse().map(function(x){return '<li>'+x.data+' · '+x.arquivo+' · <b>'+x.nota+'/100</b> · '+x.achados+(EN?' findings':' achados')+'</li>'}).join('')+"</ul><button type='button' id='histClear' style='border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer'>"+(EN?'Clear history':'Limpar histórico')+"</button></div>";
 var c=document.getElementById('histClear');if(c)c.onclick=function(){save([]);render()}}
 var navEl=document.getElementById('nav'),mb=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
 var ENM=new URLSearchParams(location.search).get('lang')==='en',RMQ=matchMedia('(prefers-reduced-motion: reduce)'),menuTarget=null,menuAnim=null;
@@ -3010,7 +2490,7 @@ if(navLinks)navLinks.addEventListener('click',function(e){if(e.target.closest&&e
 
 document.addEventListener('click',function(e){if(navEl.classList.contains('open')&&!navEl.contains(e.target))setMenu(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&navEl.classList.contains('open')){setMenu(false);if(mb)mb.focus()}});var dc=document.getElementById('demoCall');if(dc)dc.onclick=function(){if(typeof demo==='function')demo()};
-var lastKey='';new MutationObserver(function(){var m=document.getElementById('out').textContent.match(/(\d+)\s*\/\s*100/);if(!m)return;var f=document.querySelector('.qk-meta b');var name=f?f.textContent:'arquivo';var key=name+m[1]+document.querySelectorAll('#out .f').length;if(key===lastKey)return;lastKey=key;var a=load();a.push({data:new Date().toLocaleString(new URLSearchParams(location.search).get('lang')==='en'?'en-US':'pt-BR'),arquivo:name,nota:Number(m[1]),achados:document.querySelectorAll('#out .f').length});save(a);render()}).observe(document.getElementById('out'),{childList:true,subtree:true});
+var lastKey='';new MutationObserver(function(){var m=document.getElementById('out').textContent.match(/(\d+)\s*\/\s*100/);if(!m)return;var f=document.querySelector('.qk-meta b');var name=f?f.textContent:'arquivo';var key=name+m[1]+document.querySelectorAll('#out .f').length;if(key===lastKey)return;lastKey=key;var a=load();a.push({data:new Date().toLocaleString('pt-BR'),arquivo:name,nota:Number(m[1]),achados:document.querySelectorAll('#out .f').length});save(a);render()}).observe(document.getElementById('out'),{childList:true,subtree:true});
 render();var o=document.getElementById('out');new MutationObserver(function(){if(o.querySelector('.ring')){navEl.classList.remove('open');menuLab(false);setTimeout(function(){o.scrollIntoView({behavior:'smooth',block:'start'})},80)}}).observe(o,{childList:true})})();</script><script>/* Comparar dois PBIX e lote de arquivos (sequencial, ranking, exportar resumo). */
 (function(){'use strict';
 var EN=new URLSearchParams(location.search).get('lang')==='en';
@@ -3040,7 +2520,7 @@ document.getElementById('cmpFiles').addEventListener('change',async function(e){
  var d=(b.score||0)-(a.score||0);
  var li=function(arr){return arr.length?'<ul>'+arr.map(function(f){return '<li>'+esc(f.t)+'</li>'}).join('')+'</ul>':'<p>—</p>'};
  var div=document.createElement('div');div.className='card';div.id='cmpResult';
- div.innerHTML='<h2>'+L.cmp+'</h2><p><b>'+L.before+':</b> '+esc(a.name)+' — <b>'+esc(a.score)+'/100</b> · <b>'+L.after+':</b> '+esc(b.name)+' — <b>'+esc(b.score)+'/100</b> ('+(d>=0?'+':'')+esc(d)+')</p>'
+ div.innerHTML='<h2>'+L.cmp+'</h2><p><b>'+L.before+':</b> '+esc(a.name)+' — <b>'+a.score+'/100</b> · <b>'+L.after+':</b> '+esc(b.name)+' — <b>'+b.score+'/100</b> ('+(d>=0?'+':'')+d+')</p>'
  +'<h3>'+L.neu+' ('+novos.length+')</h3>'+li(novos)+'<h3>'+L.res+' ('+resolvidos.length+')</h3>'+li(resolvidos)
  +'<h3>'+L.per+' ('+persist.length+')</h3>'+li(persist);
  out.insertBefore(div,out.firstChild);div.scrollIntoView({behavior:'smooth',block:'start'})});

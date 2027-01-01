@@ -4,7 +4,7 @@
    fórmula nos dois lados: a nota da CLI converge com a da página quando a
    cobertura de leitura é a mesma (a CLI declara o que não leu).
    Privacidade: só metadados e agregados; nenhum valor cru de linha. */
-const RG_CATS=['Design do relatório','Desempenho','Power Query','Acessibilidade','Governança'];
+const RG_CATS=['Design do relatório','Desempenho','Power Query','Acessibilidade','Organização do arquivo'];
 const RG_DEC=new Set(['textbox','image','shape','basicShape','actionButton','group','pageNavigator','bookmarkNavigator']);
 const rgA=x=>Array.isArray(x)?x:[];
 const rgO=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
@@ -296,10 +296,10 @@ function rgAplicar(ctx){
   const pages=ctx.pages||[],cfg=O(ctx.layoutCfg),names=ctx.names||[];
   const F=[];const add=(c,s,t,d)=>{if(F.length<lim.findings)F.push({c,s,t,d,fix:rgFix(t),fixEn:rgFixEn(t)})};
   const X={fields:new Map(),kc:new Map(),FL:{rep:0,pg:0,vis:0,hid:0,top:0,rel:0},con:new Map(),fn:new Map(),qm:[]};
-  // Estrutura / governança
+  // Estrutura / organização do arquivo
   if(ctx.fileSize>100*1048576)add('Desempenho','w','Arquivo grande ('+fmt(ctx.fileSize)+')','Arquivos acima de 100 MB demoram para abrir e publicar. Remova colunas e tabelas não usadas, reduza a cardinalidade (ex.: separe data e hora), use agregações ou importação incremental.');
   if(ctx.layoutSize>5*1048576)add('Desempenho','w','Layout muito pesado ('+fmt(ctx.layoutSize)+')','Muitos visuais e formatações pesam no layout. Divida o relatório em páginas menores ou em vários relatórios sobre o mesmo modelo.');
-  if(ctx.live)add('Governança','i','Conexão ativa (live connection)','O arquivo não contém modelo próprio. Mantenha o modelo semântico centralizado e certificado, e crie medidas apenas quando necessário.');
+  if(ctx.live)add('Organização do arquivo','i','Conexão ativa (live connection)','O arquivo não contém modelo próprio. Mantenha o modelo semântico centralizado e certificado, e crie medidas apenas quando necessário.');
   const imgs=[];let ni=0;for(const n of names){if(!/StaticResources\/.*\.(png|jpe?g|gif|bmp)$/i.test(n))continue;if(++ni>lim.images)break;const s=ctx.usize?ctx.usize(n):null;if(s!==null&&s>500*1024)imgs.push(S(n.split('/').pop(),80)+' ('+fmt(s)+')')}
   if(imgs.length)add('Desempenho','w',imgs.length+' imagem(ns) grande(s) embutida(s)','Imagens acima de 500 KB aumentam o arquivo e o tempo de carga. Comprima ou redimensione: '+list(imgs)+'.');
   const th=O(cfg.themeCollection);
@@ -307,8 +307,8 @@ function rgAplicar(ctx){
   const bm=A(cfg.bookmarks).length;
   if(bm>15)add('Desempenho','i',bm+' indicadores (bookmarks)','Muitos indicadores deixam a manutenção difícil. Considere parâmetros de campo ou páginas de detalhamento (drillthrough) no lugar de alguns deles.');
   const ext=A(cfg.modelExtensions).flatMap(x=>A(O(x).entities)).flatMap(e=>A(O(e).measures)).length;
-  if(ext)add('Governança','i',ext+' medida(s) criada(s) no nível do relatório','Medidas no relatório não são reaproveitadas por outros relatórios. Mova as de uso geral para o modelo semântico.');
-  if(ctx.cut||ctx.skipped)add('Governança','i','Partes do arquivo foram ignoradas por limites de segurança','Para evitar travamentos, a análise considera até '+lim.pages+' páginas e '+lim.vis+' visuais por página'+(ctx.skipped?'; '+ctx.skipped+' arquivo(s) de visual grande(s) demais foram pulados':'')+'. Os números abaixo podem estar incompletos.');
+  if(ext)add('Organização do arquivo','i',ext+' medida(s) criada(s) no nível do relatório','Medidas no relatório não são reaproveitadas por outros relatórios. Mova as de uso geral para o modelo semântico.');
+  if(ctx.cut||ctx.skipped)add('Organização do arquivo','i','Partes do arquivo foram ignoradas por limites de segurança','Para evitar travamentos, a análise considera até '+lim.pages+' páginas e '+lim.vis+' visuais por página'+(ctx.skipped?'; '+ctx.skipped+' arquivo(s) de visual grande(s) demais foram pulados':'')+'. Os números abaixo podem estar incompletos.');
   // Páginas e visuais
   let tot=0,imp=0,meas=0,empty=0,noAlt=0,dataV=0,custom=0;const types=new Map(),customN=new Set();
   pages.forEach(p=>{
@@ -338,13 +338,13 @@ function rgAplicar(ctx){
   const dn=pages.filter(p=>/^(P[áa]gina|Page)\s*\d+$/i.test(p.name||''));
   if(dn.length)add('Design do relatório','i',dn.length+' página(s) com nome padrão','Nomes como "Página 1" não dizem nada ao usuário. Use nomes que descrevam a pergunta respondida pela página.');
   if(empty>0)add('Design do relatório','i',empty+' visual(is) aparentemente sem campos','Visuais vazios ocupam espaço e podem ser lixo de edição. Remova ou preencha.');
-  if(imp>=5&&imp>meas)add('Governança','w','Muitas agregações implícitas ('+imp+' contra '+meas+' medidas)','Arrastar colunas numéricas direto para o visual cria somas implícitas. Crie medidas explícitas no modelo, que são reutilizáveis, testáveis e documentáveis.');
-  else if(imp>0)add('Governança','i',imp+' agregação(ões) implícita(s)','Prefira medidas explícitas no modelo para as principais métricas.');
+  if(imp>=5&&imp>meas)add('Organização do arquivo','w','Muitas agregações implícitas ('+imp+' contra '+meas+' medidas)','Arrastar colunas numéricas direto para o visual cria somas implícitas. Crie medidas explícitas no modelo, que são reutilizáveis, testáveis e documentáveis.');
+  else if(imp>0)add('Organização do arquivo','i',imp+' agregação(ões) implícita(s)','Prefira medidas explícitas no modelo para as principais métricas.');
   for(const [t,n] of types)if(t!=='(outros)'&&(!/^[a-z][A-Za-z]+$/.test(t)||/[0-9]{5,}|PBI_CV|^[A-Z]/.test(t))){custom+=n;customN.add(t)}
-  if(custom)add('Governança','i',custom+' possível(is) visual(is) personalizado(s)','Visuais de terceiros podem quebrar com atualizações, não funcionar em exportações e ser bloqueados pela organização: '+list([...customN])+'. Prefira os nativos quando houver equivalente.');
+  if(custom)add('Organização do arquivo','i',custom+' possível(is) visual(is) personalizado(s)','Visuais de terceiros podem quebrar com atualizações, não funcionar em exportações e ser bloqueados pela organização: '+list([...customN])+'. Prefira os nativos quando houver equivalente.');
   if(dataV>3&&noAlt/dataV>.8)add('Acessibilidade','w','Quase nenhum visual tem texto alternativo','Adicione texto alternativo aos visuais principais (Formatar > Geral > Texto alternativo) para leitores de tela, e garanta bom contraste e ordem de tabulação lógica.');
   else if(dataV>3&&noAlt>0)add('Acessibilidade','i',noAlt+' visual(is) sem texto alternativo','Complete os textos alternativos dos visuais restantes.');
-  if(!pages.length)add('Governança','i','Layout do relatório não encontrado','O arquivo pode não conter relatório (apenas modelo) ou usar um formato que este analisador não lê.');
+  if(!pages.length)add('Organização do arquivo','i','Layout do relatório não encontrado','O arquivo pode não conter relatório (apenas modelo) ou usar um formato que este analisador não lê.');
   // Campos, filtros e composição
   let dh=0;
   pages.forEach(p=>p.vs.forEach(v=>{const k=rgKind(v.type);X.kc.set(k,(X.kc.get(k)||0)+1);let d=0;
@@ -355,8 +355,8 @@ function rgAplicar(ctx){
   if(new Set(pages.map(p=>p.W+'x'+p.H)).size>1)add('Design do relatório','i','Páginas com tamanhos diferentes','Tamanhos diferentes mudam a escala ao navegar entre páginas. Padronize (ex.: 1280×720).');
   if(ctx.layout){const L=ctx.layout,cf=(x,k)=>{let a=[];try{a=A(typeof x==='string'?JSON.parse(x):x)}catch(e){}a.slice(0,200).forEach(f=>{f=O(f);X.FL[k]++;if(f.isHiddenInViewMode)X.FL.hid++;if(f.type==='TopN')X.FL.top++;if(/Relative/.test(S(f.type,30)))X.FL.rel++})};
     cf(L.filters,'rep');A(L.sections).slice(0,lim.pages).forEach(s=>{cf(O(s).filters,'pg');A(O(s).visualContainers).slice(0,lim.vis).forEach(v=>cf(O(v).filters,'vis'))})}
-  if(X.FL.hid)add('Governança','i',X.FL.hid+' filtro(s) oculto(s) no modo de leitura','Filtros ocultos restringem os dados sem que o usuário perceba. Documente-os ou deixe-os visíveis para evitar números aparentemente errados.');
-  if(ctx.dmFalha)add('Governança','i',ctx.dmFalha.titulo,ctx.dmFalha.detalhe);
+  if(X.FL.hid)add('Organização do arquivo','i',X.FL.hid+' filtro(s) oculto(s) no modo de leitura','Filtros ocultos restringem os dados sem que o usuário perceba. Documente-os ou deixe-os visíveis para evitar números aparentemente errados.');
+  if(ctx.dmFalha)add('Organização do arquivo','i',ctx.dmFalha.titulo,ctx.dmFalha.detalhe);
   const dx=ctx.dx||[];
   const dnm=new Set(dx.map(m=>m.name));
   dx.forEach(m=>{const f=X.fields.get(m.t+'.'+m.name);m.uso=f?f.n:0;m.dep=[...new Set((m.expr.match(/\[[^\]\n]{1,100}\]/g)||[]).map(r=>r.slice(1,-1)))].filter(n=>dnm.has(n)&&n!==m.name)});
@@ -367,15 +367,15 @@ function rgAplicar(ctx){
     X.mj=ctx.model;
     const roles=A(ctx.model.roles).map(r=>O(r));
     if(roles.length){const semFiltro=roles.filter(r=>!A(r.tablePermissions).length);
-      add('Governança','i',roles.length+' papel(is) de RLS no modelo','Confira se cada papel tem filtro testado com "Exibir como" e membros corretos no serviço: '+list(roles.map(r=>S(r.name,80)))+'.');
-      if(semFiltro.length)add('Governança','w',semFiltro.length+' papel(is) de RLS sem permissão de tabela','Papel sem filtro não restringe nada: '+list(semFiltro.map(r=>S(r.name,80)))+'.')}
-    else if(sf2.length)add('Governança','w','Campos pessoais sem RLS detectável','Há campos com nome de dado pessoal e nenhum papel de RLS no modelo legível. Avalie RLS/OLS e acesso restrito.');
+      add('Organização do arquivo','i',roles.length+' papel(is) de RLS no modelo','Confira se cada papel tem filtro testado com "Exibir como" e membros corretos no serviço: '+list(roles.map(r=>S(r.name,80)))+'.');
+      if(semFiltro.length)add('Organização do arquivo','w',semFiltro.length+' papel(is) de RLS sem permissão de tabela','Papel sem filtro não restringe nada: '+list(semFiltro.map(r=>S(r.name,80)))+'.')}
+    else if(sf2.length)add('Organização do arquivo','w','Campos pessoais sem RLS detectável','Há campos com nome de dado pessoal e nenhum papel de RLS no modelo legível. Avalie RLS/OLS e acesso restrito.');
     const parts=TB.flatMap(t=>A(t.partitions).map(x=>({t:S(t.name,80),p:O(x)})));
     const inc=parts.filter(x=>x.p.refreshPolicy||/RangeStart|RangeEnd/.test(JSON.stringify(x.p.source||{})));
     if(parts.length&&!inc.length)add('Desempenho','i','Sem atualização incremental detectável','Nenhuma partição com política de atualização incremental (RangeStart/RangeEnd). Em tabelas grandes, avalie incremental refresh para reduzir tempo e carga.');
     if(inc.length)add('Desempenho','i',inc.length+' partição(ões) com atualização incremental','Confira janela de arquivamento/atualização e se RangeStart/RangeEnd estão tipados como data/hora: '+list(inc.map(x=>x.t))+'.');
     const semCard=RL.filter(r=>!r.fromCardinality||!r.toCardinality);
-    if(RL.length&&semCard.length)add('Governança','i',semCard.length+' relacionamento(s) sem cardinalidade explícita','Cardinalidade não declarada pode esconder muitos-para-muitos. Declare e revise: '+list(semCard.map(pr))+'.');
+    if(RL.length&&semCard.length)add('Organização do arquivo','i',semCard.length+' relacionamento(s) sem cardinalidade explícita','Cardinalidade não declarada pode esconder muitos-para-muitos. Declare e revise: '+list(semCard.map(pr))+'.');
     const umUm=RL.filter(r=>r.fromCardinality==='one'&&r.toCardinality==='one');
     if(umUm.length)add('Desempenho','i',umUm.length+' relacionamento(s) um-para-um','Avalie mesclar as tabelas ou confirmar se a separação é intencional: '+list(umUm.map(pr))+'.');
     const bi=RL.filter(r=>r.crossFilteringBehavior==='bothDirections');if(bi.length)add('Desempenho','w',bi.length+' relacionamento(s) bidirecional(is)','Filtro nos dois sentidos gera ambiguidade e lentidão. Prefira um sentido e use CROSSFILTER em medidas específicas: '+list(bi.map(pr))+'.');
@@ -405,16 +405,16 @@ function rgAplicar(ctx){
       if(pesadas.length)add('Desempenho','w',pesadas.length+' coluna(s) pesada(s) sem uso detectável','Sem uso em visuais, medidas ou relacionamentos e ocupando espaço relevante do modelo: '+list(pesadas)+'. Confira filtros/RLS/outros relatórios antes de remover.')}
     if(sm.length)add('Design do relatório','i',sm.length+' coluna(s) de identificador somáveis','IDs numéricos com sumarização padrão viram soma sem sentido. Defina "Não resumir": '+list(sm)+'.')}
   // DAX
-  if(dx.length){const lint=(re,t,d)=>{const l=dx.filter(m=>re(m.expr));if(l.length)add('Governança','i',t,d+list(l.map(m=>m.name))+'.')};
+  if(dx.length){const lint=(re,t,d)=>{const l=dx.filter(m=>re(m.expr));if(l.length)add('Organização do arquivo','i',t,d+list(l.map(m=>m.name))+'.')};
     lint(e=>(e.match(/\bIF\s*\(/gi)||[]).length>=3,'Medidas com IF aninhado','Três ou mais IF costumam ficar mais claros com SWITCH(TRUE(); ...): ');
     lint(e=>/FILTER\s*\(\s*ALL\s*\(/i.test(e),'FILTER(ALL()) em medidas','Prefira REMOVEFILTERS ou KEEPFILTERS dentro do CALCULATE: ');
     lint(e=>/SUMX\s*\(\s*FILTER\s*\(/i.test(e),'SUMX(FILTER()) em medidas','Use CALCULATE(SUM(...); filtro) quando possível, evitando iterar linha a linha: ');
     lint(e=>e.length>400&&!/\bVAR\b/i.test(e),'Medidas longas sem VAR','Use VAR para nomear e reaproveitar cálculos: ');
     const seen=new Map(),dup=[];dx.forEach(m=>{const k=m.expr.replace(/\s+/g,'').replace(/'/g,'').toLowerCase();if(k.length>=10&&/\([^)]|\[/.test(k)){if(seen.has(k))dup.push(m.name+' = '+seen.get(k));else seen.set(k,m.name)}});
-    if(dup.length)add('Governança','i',dup.length+' medida(s) com expressão duplicada','Reaproveite uma medida base: '+list(dup)+'.');
+    if(dup.length)add('Organização do arquivo','i',dup.length+' medida(s) com expressão duplicada','Reaproveite uma medida base: '+list(dup)+'.');
     const nmz=new Map();dx.forEach(m=>{const k=m.name.toLowerCase();if(!nmz.has(k))nmz.set(k,[]);nmz.get(k).push(m.t+'['+m.name+'] ('+m.src+')')});
     const dn3=[...nmz.values()].filter(v=>v.length>1);
-    if(dn3.length)add('Governança','w',dn3.length+' nome(s) de medida duplicado(s)','Medidas com o mesmo nome tornam as referências [Nome] ambíguas e podem esconder conflitos, por exemplo entre o modelo e o relatório: '+list(dn3.map(v=>v.join(' e ')))+'.');
+    if(dn3.length)add('Organização do arquivo','w',dn3.length+' nome(s) de medida duplicado(s)','Medidas com o mesmo nome tornam as referências [Nome] ambíguas e podem esconder conflitos, por exemplo entre o modelo e o relatório: '+list(dn3.map(v=>v.join(' e ')))+'.');
     // Novas regras DAX (heurísticas conservadoras, só quando afirmável)
     const tabelas=new Set();if(ctx.model)A(ctx.model.tables).forEach(t=>tabelas.add(S(O(t).name,100)));
     dx.forEach(m=>tabelas.add(m.t));
@@ -441,16 +441,16 @@ function rgAplicar(ctx){
         const ruins=[...new Set(refs.filter(t=>t&&t!==m.t&&tabelas.has(t)&&!alcanca(m.t,t)))];
         if(ruins.length)semRel.push(m.t+'['+m.name+'] → '+ruins.join(', '));
       });
-      if(semRel.length)add('Governança','i','Medida referenciando coluna de tabela sem relacionamento com a tabela da medida','Sem caminho de relacionamento, o filtro não propaga entre as tabelas e o resultado pode ignorar segmentações: '+list(semRel)+'.');
+      if(semRel.length)add('Organização do arquivo','i','Medida referenciando coluna de tabela sem relacionamento com a tabela da medida','Sem caminho de relacionamento, o filtro não propaga entre as tabelas e o resultado pode ignorar segmentações: '+list(semRel)+'.');
     }
   }
   const sf=[...X.fields.keys()].filter(id=>/(^|[^a-z])(cpf|cnpj|rg|e-?mail|salario|salário|telefone|celular|senha|nascimento|endereco|endereço|cartao|cartão)([^a-z]|$)/i.test(id));
-  if(sf.length)add('Governança','w',sf.length+' campo(s) com nome de dado pessoal nos visuais','Campos como CPF, e-mail ou salário exigem atenção à LGPD (mascaramento, RLS, acesso restrito): '+list(sf)+'.');
+  if(sf.length)add('Organização do arquivo','w',sf.length+' campo(s) com nome de dado pessoal nos visuais','Campos como CPF, e-mail ou salário exigem atenção à LGPD (mascaramento, RLS, acesso restrito): '+list(sf)+'.');
   if(dx.length){const mod=dx.filter(m=>m.src==='modelo');
-    const semPasta=mod.filter(m=>!m.dir);if(semPasta.length&&mod.length>5)add('Governança','i',semPasta.length+' medida(s) sem pasta de exibição','Organize medidas em pastas (display folders) para facilitar o uso no painel de campos: '+list(semPasta.map(m=>m.name))+'.');
-    const nd=mod.filter(m=>!m.desc);if(nd.length)add('Governança','i',nd.length+' medida(s) DAX sem descrição','Descrições alimentam a documentação e a dica de ferramenta do campo. Preencha ao menos as medidas principais: '+list(nd.map(m=>m.name))+'.');
-    const dv=dx.filter(m=>/(\]|\))\s*\/\s*(\[|[A-Za-z]+\()/.test(m.expr)&&!/DIVIDE\s*\(/i.test(m.expr));if(dv.length)add('Governança','w','Divisão com "/" em vez de DIVIDE','O operador / gera erro ou infinito quando o denominador é zero; DIVIDE trata o caso. Medidas: '+list(dv.map(m=>m.name))+'.');
-    const un=mod.filter(m=>!m.uso&&!m.by);if(un.length)add('Governança','i',un.length+' medida(s) sem uso neste arquivo','Não aparecem em visuais nem em outras medidas. Podem servir a outros relatórios ou ao Analisar no Excel; caso contrário, remova: '+list(un.map(m=>m.name))+'.')}
+    const semPasta=mod.filter(m=>!m.dir);if(semPasta.length&&mod.length>5)add('Organização do arquivo','i',semPasta.length+' medida(s) sem pasta de exibição','Organize medidas em pastas (display folders) para facilitar o uso no painel de campos: '+list(semPasta.map(m=>m.name))+'.');
+    const nd=mod.filter(m=>!m.desc);if(nd.length)add('Organização do arquivo','i',nd.length+' medida(s) DAX sem descrição','Descrições alimentam a documentação e a dica de ferramenta do campo. Preencha ao menos as medidas principais: '+list(nd.map(m=>m.name))+'.');
+    const dv=dx.filter(m=>/(\]|\))\s*\/\s*(\[|[A-Za-z]+\()/.test(m.expr)&&!/DIVIDE\s*\(/i.test(m.expr));if(dv.length)add('Organização do arquivo','w','Divisão com "/" em vez de DIVIDE','O operador / gera erro ou infinito quando o denominador é zero; DIVIDE trata o caso. Medidas: '+list(dv.map(m=>m.name))+'.');
+    const un=mod.filter(m=>!m.uso&&!m.by);if(un.length)add('Organização do arquivo','i',un.length+' medida(s) sem uso neste arquivo','Não aparecem em visuais nem em outras medidas. Podem servir a outros relatórios ou ao Analisar no Excel; caso contrário, remova: '+list(un.map(m=>m.name))+'.')}
   // Tema
   if(ctx.theme){X.th=ctx.theme;
     if(ctx.theme.badCols&&ctx.theme.badCols.length)add('Acessibilidade','w',ctx.theme.badCols.length+' cor(es) da paleta com contraste baixo com o fundo','Cores com contraste inferior a 3:1 em relação ao fundo ficam difíceis de ver em barras, linhas e legendas. Revise: '+ctx.theme.badCols.join(', ')+'.');
@@ -501,7 +501,7 @@ function rgNota(achados,pen){
 function rgExplicarNotaTexto(achados,pen,lang){
   const e=rgNota(achados,pen),en=lang==='en';
   const sev=en?{c:'Critical',w:'Warning',i:'Suggestion'}:{c:'Crítico',w:'Atenção',i:'Sugestão'};
-  const catEn={'Design do relatório':'Report design','Desempenho':'Performance','Power Query':'Power Query','Acessibilidade':'Accessibility','Governança':'Governance'};
+  const catEn={'Design do relatório':'Report design','Desempenho':'Performance','Power Query':'Power Query','Acessibilidade':'Accessibility','Organização do arquivo':'File organization'};
   const L=[];
   L.push((en?'Why this score? ':'Por que esta nota? ')+e.nota+' = 100 − '+e.totalPenalidades+(en?' penalty points':' de penalidades'));
   L.push(en
